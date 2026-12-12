@@ -24,3 +24,11 @@ counter-ai: 1 - adjusted the AI's direction mid-work rather than contradicting a
 strategic-vs-tactical: 2 - moved a deliverable out of the burst.
 pattern-detection: 0 - none.
 post-hoc-validation: 0 - not yet known.
+
+## 2026-12-12T19:19:57Z | D1 and D2 accepted
+specificity: 2 - accepted two named decisions, though by reference to the recommendation.
+evidence-grounded: 1 - no evidence cited; it relied on the plan's stated tradeoffs.
+counter-ai: 0 - agreed with the recommendation.
+strategic-vs-tactical: 1 - tactical design choices inside the plan.
+pattern-detection: 0 - none.
+post-hoc-validation: 2 - both held through review; no finding touched self-approval or first-password setup.
