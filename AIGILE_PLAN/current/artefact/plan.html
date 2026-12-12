@@ -389,18 +389,19 @@
     <p class="standfirst">The invoicing app Tom is forking for his father has open doors: forged form posts, claimable accounts, no login limits and a dev-only server setup. This burst closes them and gets the app running on Tom's Mac with made-up data.</p>
   </header>
 
-  <section id="scorecard" class="pending">
+  <section id="scorecard">
     <h2>AI-gile scorecard</h2>
     <p class="todo">Rendered by <code>scripts/ag-artefact-render</code>.</p>
     <!-- RENDER:BEGIN scorecard -->
     <div class="scorecard">
-      <a class="tile" data-metric="money-saved" href="https://p33-acc-prod.up.railway.app/wiki/reference/headline-metrics.html#term-headline-metrics-money-saved"><span class="k">Money saved</span><span class="n">[%]</span><span class="s">[$ saved: $ actual vs $ Base Case at model]</span></a>
-      <a class="tile" data-metric="human-added-value" href="https://p33-acc-prod.up.railway.app/wiki/reference/headline-metrics.html#term-headline-metrics-human-added-value"><span class="k">Human added value</span><span class="n">[n]</span><span class="s">[redirects that changed the work; AI errors caught]</span></a>
-      <a class="tile" data-metric="single-family-problems-avoided" href="https://p33-acc-prod.up.railway.app/wiki/reference/headline-metrics.html#term-headline-metrics-single-family-problems-avoided"><span class="k">Single-family problems avoided</span><span class="n">[n]</span><span class="s">[of which Critical]</span></a>
-      <a class="tile" data-metric="delivered" href="https://p33-acc-prod.up.railway.app/wiki/reference/headline-metrics.html#term-headline-metrics-delivered"><span class="k">Delivered</span><span class="n">[n / N]</span><span class="s">[streams, incl. added]</span></a>
-      <a class="tile" data-metric="backlog-burn-down" href="https://p33-acc-prod.up.railway.app/wiki/reference/headline-metrics.html#term-headline-metrics-backlog-burn-down"><span class="k">Backlog burn-down</span><span class="n">[&minus;n]</span><span class="s">[open a &rarr; b]</span></a>
-      <a class="tile" data-metric="verified" href="https://p33-acc-prod.up.railway.app/wiki/reference/headline-metrics.html#term-headline-metrics-verified"><span class="k">Verified</span><span class="n">[n]</span><span class="s">[tests in cited evidence]</span></a>
+      <a class="tile" data-metric="money-saved" data-tone="warn" href="https://p33-acc-prod.up.railway.app/wiki/reference/headline-metrics.html#term-headline-metrics-money-saved"><span class="k">Money saved</span><span class="n">-</span><span class="s">not recorded: the manifest carries no cost economics</span></a>
+      <a class="tile" data-metric="human-added-value" data-tone="ok" href="https://p33-acc-prod.up.railway.app/wiki/reference/headline-metrics.html#term-headline-metrics-human-added-value"><span class="k">Human added value</span><span class="n">2</span><span class="s">redirects that changed the work; 0 AI errors also caught</span></a>
+      <a class="tile" data-metric="single-family-problems-avoided" data-tone="warn" href="https://p33-acc-prod.up.railway.app/wiki/reference/headline-metrics.html#term-headline-metrics-single-family-problems-avoided"><span class="k">Single-family problems avoided</span><span class="n">0</span><span class="s">no build-stage review recorded yet; tier: multi-family</span></a>
+      <a class="tile" data-metric="delivered" data-tone="warn" href="https://p33-acc-prod.up.railway.app/wiki/reference/headline-metrics.html#term-headline-metrics-delivered"><span class="k">Delivered</span><span class="n">0 / 1</span><span class="s">streams</span></a>
+      <a class="tile" data-metric="backlog-burn-down" data-tone="ok" href="https://p33-acc-prod.up.railway.app/wiki/reference/headline-metrics.html#term-headline-metrics-backlog-burn-down"><span class="k">Backlog burn-down</span><span class="n">0</span><span class="s">open stock 0 &rarr; 0</span></a>
+      <a class="tile" data-metric="verified" data-tone="warn" href="https://p33-acc-prod.up.railway.app/wiki/reference/headline-metrics.html#term-headline-metrics-verified"><span class="k">Verified</span><span class="n">-</span><span class="s">no full run recorded for this burst</span></a>
     </div>
+    <p class="def">Rendered by ag-artefact-render from the manifest, the plan store and .aigile/test-runs.jsonl. Each tile links its definition.</p>
     <!-- RENDER:END scorecard -->
   </section>
 
@@ -443,7 +444,7 @@
     <h2>Streams</h2>
     <p class="todo">One <code>.stream</code> card each: id, name, files WRITTEN, a sentence of what it does, and the executor with its rationale. Written file sets must be pairwise disjoint. Rendered by <code>ag-artefact-render --plan</code> from the plan record; never typed.</p>
     <!-- RENDER:BEGIN plan-streams -->
-<div class="streams"><div class="stream" data-tone="0"><div class="top"><span class="id">main</span><b>security patch and local run</b></div><p class="sum"><code>security.csrf_token()</code> (Jinja global), <code>security.init_app(app)</code>, <code>tax.LEVY_RATE</code>, <code>tax.VAT_RATE</code>, <code>tax.invoice_totals(rows)</code>.</p><ul class="mods"><li><span class="mod">root</span> security, app, auth, invoices +12</li><li><span class="mod">templates</span> base, login, set_password, guest_form +8</li><li><span class="mod">tests</span> 4 test files</li></ul><div class="tally">32 files &middot; 8 new</div><div class="route"><span>Work class <b>fix-known **Shared files:** none (single stream) **Integration gate:** an authenticated Director home page on the seeded DB shows the seeded check-ins and messages; `test_phase2_regression.py`, `test_phase3.py`, `test_dbbrowser.py` and the new `test_security.py` all pass with no network access; `seed_demo.py` builds a DB and the app serves the login page on 127.0.0.1:5001 from it; a grep shows every `method=&quot;post&quot;` form carries the CSRF field. **Deferred to next Burst:** Railway deployment (Procfile/railway.json, volume for SQLite); numbered-migration format (no schema change here); the rebuild.</b></span><span>Rung <b>builder</b></span></div><div class="exec"><span class="family" data-family="anthropic">Anthropic</span><b title="claude-sonnet-5-5">Claude Sonnet 5.5</b> <span class="unknown">planned</span><span class="role">builder</span></div></div></div>
+<div class="streams"><div class="stream" data-tone="0"><div class="top"><span class="id">main</span><b>security patch and local run</b></div><p class="sum"><code>security.csrf_token()</code> (Jinja global), <code>security.init_app(app)</code>, <code>tax.LEVY_RATE</code>, <code>tax.VAT_RATE</code>, <code>tax.invoice_totals(rows)</code>.</p><ul class="mods"><li><span class="mod">root</span> security, app, auth, invoices +12</li><li><span class="mod">templates</span> base, login, set_password, guest_form +8</li><li><span class="mod">tests</span> 4 test files</li></ul><div class="tally">32 files &middot; 8 new</div><div class="route"><span>Work class <b>fix-known **Shared files:** none (single stream) **Integration gate:** an authenticated Director home page on the seeded DB shows the seeded check-ins and messages; `test_phase2_regression.py`, `test_phase3.py`, `test_dbbrowser.py` and the new `test_security.py` all pass with no network access; `seed_demo.py` builds a DB and the app serves the login page on 127.0.0.1:5001 from it; a grep shows every `method=&quot;post&quot;` form carries the CSRF field. **Deferred to next Burst:** Railway deployment (Procfile/railway.json, volume for SQLite); numbered-migration format (no schema change here); the rebuild.</b></span><span>Rung <b>builder</b></span></div><div class="exec"><span class="family" data-family="anthropic">Anthropic</span><b title="claude-sonnet-5-5">Claude Sonnet 5.5</b><span class="role">builder</span></div></div></div>
     <!-- RENDER:END plan-streams -->
   </section>
 
@@ -495,11 +496,11 @@
     <p class="todo">The plan above stays as written; the outcome follows.</p>
   </section>
 
-  <section class="pending">
+  <section>
     <h2>Outcome</h2>
     <p class="todo">One <code>.value-hero</code> sentence: the measured result in the Orchestrator\'s terms, then the probe, steer and ship verdicts in one line. The run chart below is rendered.</p>
     <!-- RENDER:BEGIN test-history -->
-    <figure class="run-history"><svg viewBox="0 0 640 150" role="img" aria-label="Test runs this burst"></svg></figure>
+    <figure class="run-history"><figcaption class="def">No test run recorded for this burst in .aigile/test-runs.jsonl or the manifest's test_economics.</figcaption></figure>
     <!-- RENDER:END test-history -->
   </section>
 
@@ -511,11 +512,19 @@
     <!-- RENDER:END first -->
   </section>
 
-  <section class="pending">
+  <section>
     <h2>Gate ledger</h2>
     <p class="todo">Rendered by <code>scripts/ag-artefact-render</code>.</p>
     <!-- RENDER:BEGIN gate-ledger -->
-    <div class="scroll"><table class="gate-ledger"><tr><th>Gate</th><th>Result</th><th>Evidence</th><th>Next action</th></tr><tr data-state="pending"><td>[gate]</td><td></td><td></td><td></td></tr></table></div>
+    <div class="scroll"><table class="gate-ledger">
+        <tr><th>Gate</th><th>Result</th><th>Evidence</th><th>Next action</th></tr>
+        <tr data-state="pass"><td>Plan</td><td>Approved</td><td>burst base 29f5dcfa</td><td>none</td></tr>
+        <tr data-state="pending"><td>Build</td><td>0/1 streams done</td><td>STATUS active streams</td><td>finish the open streams</td></tr>
+        <tr data-state="pending"><td>Tests</td><td>No full run recorded</td><td>.aigile/test-runs.jsonl</td><td>probe records delta runs only; the full run is at ship (--tests, promotion to main)</td></tr>
+        <tr data-state="pending"><td>Reviewer</td><td>No build-stage review recorded</td><td>manifest reviews</td><td>run the build review</td></tr>
+        <tr data-state="pending"><td>Steer</td><td>Not reached</td><td>manifest phases</td><td>reach the steer checkpoint</td></tr>
+        <tr data-state="pending"><td>Ship-review</td><td>Not yet run</td><td>n/a</td><td>runs on the PR to main</td></tr>
+      </table></div>
     <!-- RENDER:END gate-ledger -->
   </section>
 
@@ -524,19 +533,21 @@
     <p class="todo">What the burst learned that its own plan did not predict, one bullet each. If the plan predicted everything, say so - but check first.</p>
   </section>
 
-  <section class="pending">
+  <section>
     <h2>Where the bill went</h2>
     <p class="todo">Rendered by <code>scripts/ag-artefact-render</code>.</p>
     <!-- RENDER:BEGIN cost -->
-    <div class="wf"><div class="wf-row"><span class="wf-lab"><strong><a href="https://p33-acc-prod.up.railway.app/wiki/reference/cost-waterfall-terms.html#term-cost-waterfall-terms-base-case">Base Case</a></strong></span><div class="wf-track"><i class="wf-total" style="left:0;width:100%"></i></div><span class="wf-n">[$]<small>100%</small></span></div></div>
+    <div class="wf"></div>
+    <p class="def">Not recorded: the manifest carries no cost economics yet (a snapshot is recorded with ag-manifest record-token-economics --snapshot at /ag-plan, /ag-probe Step 5 and the release stop).</p>
     <!-- RENDER:END cost -->
   </section>
 
-  <section class="pending">
+  <section>
     <h2>Where the work actually ran</h2>
     <p class="todo">Rendered by <code>scripts/ag-artefact-render</code>; at most one sentence of reading may follow.</p>
     <!-- RENDER:BEGIN routes -->
-    <figure class="mm spend-chart"><svg viewBox="0 0 640 230" role="img" aria-label="Cumulative spend by model"></svg></figure>
+    <p class="def">No spend series recorded for this burst: its manifest's token_economics predates spend_series (ag-cost-report --json, recorded by ag-manifest record-token-economics).</p>
+    <p class="def">Not recorded: the manifest carries no cost economics yet (a snapshot is recorded with ag-manifest record-token-economics --snapshot at /ag-plan, /ag-probe Step 5 and the release stop).</p>
     <!-- RENDER:END routes -->
   </section>
 
