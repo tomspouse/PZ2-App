@@ -1,0 +1,41 @@
+{% extends "base.html" %}
+{% block title %}Guest Search Window — PZ2{% endblock %}
+{% block page_class %}page-wide{% endblock %}
+{% block content %}
+<h1>Guest Search Window</h1>
+<form method="get" class="searchbar">
+  <input type="search" name="q" value="{{ q }}" placeholder="Full name…">
+  <button type="submit" class="btn-inline">Find</button>
+</form>
+{% if guests %}
+<div class="tablewrap">
+<table class="table">
+  <thead><tr><th></th><th>Full name</th><th>Email</th><th>Address</th>
+             <th class="th-btns">History</th></tr></thead>
+  <tbody>
+  {% for g in guests %}
+    <tr>
+      <td>
+        <form method="post" action="{{ url_for('invoices.start') }}">
+          <input type="hidden" name="guest_id" value="{{ g['id'] }}">
+          <button type="submit" class="btn-select">Select</button>
+        </form>
+      </td>
+      <td>{{ g['fullname'] }}</td>
+      <td>{{ g['email'] or '' }}</td>
+      <td>{{ g['address'] or '' }}</td>
+      <td class="row-btns">
+        <a class="mini mini-msgs" href="{{ url_for('guests.messages', guest_id=g['id']) }}">Msgs</a>
+        <a class="mini mini-invs" href="{{ url_for('guests.invoices', guest_id=g['id']) }}">Invs</a>
+        <a class="mini mini-notes" href="{{ url_for('guests.notes', guest_id=g['id']) }}">Notes</a>
+      </td>
+    </tr>
+  {% endfor %}
+  </tbody>
+</table>
+</div>
+{% else %}
+<p class="lede">No guests match{% if q %} “{{ q }}”{% endif %}.</p>
+<a class="btn-link" href="{{ url_for('guests.new', next='invoice') }}">+ Add new guest</a>
+{% endif %}
+{% endblock %}

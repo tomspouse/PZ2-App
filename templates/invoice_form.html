@@ -1,0 +1,110 @@
+{% extends "base.html" %}
+{% block title %}Invoice — PZ2{% endblock %}
+{% block page_class %}page-wide{% endblock %}
+{% block content %}
+<h1>Pz Invoice Generation</h1>
+
+{% if inv is none %}
+{# --- No draft yet: choose the guest --- #}
+<form method="get" action="{{ url_for('invoices.guest_search') }}" class="card">
+  <label for="q">Guest name (full or part)</label>
+  <div class="searchbar">
+    <input id="q" name="q" type="search" placeholder="Start typing a name…" autofocus>
+    <button type="submit" class="btn-inline btn-find">Find</button>
+  </div>
+  <p class="hint">Find opens the Guest Search Window — pick the guest with
+     its select button. Or create the guest first:</p>
+  <a class="btn-link" href="{{ url_for('guests.new', next='invoice') }}">+ Add new guest</a>
+</form>
+
+{% else %}
+{# --- Draft exists: guest chosen --- #}
+<div class="card">
+  <div class="inv-guest">
+    <div>
+      <label>Name</label>
+      <input value="{{ guest['fullname'] }}" disabled>
+    </div>
+    <div>
+      <label>Email</label>
+      <input value="{{ guest['email'] or 'unknown' }}" disabled>
+    </div>
+    <div>
+      <label for="inv-currency">Currency</label>
+      <select id="inv-currency" name="currency" form="curform">
+        {% for c in currencies %}
+        <option value="{{ c['code'] }}" {% if inv['currency'] == c['code'] %}selected{% endif %}>{{ c['code'] }}</option>
+        {% endfor %}
+      </select>
+    </div>
+    <div>
+      <label>&nbsp;</label>
+      <form id="curform" method="post"
+            action="{{ url_for('invoices.change_currency', invoice_id=inv['id']) }}">
+        <button type="submit" class="btn-select">Change</button>
+      </form>
+    </div>
+    <div>
+      <label>KRA PIN</label>
+      <input value="{{ inv['kra_pin'] or '' }}" disabled>
+    </div>
+    <div class="inv-guest-btns">
+      <a class="mini mini-msgs" href="{{ url_for('guests.messages', guest_id=guest['id']) }}">Msgs</a>
+      <a class="mini mini-invs" href="{{ url_for('guests.invoices', guest_id=guest['id']) }}">Invs</a>
+      <a class="mini mini-notes" href="{{ url_for('guests.notes', guest_id=guest['id']) }}">Notes</a>
+    </div>
+  </div>
+  {% if inv['currency'] != 'KES' %}
+  <p class="hint">Rate used: 1 KES = {{ '%.6f' % inv['fx_rate'] }} {{ inv['currency'] }}
+     ({{ inv['fx_source'] }}).</p>
+  {% endif %}
+</div>
+
+<h2 class="inv-heading">Invoice line items</h2>
+{% if lines %}
+<div class="tablewrap">
+<table class="table">
+  <thead><tr><th>Menuref</th><th>Item</th><th class="num">Qty</th>
+             <th class="num">Unit price</th><th>Levy</th><th class="num">Total</th></tr></thead>
+  <tbody>
+  {% for l in lines %}
+    <tr><td>{{ l.menuref }}</td><td>{{ l.menu_item }}</td>
+        <td class="num">{{ l.qty }}</td>
+        <td class="num">{{ money(inv['currency'], l.unit_price) }}</td>
+        <td>{{ l.levy_flag }}</td>
+        <td class="num">{{ money(inv['currency'], l.line_total) }}</td></tr>
+  {% endfor %}
+  </tbody>
+</table>
+</div>
+{% else %}
+<p class="lede">No lines yet — use Add / edit lines.</p>
+{% endif %}
+
+<div class="inv-totals card">
+  <div><span>Total net</span><b>{{ money(inv['currency'], totals.net) }}</b></div>
+  <div><span>Total tourism levy</span><b>{{ money(inv['currency'], totals.levy) }}</b></div>
+  <div><span>Total VAT</span><b>{{ money(inv['currency'], totals.vat) }}</b></div>
+  <div class="inv-grand"><span>Total inv.</span><b>{{ money(inv['currency'], totals.total) }}</b></div>
+  {% if inv['currency'] != 'KES' %}
+  <div><span>Official KES total (eTIMS)</span><b>{{ money('KES', totals.kes_total) }}</b></div>
+  {% endif %}
+</div>
+
+<form method="post" class="inv-actions">
+  <label for="notes">Notes</label>
+  <textarea id="notes" name="notes" rows="2">{{ inv['notes'] or '' }}</textarea>
+  <div class="inv-buttons">
+    <a class="btn-cancel" href="{{ url_for('invoices.lines', invoice_id=inv['id']) }}">ADD / EDIT LINES</a>
+    <button type="submit" class="btn-save"
+            formaction="{{ url_for('invoices.submit', invoice_id=inv['id']) }}">SUBMIT</button>
+    <button type="submit" class="btn-save btn-secondary"
+            formaction="{{ url_for('invoices.save', invoice_id=inv['id']) }}">SAVE</button>
+    <button type="submit" class="btn-cancel btn-danger"
+            formaction="{{ url_for('invoices.cancel', invoice_id=inv['id']) }}">CANCEL</button>
+  </div>
+  <p class="hint">SUBMIT generates the pro-forma and sends it for approval.
+     SAVE keeps it as a draft for later. CANCEL deletes it entirely.</p>
+</form>
+{% endif %}
+{% endblock %}

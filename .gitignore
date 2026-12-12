@@ -1,0 +1,44 @@
+# Secrets and local state - never commit
+instance/
+.env
+*.env
+
+# Real business data - the database lives outside the repo
+*.sqlite3
+*.sqlite3-*
+*.db
+data/
+
+# Python
+__pycache__/
+*.pyc
+venv/
+.venv/
+
+# macOS
+.DS_Store
+# Claude Code local overrides
+.claude/settings.local.json
+.claude/.aigile-notice
+.claude/.aigile-backup-run-*
+CLAUDE.md.aigile-backup
+.aigile/*
+!.aigile/manifests
+!.aigile/manifests/**
+!.aigile/delegation
+!.aigile/delegation/**
+!.aigile/docs-papers-authoring-brief.confirmed-sha
+!.aigile/contrast-scope
+!.aigile/roles.yaml
+!.aigile/roles.policy.json
+!.aigile/test-databases.json
+AIGILE_STATUS.md.lock/
+.aigile/manifests/*.lock/
+.understand-anything/intermediate/
+.understand-anything/diff-overlay.json
+.understand-anything/tmp/
+AIGILE_PLAN/current/turns.jsonl
+**/AIGILE_PLAN/current/turns.jsonl
+AIGILE_PLAN/current/turns.jsonl.resolve.lock/
+**/AIGILE_PLAN/current/turns.jsonl.resolve.lock/
+!.aigile/mutation-runners.tsv

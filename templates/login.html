@@ -1,0 +1,23 @@
+{% extends "base.html" %}
+{% block title %}Sign in — PZ2{% endblock %}
+{% block content %}
+<div class="login-logo-wrap">
+  <img class="login-logo" src="{{ url_for('static', filename='pz2-logo.png') }}"
+       alt="PZ2">
+</div>
+<div class="card card-narrow card-login">
+  <h1>Sign in</h1>
+  <p class="lede">Use your short name. If this is your first time here,
+     you'll be asked to choose a password.</p>
+  <form method="post" action="{{ url_for('login') }}">
+    <label for="name">Name</label>
+    <input id="name" name="name" type="text" autocomplete="username"
+           autocapitalize="none" autofocus required>
+    <label for="password">Password</label>
+    <input id="password" name="password" type="password"
+           autocomplete="current-password">
+    <p class="hint">Leave the password empty if you haven't set one yet.</p>
+    <button type="submit">Sign in</button>
+  </form>
+</div>
+{% endblock %}

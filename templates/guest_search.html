@@ -1,0 +1,55 @@
+{% extends "base.html" %}
+{% block title %}Guests — PZ2{% endblock %}
+{% block page_class %}page-wide{% endblock %}
+{% block content %}
+<div class="screen-head">
+  <h1>Guest Search</h1>
+  <a class="btn-link" href="{{ url_for('guests.new') }}">+ Add a new guest</a>
+</div>
+
+<form method="get" action="{{ url_for('guests.search') }}" class="searchbar">
+  <input type="search" name="q" value="{{ q }}"
+         placeholder="Name, email or address…" autofocus>
+  <input type="hidden" name="sort" value="{{ sort }}">
+  <button type="submit" class="btn-inline">Find</button>
+  <a class="btn-sort {{ 'btn-sort-active' if sort == 'alpha' }}"
+     href="{{ url_for('guests.search', q=q, sort='alpha') }}">Alphabetical</a>
+  <a class="btn-sort {{ 'btn-sort-active' if sort == 'newest' }}"
+     href="{{ url_for('guests.search', q=q, sort='newest') }}">Newest first</a>
+</form>
+
+{% if guests %}
+<div class="tablewrap">
+<table class="table">
+  <thead>
+    <tr><th>Full name</th><th>Email</th><th>Address</th>
+        <th class="th-btns">History</th></tr>
+  </thead>
+  <tbody>
+    {% for g in guests %}
+    <tr>
+      <td><a href="{{ url_for('guests.edit', guest_id=g['id']) }}">{{ g['fullname'] }}</a></td>
+      <td>{{ g['email'] or '' }}</td>
+      <td>{{ g['address'] or '' }}</td>
+      <td class="row-btns">
+        <a class="mini mini-msgs" title="Messages"
+           href="{{ url_for('guests.messages', guest_id=g['id']) }}">Msgs</a>
+        <a class="mini mini-invs" title="Invoices"
+           href="{{ url_for('guests.invoices', guest_id=g['id']) }}">Invs</a>
+        <a class="mini mini-notes" title="Notes"
+           href="{{ url_for('guests.notes', guest_id=g['id']) }}">Notes</a>
+      </td>
+    </tr>
+    {% endfor %}
+  </tbody>
+</table>
+</div>
+<p class="hint">{{ guests | length }} guest{{ '' if guests|length == 1 else 's' }},
+   {{ 'in alphabetical order' if sort == 'alpha' else 'newest first' }}.
+   Click a name to view or edit.</p>
+{% elif q %}
+<p class="lede">No guests match “{{ q }}”.</p>
+{% else %}
+<p class="lede">No guests recorded yet.</p>
+{% endif %}
+{% endblock %}

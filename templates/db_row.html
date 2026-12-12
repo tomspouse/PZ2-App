@@ -1,0 +1,30 @@
+{% extends "base.html" %}
+{% block title %}{{ name }} #{{ row_id }} — Database — PZ2{% endblock %}
+{% block page_class %}page-wide{% endblock %}
+{% block content %}
+<p class="crumb"><a href="{{ url_for('dbbrowser.overview') }}">Database</a> ›
+   <a href="{{ back }}">{{ name }}</a> › row {{ row_id }}</p>
+<div class="screen-head">
+  <h1><code>{{ name }}</code> row {{ row_id }}</h1>
+  <span class="db-readonly">Read-only</span>
+</div>
+
+<div class="tablewrap">
+<table class="table db-detail">
+  <tbody>
+    {% for f in fields %}
+    <tr>
+      <th>{{ f.name }}</th>
+      <td class="{{ 'db-null' if f.null }}{{ ' db-blob' if f.blob }}">
+        {% if f.link %}<a href="{{ f.link }}" title="Open {{ f.ref_table }} row {{ f.text }}">{{ f.text }} → {{ f.ref_table }}</a>
+        {% elif f.null %}(empty)
+        {% else %}<div class="prewrap">{{ f.text }}</div>{% endif %}
+      </td>
+    </tr>
+    {% endfor %}
+  </tbody>
+</table>
+</div>
+<p class="hint">Links marked → open the row they point to in another table.</p>
+<p><a class="btn-sort" href="{{ back }}">← Back to {{ name }}</a></p>
+{% endblock %}

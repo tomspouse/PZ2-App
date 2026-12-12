@@ -1,0 +1,80 @@
+{% extends "base.html" %}
+{% block title %}{{ 'Edit guest' if guest_id else 'New guest' }} — PZ2{% endblock %}
+{% block page_class %}page-wide{% endblock %}
+{% block content %}
+<h1>Pz Guest {{ 'Edit' if guest_id else 'Entry' }} Screen</h1>
+<form method="post" class="card form-grid" data-require="fullname,phone,email">
+  <div class="col">
+    <label for="fullname">Name (first and last) *</label>
+    <input id="fullname" name="fullname" value="{{ v['fullname'] }}" required>
+
+    <label for="email">Email *</label>
+    <input id="email" name="email" type="text" autocomplete="email"
+           value="{{ v['email'] }}" required>
+    <p class="hint">Type <strong>unknown</strong> for Airbnb-only guests.</p>
+
+    <label for="nationality">Nationality</label>
+    <input id="nationality" name="nationality" list="nationality-list"
+           value="{{ v['nationality'] }}">
+    <datalist id="nationality-list">
+      {% for n in nationalities %}<option value="{{ n }}">{% endfor %}
+    </datalist>
+
+    <label for="preferred_language">Language</label>
+    <select id="preferred_language" name="preferred_language">
+      {% for lang in languages %}
+      <option value="{{ lang }}" {% if v['preferred_language'] == lang %}selected{% endif %}>{{ lang }}</option>
+      {% endfor %}
+    </select>
+
+    <label for="preferred_currency">Preferred currency</label>
+    <select id="preferred_currency" name="preferred_currency">
+      <option value=""></option>
+      {% for c in currencies %}
+      <option value="{{ c['code'] }}" {% if v['preferred_currency'] == c['code'] %}selected{% endif %}>{{ c['code'] }}</option>
+      {% endfor %}
+    </select>
+
+    <label for="kra_pin">KRA PIN</label>
+    <input id="kra_pin" name="kra_pin" value="{{ v['kra_pin'] }}">
+    <p class="hint">Only needed if the guest wants the invoice for tax purposes.</p>
+  </div>
+  <div class="col">
+    <label for="phone">Phone *</label>
+    <div class="phone-row">
+      <input id="area_code" name="area_code" type="text" inputmode="numeric"
+             placeholder="Code" title="Country/area code, e.g. 254"
+             value="{{ v['area_code'] }}">
+      <input id="phone" name="phone" type="tel" value="{{ v['phone'] }}" required>
+    </div>
+    <p class="hint">Area code on the left (e.g. 254), number on the right —
+       type <strong>unknown</strong> in the number box if there isn't one.</p>
+
+    <label for="address">Address</label>
+    <textarea id="address" name="address" rows="4">{{ v['address'] }}</textarea>
+
+    <label for="notes">Notes</label>
+    <textarea id="notes" name="notes" rows="6">{{ v['notes'] }}</textarea>
+    {% if guest_id %}
+    <div class="form-history">
+      <a class="btn-history btn-history-msgs"
+         href="{{ url_for('guests.messages', guest_id=guest_id) }}">Msgs</a>
+      <a class="btn-history btn-history-invs"
+         href="{{ url_for('guests.invoices', guest_id=guest_id) }}">Invs</a>
+    </div>
+    {% endif %}
+  </div>
+  <div class="form-actions">
+    {% if guest_id %}
+    <button type="submit" class="btn-save btn-invoice"
+            formaction="{{ url_for('invoices.start') }}" formnovalidate
+            name="guest_id" value="{{ guest_id }}">INVOICE</button>
+    {% endif %}
+    <a class="btn-cancel" href="{{ url_for('guests.search') }}">CANCEL</a>
+    <button type="submit" class="btn-save">SAVE</button>
+  </div>
+</form>
+<p class="hint">* Name, phone and email are required — SAVE stays grey until
+   all three are filled in.</p>
+{% endblock %}
+{% block scripts %}<script src="{{ url_for('static', filename='forms.js') }}"></script>{% endblock %}

@@ -1,0 +1,76 @@
+{% extends "base.html" %}
+{% block title %}Reports — Database — PZ2{% endblock %}
+{% block page_class %}page-wide page-db{% endblock %}
+{% block content %}
+<p class="crumb"><a href="{{ url_for('dbbrowser.overview') }}">Database</a> › Saved reports</p>
+<div class="screen-head">
+  <h1>Saved reports</h1>
+  <span class="db-readonly">Read-only</span>
+</div>
+
+<form method="get" action="{{ url_for('dbbrowser.query') }}" class="searchbar db-filter">
+  <select name="q" aria-label="Report" onchange="this.form.submit()">
+    <option value="">Choose a report…</option>
+    {% for k, qd in queries.items() %}
+    <option value="{{ k }}" {{ 'selected' if k == key }}>{{ qd.title }}</option>
+    {% endfor %}
+  </select>
+  <button type="submit" class="btn-inline">Show</button>
+</form>
+
+{% if report %}
+<p class="lede">{{ report.about }}</p>
+
+{% if report.needs_guest %}
+<form method="get" action="{{ url_for('dbbrowser.query') }}" class="searchbar db-filter">
+  <input type="hidden" name="q" value="{{ key }}">
+  <select name="guest_id" aria-label="Guest" onchange="this.form.submit()">
+    <option value="">Choose a guest…</option>
+    {% for gst in guests %}
+    <option value="{{ gst['id'] }}" {{ 'selected' if gst['id'] == guest_id }}>{{ gst['fullname'] }}
+      ({{ gst['n_bookings'] }} booking{{ '' if gst['n_bookings'] == 1 else 's' }}, {{ gst['n_messages'] }} message{{ '' if gst['n_messages'] == 1 else 's' }})</option>
+    {% endfor %}
+  </select>
+  <button type="submit" class="btn-inline">Show</button>
+</form>
+{% endif %}
+
+{% if result %}
+<div class="db-result-head">
+  <p class="hint">{{ "{:,}".format(result.rows | length) }} row{{ '' if result.rows|length == 1 else 's' }}{% if guest_name %} for {{ guest_name }}{% endif %}.
+     Long text is cut short here; the CSV has it in full.</p>
+  <a class="btn-sort" href="{{ url_for('dbbrowser.query_csv', q=key, guest_id=guest_id) }}">Download CSV</a>
+</div>
+{% if result.rows %}
+<div class="tablewrap">
+<table class="table db-grid">
+  <thead>
+    <tr>{% for c in result.cols %}<th class="{{ 'num' if c in result.numeric }}">{{ c }}</th>{% endfor %}</tr>
+  </thead>
+  <tbody>
+    {% for r in result.rows %}
+    <tr>
+      {% for v in r %}
+      <td class="{{ 'num' if result.cols[loop.index0] in result.numeric }}{{ ' db-null' if v.null }}{{ ' db-long' if v.cut }}">{{ v.text }}</td>
+      {% endfor %}
+    </tr>
+    {% endfor %}
+  </tbody>
+</table>
+</div>
+{% else %}
+<p class="lede">Nothing to show — this report is empty right now.</p>
+{% endif %}
+{% elif report.needs_guest and guest_id is none %}
+<p class="hint">Pick a guest to see their history.</p>
+{% endif %}
+
+{% else %}
+<ul class="db-report-list">
+  {% for k, qd in queries.items() %}
+  <li><a href="{{ url_for('dbbrowser.query', q=k) }}">{{ qd.title }}</a>
+      <span class="hint">{{ qd.about }}</span></li>
+  {% endfor %}
+</ul>
+{% endif %}
+{% endblock %}

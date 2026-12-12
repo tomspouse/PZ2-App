@@ -1,0 +1,103 @@
+{% extends "base.html" %}
+{% block title %}{{ 'Edit item' if item_id else 'New item' }} — PZ2{% endblock %}
+{% block page_class %}page-wide{% endblock %}
+{% block content %}
+<h1>Price-List {{ 'Edit' if item_id else 'Entry' }} Screen</h1>
+<form method="post" enctype="multipart/form-data" class="card form-grid"
+      data-require="menuref,description,price"
+      data-menuref-check="{{ url_for('pricelist.menuref_exists') }}"
+      data-menuref-exclude="{{ item_id or '' }}"
+      data-uom-map='{{ uom_map | tojson }}'
+      data-levy-map='{{ levy_map | tojson }}'
+      data-rate-map='{{ rate_map | tojson }}'>
+  <div class="col">
+    {% if item_id %}
+    <label>Id</label>
+    <input value="{{ item_id }}" disabled>
+    {% endif %}
+
+    <label for="menuref">Menuref (3–10 characters) *</label>
+    <input id="menuref" name="menuref" value="{{ v['menuref'] }}"
+           maxlength="10" autocapitalize="characters" required class="short">
+    <p class="hint hint-menuref" hidden>Already used</p>
+
+    <label for="description">Name *</label>
+    <textarea id="description" name="description" rows="3" required>{{ v['description'] }}</textarea>
+
+    <label for="category_id">Category</label>
+    <select id="category_id" name="category_id" required>
+      <option value=""></option>
+      {% for c in categories %}
+      <option value="{{ c['id'] }}" {% if v['category_id'] == c['id']|string %}selected{% endif %}>{{ c['name'] }}</option>
+      {% endfor %}
+    </select>
+
+    <label for="currency">Currency</label>
+    <select id="currency" name="currency">
+      {% for c in currencies %}
+      <option value="{{ c['code'] }}" {% if v['currency'] == c['code'] %}selected{% endif %}>{{ c['code'] }} — {{ c['name'] }}</option>
+      {% endfor %}
+    </select>
+
+    <label for="price">List price *</label>
+    <input id="price" name="price" type="number" min="0" step="1"
+           value="{{ v['price'] }}" required class="short">
+
+    <label for="kes_price_shown">KES price</label>
+    <input id="kes_price_shown" value="" disabled class="short">
+    <p class="hint">Worked out automatically from the list price and
+       currency; equals the list price when the currency is KES.</p>
+  </div>
+  <div class="col">
+    <label for="unit_of_measure">Unit of measure</label>
+    <select id="unit_of_measure" name="unit_of_measure">
+      <option value=""></option>
+      {% for u in units %}
+      <option value="{{ u }}" {% if v['unit_of_measure'] == u %}selected{% endif %}>{{ u }}</option>
+      {% endfor %}
+    </select>
+
+    <label for="tax_type">Tax code</label>
+    <select id="tax_type" name="tax_type">
+      {% for code, label in tax_types %}
+      <option value="{{ code }}" {% if v['tax_type'] == code %}selected{% endif %}>{{ label }}</option>
+      {% endfor %}
+    </select>
+
+    <label for="tourism_levy_applicable">Tourism levy</label>
+    <select id="tourism_levy_applicable" name="tourism_levy_applicable">
+      <option value="Y" {% if v['tourism_levy_applicable'] == 'Y' %}selected{% endif %}>YES</option>
+      <option value="N" {% if v['tourism_levy_applicable'] == 'N' %}selected{% endif %}>NO</option>
+    </select>
+
+    <label for="image">Image of the item</label>
+    {% if has_image %}
+    <img class="item-image" src="{{ url_for('pricelist.image', item_id=item_id) }}"
+         alt="Current image">
+    <p class="hint">Choose a new file to replace it, or leave empty to keep it.</p>
+    {% endif %}
+    <input id="image" name="image" type="file" accept="image/*">
+  </div>
+  <div class="form-actions">
+    <a class="btn-cancel" href="{{ url_for('pricelist.search') }}">CANCEL</a>
+    <button type="submit" class="btn-save">SAVE</button>
+  </div>
+</form>
+{% if item_id %}
+<form method="post" action="{{ url_for('pricelist.duplicate', item_id=item_id) }}"
+      class="card dup-card">
+  <b>Duplicate</b> this item into another currency:
+  <select name="currency">
+    {% for c in currencies %}{% if c['code'] != v['currency'] %}
+    <option value="{{ c['code'] }}">{{ c['code'] }} — {{ c['name'] }}</option>
+    {% endif %}{% endfor %}
+  </select>
+  <button type="submit" class="btn-inline">Duplicate</button>
+  <p class="hint">Makes a copy priced in that currency (converted from the
+     KES price and rounded up; Menuref gets the currency's letter).</p>
+</form>
+{% endif %}
+<p class="hint">* Menuref, description and price are required — SAVE stays grey
+   until they're filled in, or if the Menuref is already used.</p>
+{% endblock %}
+{% block scripts %}<script src="{{ url_for('static', filename='forms.js') }}"></script>{% endblock %}

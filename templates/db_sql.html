@@ -1,0 +1,121 @@
+{% extends "base.html" %}
+{% block title %}Free SQL — Database — PZ2{% endblock %}
+{% block page_class %}page-wide page-db{% endblock %}
+{% block content %}
+<p class="crumb"><a href="{{ url_for('dbbrowser.overview') }}">Database</a> › Free SQL</p>
+<div class="screen-head">
+  <h1>Free SQL</h1>
+  <span class="db-readonly">Read-only</span>
+</div>
+<p class="lede">Ask in plain English or write SQL yourself. Either way you see the
+   SQL before it runs, up to {{ "{:,}".format(cap) }} rows are shown, and nothing
+   here can change data.</p>
+
+<div class="db-tabs" role="tablist">
+  <a role="tab" href="{{ url_for('dbbrowser.free_sql', tab='english') }}" data-tab="english"
+     class="db-tab {{ 'db-tab-on' if tab == 'english' }}" aria-selected="{{ 'true' if tab == 'english' else 'false' }}">1 · Ask in English</a>
+  <a role="tab" href="{{ url_for('dbbrowser.free_sql') }}" data-tab="sql"
+     class="db-tab {{ 'db-tab-on' if tab == 'sql' }}" aria-selected="{{ 'true' if tab == 'sql' else 'false' }}">2 · Check &amp; run SQL</a>
+</div>
+
+<section class="db-panel" id="panel-english" {% if tab != 'english' %}hidden{% endif %}>
+  {% if ask_status %}
+  <div class="notices"><p class="notice">{{ ask_status }}</p></div>
+  {% endif %}
+  <form method="post" action="{{ url_for('dbbrowser.free_sql') }}">
+    <input type="hidden" name="action" value="translate">
+    <label for="question">Your question</label>
+    <textarea id="question" name="question" rows="3" maxlength="2000"
+              placeholder="e.g. Which suites earned the most host payout this year?"
+              {% if tab == 'english' %}autofocus{% endif %}>{{ question }}</textarea>
+    <div class="db-sql-actions">
+      <button type="submit" class="btn-inline" {% if ask_status %}disabled{% endif %}>Write the SQL</button>
+      <span class="hint">Claude writes the query; you check it on the next tab, then press Run.</span>
+    </div>
+  </form>
+  {% if ask_error %}
+  <div class="notices"><p class="notice db-sql-error">{{ ask_error }}</p></div>
+  {% endif %}
+  <p class="hint">What is sent to Anthropic: your question, the list of tables and
+     columns (never password hashes), and the notification-type names. No guest,
+     booking or invoice records are sent — but anything you type in the question is.</p>
+</section>
+
+<section class="db-panel" id="panel-sql" {% if tab != 'sql' %}hidden{% endif %}>
+  {% if explanation %}
+  <div class="db-explain">
+    <p><b>Claude's SQL for:</b> “{{ question }}”</p>
+    <p>{{ explanation }}</p>
+    <p class="hint">Check it below — edit it if you like — then press Run.</p>
+  </div>
+  {% endif %}
+
+  <p class="db-links">
+    {% for title, _ in examples %}
+    <a class="btn-sort" href="{{ url_for('dbbrowser.free_sql', example=loop.index0) }}">{{ title }}</a>
+    {% endfor %}
+  </p>
+
+  <form method="post" action="{{ url_for('dbbrowser.free_sql') }}" class="db-sql-form">
+    <input type="hidden" name="action" value="run">
+    <input type="hidden" name="question" value="{{ question }}">
+    <label for="sql">SQL</label>
+    <textarea id="sql" name="sql" rows="10" spellcheck="false"
+              placeholder="SELECT * FROM guest LIMIT 10"
+              {% if tab == 'sql' %}autofocus{% endif %}>{{ sql }}</textarea>
+    <div class="db-sql-actions">
+      <button type="submit" class="btn-inline">Run</button>
+      <button type="submit" name="csv" value="1" class="btn-inline btn-done">Download CSV</button>
+      <span class="hint">Tip: Ctrl/Cmd + Enter runs it.</span>
+    </div>
+  </form>
+
+  {% if error %}
+  <div class="notices"><p class="notice db-sql-error">{{ error }}</p></div>
+  {% endif %}
+
+  {% if result %}
+  <p class="hint db-count">
+    {{ "{:,}".format(result.rows | length) }} row{{ '' if result.rows|length == 1 else 's' }}{% if result.capped %} — stopped at {{ "{:,}".format(cap) }}; add a WHERE or LIMIT to narrow it{% endif %}.
+    Long text is cut short here; the CSV has it in full.
+  </p>
+  {% if result.rows %}
+  <div class="tablewrap">
+  <table class="table db-grid">
+    <thead><tr>{% for c in result.cols %}<th>{{ c }}</th>{% endfor %}</tr></thead>
+    <tbody>
+      {% for r in result.rows %}
+      <tr>{% for v in r %}<td class="{{ 'db-null' if v.null }}{{ ' db-blob' if v.blob }}{{ ' db-long' if v.cut }}">{{ v.text }}</td>{% endfor %}</tr>
+      {% endfor %}
+    </tbody>
+  </table>
+  </div>
+  {% endif %}
+  {% endif %}
+</section>
+{% endblock %}
+
+{% block scripts %}
+<script>
+  // Switch tabs without a page load; the links still work without JavaScript.
+  document.querySelectorAll(".db-tab").forEach(function (t) {
+    t.addEventListener("click", function (e) {
+      e.preventDefault();
+      document.querySelectorAll(".db-tab").forEach(function (o) {
+        var on = o === t;
+        o.classList.toggle("db-tab-on", on);
+        o.setAttribute("aria-selected", on ? "true" : "false");
+        document.getElementById("panel-" + o.dataset.tab).hidden = !on;
+      });
+      var box = document.querySelector("#panel-" + t.dataset.tab + " textarea");
+      if (box) box.focus();
+    });
+  });
+  document.getElementById("sql").addEventListener("keydown", function (e) {
+    if (e.key === "Enter" && (e.metaKey || e.ctrlKey)) { e.preventDefault(); this.form.submit(); }
+  });
+  document.getElementById("question").addEventListener("keydown", function (e) {
+    if (e.key === "Enter" && (e.metaKey || e.ctrlKey)) { e.preventDefault(); this.form.submit(); }
+  });
+</script>
+{% endblock %}

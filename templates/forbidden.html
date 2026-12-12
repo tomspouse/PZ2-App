@@ -1,0 +1,10 @@
+{% extends "base.html" %}
+{% block title %}Not allowed — PZ2{% endblock %}
+{% block content %}
+<div class="card card-narrow">
+  <h1>Not allowed</h1>
+  <p class="lede">Your role doesn't give access to that screen.
+     If you think it should, speak to the sysadmin.</p>
+  <p><a href="{{ url_for('home') }}">Back to the Home Screen</a></p>
+</div>
+{% endblock %}

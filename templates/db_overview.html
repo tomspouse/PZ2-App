@@ -1,0 +1,39 @@
+{% extends "base.html" %}
+{% block title %}Database — PZ2{% endblock %}
+{% block page_class %}page-wide{% endblock %}
+{% block content %}
+<div class="screen-head">
+  <h1>Database</h1>
+  <span class="db-readonly">Read-only</span>
+</div>
+<p class="lede">Every table in the database and how many rows it holds.
+   Click a table to look through it. Nothing on these screens can change any data.</p>
+<p class="db-links"><a class="btn-sort" href="{{ url_for('dbbrowser.query') }}">Saved reports →</a>
+  {% if can_sql %}<a class="btn-sort" href="{{ url_for('dbbrowser.free_sql') }}">Free SQL →</a>{% endif %}</p>
+
+{% for title, tables in groups %}
+<h2 class="db-group">{{ title }}</h2>
+{% if tables %}
+<div class="tablewrap">
+<table class="table">
+  <thead>
+    <tr><th>Table</th><th class="num">Rows</th><th class="num">Columns</th></tr>
+  </thead>
+  <tbody>
+    {% for t in tables %}
+    <tr>
+      <td><a href="{{ url_for('dbbrowser.table', name=t.name) }}"><code>{{ t.name }}</code></a></td>
+      <td class="num">{{ "{:,}".format(t.rows) }}</td>
+      <td class="num">{{ t.columns }}</td>
+    </tr>
+    {% endfor %}
+  </tbody>
+</table>
+</div>
+{% else %}
+<p class="hint">None of these tables exist in this database.</p>
+{% endif %}
+{% endfor %}
+
+<p class="hint">Database file: <code>{{ db_path }}</code></p>
+{% endblock %}

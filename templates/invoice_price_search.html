@@ -1,0 +1,39 @@
+{% extends "base.html" %}
+{% block title %}Price-List Search — PZ2{% endblock %}
+{% block page_class %}page-wide{% endblock %}
+{% block content %}
+<h1>Price-List Search</h1>
+<form method="get" class="searchbar">
+  <input type="hidden" name="invoice" value="{{ invoice }}">
+  <input type="search" name="q" value="{{ q }}" placeholder="Menuref or description…">
+  <button type="submit" class="btn-inline">Find</button>
+</form>
+{% if items %}
+<div class="tablewrap">
+<table class="table">
+  <thead><tr><th></th><th>Menuref</th><th>Name</th>
+             <th class="num">List price</th></tr></thead>
+  <tbody>
+  {% for it in items %}
+    <tr>
+      <td>
+        <form method="post" action="{{ url_for('invoices.lines', invoice_id=invoice) }}">
+          <input type="hidden" name="menuref" value="{{ it['menuref'] }}">
+          <input type="hidden" name="qty" value="1">
+          <button type="submit" class="btn-select">Select</button>
+        </form>
+      </td>
+      <td>{{ it['menuref'] }}</td>
+      <td>{{ it['description'] }}</td>
+      <td class="num">{{ '{:,}'.format(it['price']) }}</td>
+    </tr>
+  {% endfor %}
+  </tbody>
+</table>
+</div>
+<p class="hint">Select adds the item with quantity 1 — adjust the quantity
+   on the lines screen.</p>
+{% else %}
+<p class="lede">No active items match{% if q %} “{{ q }}”{% endif %}.</p>
+{% endif %}
+{% endblock %}

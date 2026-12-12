@@ -1,0 +1,25 @@
+{% extends "base.html" %}
+{% block title %}Unfinished invoices — PZ2{% endblock %}
+{% block page_class %}page-wide{% endblock %}
+{% block content %}
+<h1>Continue an invoice</h1>
+{% if drafts %}
+<div class="tablewrap">
+<table class="table">
+  <thead><tr><th></th><th>Guest</th><th>Started</th><th>Currency</th>
+             <th class="num">Lines</th></tr></thead>
+  <tbody>
+  {% for d in drafts %}
+    <tr>
+      <td><a class="btn-select" href="{{ url_for('invoices.edit', invoice_id=d['id']) }}">Open</a></td>
+      <td>{{ d['fullname'] }}</td><td>{{ d['created_at'] }}</td>
+      <td>{{ d['currency'] }}</td><td class="num">{{ d['n_lines'] }}</td>
+    </tr>
+  {% endfor %}
+  </tbody>
+</table>
+</div>
+{% else %}
+<p class="lede">No unfinished invoices — start a new one from the Home Screen.</p>
+{% endif %}
+{% endblock %}

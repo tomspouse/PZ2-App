@@ -1,0 +1,34 @@
+{% extends "base.html" %}
+{% block title %}Approvals — PZ2{% endblock %}
+{% block page_class %}page-wide{% endblock %}
+{% block content %}
+<h1>Invoices awaiting approval</h1>
+{% if rows %}
+{% for r in rows %}
+<div class="card approval">
+  <p><b>Ref {{ r['id'] }}</b> — {{ r['fullname'] }} ({{ r['currency'] }}),
+     raised by {{ r['clerk'] }}, submitted {{ r['submitted_at'] }} —
+     <a href="{{ url_for('invoices.document', invoice_id=r['id']) }}"
+        target="_blank">open the pro-forma PDF</a></p>
+  <form method="post" enctype="multipart/form-data"
+        action="{{ url_for('invoices.approve', invoice_id=r['id']) }}"
+        class="approval-form">
+    <div>
+      <label for="number-{{ r['id'] }}">eTIMS invoice number</label>
+      <input id="number-{{ r['id'] }}" name="number" inputmode="numeric" class="short" required>
+    </div>
+    <div>
+      <label for="pdf-{{ r['id'] }}">Official eTIMS invoice (PDF, optional)</label>
+      <input id="pdf-{{ r['id'] }}" name="official_pdf" type="file" accept="application/pdf">
+    </div>
+    <button type="submit" class="btn-inline">Approve</button>
+  </form>
+  <p class="hint">Enter the pro-forma's details into eTIMS by hand, then record
+     the number it issued here; uploading the official PDF replaces the
+     pro-forma as the stored document.</p>
+</div>
+{% endfor %}
+{% else %}
+<p class="lede">Nothing waiting — all submitted invoices are approved.</p>
+{% endif %}
+{% endblock %}

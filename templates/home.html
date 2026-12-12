@@ -1,0 +1,100 @@
+{% extends "base.html" %}
+{% block title %}Home — PZ2{% endblock %}
+{% block content %}
+<div class="welcome">
+  <h1>Karibu, {{ user['name'] }}</h1>
+  <p class="lede">
+    {% if user_roles %}
+      Signed in as {{ user_roles | join(' and ') }}.
+    {% else %}
+      Your account has no role yet, so nothing is available.
+      Ask the sysadmin to assign you one.
+    {% endif %}
+  </p>
+</div>
+
+<h2 class="tasks-head">To do <span class="tasks-sub">— most urgent first</span></h2>
+{% if tasks %}
+<ol class="tasks">
+  {% for t in tasks %}
+  <li class="task task-{{ t.priority | lower }}">
+    <div class="task-main">
+      <span class="prio prio-{{ t.priority | lower }}">{{ t.priority }}</span>
+      <span class="task-title">{{ t.title }}</span>
+      <div class="task-meta">
+        {% if t.auto %}<span class="task-auto">from the data</span>{% endif %}
+        {% if not t.auto and t.assignee %}for {{ t.assignee }}{% endif %}
+        {% if not t.auto and not t.assignee %}for anyone{% endif %}
+        {% if t.due and not t.auto %}· due {{ t.due }}{% endif %}
+        {% if t.overdue and not t.auto %}<span class="task-overdue">overdue</span>{% endif %}
+        {% if not t.auto and t.creator %}· added by {{ t.creator }}{% endif %}
+      </div>
+      {% if t.details %}
+      <ul class="task-details">
+        {% for d in t.details %}<li>{{ d }}</li>{% endfor %}
+      </ul>
+      {% endif %}
+    </div>
+    <div class="task-action">
+      {% if t.auto and t.link %}
+        <a class="btn-task" href="{{ t.link }}">{{ t.button }}</a>
+      {% elif not t.auto %}
+        <form method="post" action="{{ url_for('todos.done', todo_id=t.id) }}">
+          <button type="submit" class="btn-task btn-done">Done</button>
+        </form>
+      {% endif %}
+    </div>
+  </li>
+  {% endfor %}
+</ol>
+{% else %}
+<p class="lede">Nothing to do right now.</p>
+{% endif %}
+
+{% if todo_ready %}
+<details class="card task-add" {% if not tasks %}open{% endif %}>
+  <summary>+ Add a task</summary>
+  <form method="post" action="{{ url_for('todos.add') }}">
+    <label for="title">What needs doing</label>
+    <input id="title" name="title" maxlength="200" required>
+    <div class="task-add-row">
+      <div>
+        <label for="priority">Priority</label>
+        <select id="priority" name="priority">
+          {% for p in priorities %}
+          <option {{ 'selected' if p == 'Normal' }}>{{ p }}</option>
+          {% endfor %}
+        </select>
+      </div>
+      <div>
+        <label for="due_date">Due (optional)</label>
+        <input id="due_date" name="due_date" type="date">
+      </div>
+      <div>
+        <label for="assigned_to">For</label>
+        <select id="assigned_to" name="assigned_to">
+          <option value="">Anyone</option>
+          {% for u in users %}<option value="{{ u['id'] }}">{{ u['name'] }}</option>{% endfor %}
+        </select>
+      </div>
+    </div>
+    <button type="submit">Add task</button>
+  </form>
+</details>
+{% endif %}
+
+{% if recently_done %}
+<h2 class="tasks-head tasks-done-head">Done in the last day</h2>
+<ul class="tasks-done">
+  {% for d in recently_done %}
+  <li>
+    <s>{{ d['title'] }}</s>
+    <span class="task-meta">by {{ d['done_by_name'] or '?' }}</span>
+    <form method="post" action="{{ url_for('todos.undo', todo_id=d['id']) }}">
+      <button type="submit" class="btn-undo">Undo</button>
+    </form>
+  </li>
+  {% endfor %}
+</ul>
+{% endif %}
+{% endblock %}

@@ -1,0 +1,62 @@
+{% extends "base.html" %}
+{% block title %}{{ name }} — Database — PZ2{% endblock %}
+{% block page_class %}page-wide page-db{% endblock %}
+{% block content %}
+<p class="crumb"><a href="{{ url_for('dbbrowser.overview') }}">Database</a> › {{ name }}</p>
+<div class="screen-head">
+  <h1><code>{{ name }}</code></h1>
+  <span class="db-readonly">Read-only</span>
+</div>
+
+<form method="get" action="{{ url_for('dbbrowser.table', name=name) }}" class="searchbar db-filter">
+  <select name="fcol" aria-label="Column to search">
+    {% for c in cols %}<option {{ 'selected' if c == fcol }}>{{ c }}</option>{% endfor %}
+  </select>
+  <input type="search" name="q" value="{{ q }}" placeholder="contains…">
+  {% if sort %}<input type="hidden" name="sort" value="{{ sort }}">
+  <input type="hidden" name="dir" value="{{ 'desc' if desc else 'asc' }}">{% endif %}
+  <button type="submit" class="btn-inline">Filter</button>
+  {% if q %}<a class="btn-sort" href="{{ link(q='', page=1) }}">Clear</a>{% endif %}
+</form>
+
+<p class="hint db-count">
+  {% if total %}Rows {{ "{:,}".format(first) }}–{{ "{:,}".format(last) }} of {{ "{:,}".format(total) }}{% else %}No rows{% endif %}
+  {% if q %} where <code>{{ fcol }}</code> contains “{{ q }}”{% endif %}
+  {% if sort %} · sorted by <code>{{ sort }}</code> {{ '↓' if desc else '↑' }}{% endif %}
+  · click a column name to sort, a row number to see the whole row.
+</p>
+
+{% if grid %}
+<div class="tablewrap">
+<table class="table db-grid">
+  <thead>
+    <tr>
+      <th class="num">#</th>
+      {% for c in cols %}
+      <th><a class="db-sort {{ 'db-sort-on' if c == sort }}"
+             href="{{ link(sort=c, dir='asc' if (c != sort or desc) else 'desc', page=1) }}">{{ c }}{% if c == sort %} {{ '↓' if desc else '↑' }}{% endif %}</a></th>
+      {% endfor %}
+    </tr>
+  </thead>
+  <tbody>
+    {% for r in grid %}
+    <tr>
+      <td class="num"><a href="{{ url_for('dbbrowser.row', name=name, row_id=r.rowid) }}">{{ r.rowid }}</a></td>
+      {% for v in r.cells %}
+      <td class="{{ 'db-null' if v.null }}{{ ' db-blob' if v.blob }}{{ ' db-long' if v.cut }}">{{ v.text }}</td>
+      {% endfor %}
+    </tr>
+    {% endfor %}
+  </tbody>
+</table>
+</div>
+{% endif %}
+
+{% if pages > 1 %}
+<nav class="db-pager">
+  {% if page > 1 %}<a class="btn-sort" href="{{ link(page=page-1) }}">← Previous</a>{% else %}<span></span>{% endif %}
+  <span class="hint">Page {{ page }} of {{ pages }}</span>
+  {% if page < pages %}<a class="btn-sort" href="{{ link(page=page+1) }}">Next →</a>{% else %}<span></span>{% endif %}
+</nav>
+{% endif %}
+{% endblock %}

@@ -1,0 +1,45 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>{% block title %}PZ2{% endblock %}</title>
+  <link rel="stylesheet" href="{{ url_for('static', filename='style.css') }}">
+</head>
+<body>
+  <header class="masthead">
+    <a class="brand" href="{{ url_for('home') }}">
+      <img class="brand-logo" src="{{ url_for('static', filename='pz2-logo.png') }}"
+           alt="PZ2">
+    </a>
+    {% if session.get('user_id') %}
+    <nav class="masthead-nav">
+      {% if request.endpoint != 'home' %}<a href="{{ url_for('home') }}">Home</a>{% endif %}
+      <a href="{{ url_for('logout') }}">Sign out</a>
+    </nav>
+    {% endif %}
+  </header>
+  {% if menu %}
+  <nav class="menubar" aria-label="Sections">
+    {% for s in menu %}
+    <a href="{{ url_for(s.endpoint) }}"
+       class="{{ 'menubar-active' if request.endpoint == s.endpoint }}">{{ s.menu }}</a>
+    {% endfor %}
+  </nav>
+  {% endif %}
+
+  <main class="page {% block page_class %}{% endblock %}">
+    {% with messages = get_flashed_messages() %}
+      {% if messages %}
+        <div class="notices">
+          {% for m in messages %}<p class="notice">{{ m }}</p>{% endfor %}
+        </div>
+      {% endif %}
+    {% endwith %}
+    {% block content %}{% endblock %}
+  </main>
+
+  <footer class="footer">PZ2</footer>
+  {% block scripts %}{% endblock %}
+</body>
+</html>

@@ -1,0 +1,46 @@
+{% extends "base.html" %}
+{% block title %}Price list — PZ2{% endblock %}
+{% block page_class %}page-wide{% endblock %}
+{% block content %}
+<div class="screen-head">
+  <h1>Price-List Search</h1>
+  {% if can_edit %}
+  <a class="btn-link" href="{{ url_for('pricelist.new') }}">+ Add a new item</a>
+  {% endif %}
+</div>
+
+<form method="get" action="{{ url_for('pricelist.search') }}" class="searchbar">
+  <input type="search" name="q" value="{{ q }}"
+         placeholder="Menuref or description…" autofocus>
+  <button type="submit" class="btn-inline">Find</button>
+</form>
+
+{% if items %}
+<div class="tablewrap">
+<table class="table">
+  <thead>
+    <tr><th>Menuref</th><th>Name</th><th class="num">List price</th></tr>
+  </thead>
+  <tbody>
+    {% for it in items %}
+    <tr>
+      <td>
+        {% if can_edit %}
+        <a href="{{ url_for('pricelist.edit', item_id=it['id']) }}">{{ it['menuref'] }}</a>
+        {% else %}{{ it['menuref'] }}{% endif %}
+      </td>
+      <td>{{ it['description'] }}</td>
+      <td class="num">{{ it['price_fmt'] }}</td>
+    </tr>
+    {% endfor %}
+  </tbody>
+</table>
+</div>
+<p class="hint">{{ items | length }} active item{{ '' if items|length == 1 else 's' }},
+   newest first.{% if can_edit %} Click a Menuref to view or edit.{% endif %}</p>
+{% elif q %}
+<p class="lede">No active items match “{{ q }}”.</p>
+{% else %}
+<p class="lede">The price list is empty.</p>
+{% endif %}
+{% endblock %}

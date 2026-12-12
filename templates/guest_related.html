@@ -1,0 +1,46 @@
+{% extends "base.html" %}
+{% block title %}Guest history — PZ2{% endblock %}
+{% block page_class %}page-wide{% endblock %}
+{% block content %}
+<p class="crumb"><a href="{{ url_for('guests.search') }}">← Back to Guest Search</a></p>
+
+{% if kind == 'invoices' %}
+<h1>Invoices — {{ guest['fullname'] }}</h1>
+{% if rows %}
+<div class="tablewrap">
+<table class="table">
+  <thead><tr><th>Invoice no.</th><th>Date</th><th>Currency</th>
+             <th class="num">Total</th></tr></thead>
+  <tbody>
+    {% for r in rows %}
+    <tr>
+      <td>{{ r['number'] if r['number'] is not none else '(draft)' }}</td>
+      <td>{{ r['invoice_date'] }}</td>
+      <td>{{ r['currency'] }}</td>
+      <td class="num">{{ '{:,}'.format(r['total']) }}</td>
+    </tr>
+    {% endfor %}
+  </tbody>
+</table>
+</div>
+{% else %}
+<p class="lede">No invoices recorded for this guest.</p>
+{% endif %}
+
+{% elif kind == 'messages' %}
+<h1>Messages — {{ guest['fullname'] }}</h1>
+<p class="lede">No messages recorded for this guest.</p>
+<p class="hint">Email history will appear here once guest-linked messages
+   are added in a later phase.</p>
+
+{% else %}
+<h1>Notes — {{ guest['fullname'] }}</h1>
+{% if guest['notes'] %}
+<div class="card"><p class="prewrap">{{ guest['notes'] }}</p></div>
+{% else %}
+<p class="lede">No notes recorded for this guest.</p>
+{% endif %}
+<p class="hint">Notes are edited on the guest's entry screen —
+   <a href="{{ url_for('guests.edit', guest_id=guest['id']) }}">open it here</a>.</p>
+{% endif %}
+{% endblock %}
