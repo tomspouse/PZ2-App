@@ -241,7 +241,13 @@
     "path": "AIGILE_PLAN/closed/2026-12-12-security-patch-29f5dcf",
     "recorded_at": "2026-12-12T19:54:34Z"
   },
-  "archive_receipts": [],
+  "archive_receipts": [
+    {
+      "archive_commit": "f3a67ebcf2e1f84dd69eb42240e018bf90da5c23",
+      "archive_path": "AIGILE_PLAN/closed/2026-12-12-security-patch-29f5dcf",
+      "recorded_at": "2026-12-12T19:54:34Z"
+    }
+  ],
   "refreezes": [],
   "reviews": {
     "openai": [
