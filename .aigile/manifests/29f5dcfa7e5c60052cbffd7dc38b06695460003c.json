@@ -186,6 +186,30 @@
       "critique_sha256": "614db413903b5873f4672c98bfa610174c48d22e73d0b816e5f65e80bc6fcda8",
       "critique_bytes": 1573,
       "family_source": "detected"
+    },
+    {
+      "sequence": 6,
+      "recorded_at": "2026-12-12T19:38:47Z",
+      "attempt": 4,
+      "outcome": "success",
+      "required_at_dispatch": true,
+      "burst_sha": "29f5dcfa7e5c60052cbffd7dc38b06695460003c",
+      "profile_id": "claude-codex-opencode",
+      "profile_digest": "d6e581953d4230e7b0619eb2eba43ad9bd3c71ecaa96690e8504449de4fd0c12",
+      "route_token": "f85431363ab5097e51d844214329df31f62dae3ce0f9fe3e471ccccb445a70ee",
+      "route_token_digest": "faf836d1cfe2bd437279f924adc5e829641ee6556bb97ea996d01da39ba3c53c",
+      "seat": "reviewer",
+      "model_record_id": "codex_native",
+      "family": "openai",
+      "access_method": "codex-cli",
+      "model": "gpt-6.1-sol",
+      "provider_id": "codex",
+      "authority_class": "builder",
+      "stage": "build",
+      "critique_path": "AIGILE_PLAN/current/build_round_4/reviewer.md",
+      "critique_sha256": "a46876d9a5bbee46d74b391034f612837d1f4c3cd51856b94c0b4a1420275a50",
+      "critique_bytes": 814,
+      "family_source": "detected"
     }
   ],
   "ship_fallback_authorizations": [],
@@ -244,6 +268,23 @@
         "critique_sha256": "614db413903b5873f4672c98bfa610174c48d22e73d0b816e5f65e80bc6fcda8",
         "critique_bytes": 1573,
         "round": 3
+      },
+      {
+        "recorded_at": "2026-12-12T19:38:47Z",
+        "stage": "build",
+        "summary": "build verification review 3",
+        "reviewed_head": "14460d20a490c491a8d7410d761c0ae6fa0c279b",
+        "findings_count": 0,
+        "reviewer_family": "openai",
+        "reviewer_model": "gpt-6.1-sol",
+        "reviewer_family_source": "resolver",
+        "governance_sequence": 6,
+        "governance_route_token_digest": "faf836d1cfe2bd437279f924adc5e829641ee6556bb97ea996d01da39ba3c53c",
+        "burst_sha": "29f5dcfa7e5c60052cbffd7dc38b06695460003c",
+        "critique_path": "AIGILE_PLAN/current/build_round_4/reviewer.md",
+        "critique_sha256": "a46876d9a5bbee46d74b391034f612837d1f4c3cd51856b94c0b4a1420275a50",
+        "critique_bytes": 814,
+        "round": 4
       }
     ]
   },
@@ -1498,6 +1539,63 @@
             "input": 3459,
             "output": 889,
             "cache_read": 45824,
+            "cache_write": 0
+          }
+        }
+      ]
+    },
+    {
+      "seat": "Reviewer",
+      "provider": "openai",
+      "model": "gpt-6.1-sol@high",
+      "session_id": "01a26bc3-3b2b-78b3-97b6-02c7bdcad3f1",
+      "turn_id": "1",
+      "tokens": {
+        "input": 26761,
+        "output": 1031,
+        "cache_read": 108288,
+        "cache_write": 0
+      },
+      "cost": null,
+      "coverage": "observed",
+      "unavailable_cause": null,
+      "recorded_at": "2026-12-12T19:38:37Z",
+      "dispatch_id": "c0f348a9-288b-4e46-8857-47dd09b853da",
+      "stream": "unattributed",
+      "caps": {
+        "tool_calls": 20,
+        "turns": 2
+      },
+      "observed": {
+        "tool_calls": 3,
+        "turns": 1
+      },
+      "capped": false,
+      "requests": [
+        {
+          "context": 42039,
+          "tokens": {
+            "input": 18743,
+            "output": 83,
+            "cache_read": 23296,
+            "cache_write": 0
+          }
+        },
+        {
+          "context": 43067,
+          "tokens": {
+            "input": 1083,
+            "output": 164,
+            "cache_read": 41984,
+            "cache_write": 0
+          }
+        },
+        {
+          "context": 49943,
+          "tokens": {
+            "input": 6935,
+            "output": 784,
+            "cache_read": 43008,
             "cache_write": 0
           }
         }
