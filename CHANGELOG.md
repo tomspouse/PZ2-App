@@ -30,6 +30,9 @@
   demo passwords in `instance/demo_credentials.txt`. See README.md.
 - Test suites moved to `tests/`; run all four with `python3 -m pytest`
   (`pip install -r requirements-dev.txt` first). Each runs in its own process.
+- Review fixes: `seed_demo.py` ignores `PZ2_DB` and never overwrites a
+  `--db` file; the login throttle forgets names never tried again; a user
+  with no password gets the same message as a wrong password.
 - No schema change.
 
 ## 2026-11-18 — Claude Code (for John) — Database Browser tests

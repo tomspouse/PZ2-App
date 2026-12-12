@@ -137,10 +137,8 @@ def login():
             flash("Too many failed attempts. Wait 15 minutes and try again.")
             return render_template("login.html"), 429
         user = get_user_by_name(name)
-        if user is not None and user["password_hash"] is None:
-            flash("Your account has no password yet. Ask the Sysadmin to set one.")
-        elif user is not None and check_password_hash(user["password_hash"],
-                                                      password):
+        if (user is not None and user["password_hash"] is not None
+                and check_password_hash(user["password_hash"], password)):
             security.login_throttle.clear(name, addr)
             session.clear()
             session["user_id"] = user["id"]

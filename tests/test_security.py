@@ -103,8 +103,8 @@ print("First login:")
 c = app.test_client()
 for pw in ("", "anything-at-all"):
     r = c.post("/login", data={"name": "Newbie", "password": pw}, follow_redirects=True)
-    check(f"a user with no password can't get in (password {pw!r})",
-          "Ask the Sysadmin" in body(r) and "Sign in" in body(r))
+    check(f"a user with no password can't get in, and isn't told why (password {pw!r})",
+          "Name or password not recognised" in body(r) and "Sign out" not in body(r))
 check("and no password was set for them",
       q("SELECT password_hash FROM users WHERE name='Newbie'")[0] is None)
 check("/set-password no longer works signed out",
@@ -152,6 +152,24 @@ check("throttle locks at 5 failures", th.is_locked("x", "1.2.3.4"))
 check("throttle is per address", not th.is_locked("x", "5.6.7.8"))
 clock[0] += security.THROTTLE_WINDOW_SECONDS + 1
 check("throttle releases after the window", not th.is_locked("x", "1.2.3.4"))
+for i in range(50):
+    th.record_failure(f"made-up-{i}", "9.9.9.9")
+clock[0] += security.THROTTLE_WINDOW_SECONDS + 1
+th.record_failure("one-more", "9.9.9.9")
+check("names never tried again are forgotten after the window (no memory growth)",
+      len(th) == 1)
+
+print("Demo seed safety:")
+import subprocess, sys  # noqa: E401,E402
+victim = os.path.join(tmpdir, "real.sqlite3")
+open(victim, "wb").write(b"pretend real data")
+env = dict(os.environ, PZ2_DB=victim)
+subprocess.run([sys.executable, "-B", "seed_demo.py", "--db", victim, "--force"],
+               env=env, capture_output=True, text=True)
+check("seed_demo --db never overwrites an existing file, even with --force",
+      open(victim, "rb").read() == b"pretend real data")
+src_seed = open("seed_demo.py").read()
+check("seed_demo ignores PZ2_DB", 'os.environ.get("PZ2_DB"' not in src_seed)
 
 print("Invoice PDFs, approvals and totals:")
 said = t  # signed in as Said above

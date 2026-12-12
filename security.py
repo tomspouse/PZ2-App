@@ -5,6 +5,7 @@ import hmac
 import secrets
 import threading
 import time
+from collections import OrderedDict
 
 from flask import abort, request, session
 
@@ -59,7 +60,9 @@ class LoginThrottle:
         self.max_failures = max_failures
         self.window = window
         self.clock = clock
-        self._failures: dict[tuple[str, str], list[float]] = {}
+        # Ordered by each key's latest failure, so expired keys - including
+        # names never tried again - are dropped from the front.
+        self._failures: OrderedDict[tuple[str, str], list[float]] = OrderedDict()
         self._lock = threading.Lock()
 
     def _key(self, name: str, addr: str | None) -> tuple[str, str]:
@@ -67,6 +70,11 @@ class LoginThrottle:
 
     def _recent(self, key: tuple[str, str]) -> list[float]:
         cutoff = self.clock() - self.window
+        while self._failures:
+            oldest = next(iter(self._failures))
+            if self._failures[oldest][-1] > cutoff:
+                break
+            self._failures.pop(oldest)
         recent = [t for t in self._failures.get(key, []) if t > cutoff]
         if recent:
             self._failures[key] = recent
@@ -82,6 +90,11 @@ class LoginThrottle:
         with self._lock:
             key = self._key(name, addr)
             self._failures[key] = self._recent(key) + [self.clock()]
+            self._failures.move_to_end(key)
+
+    def __len__(self) -> int:
+        with self._lock:
+            return len(self._failures)
 
     def clear(self, name: str, addr: str | None) -> None:
         with self._lock:

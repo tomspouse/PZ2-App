@@ -114,12 +114,57 @@
       "authority_class": "builder"
     }
   ],
-  "governance_invocations": [],
+  "governance_invocations": [
+    {
+      "sequence": 3,
+      "recorded_at": "2026-12-12T19:32:43Z",
+      "attempt": 1,
+      "outcome": "success",
+      "required_at_dispatch": true,
+      "burst_sha": "29f5dcfa7e5c60052cbffd7dc38b06695460003c",
+      "profile_id": "claude-codex-opencode",
+      "profile_digest": "d6e581953d4230e7b0619eb2eba43ad9bd3c71ecaa96690e8504449de4fd0c12",
+      "route_token": "f85431363ab5097e51d844214329df31f62dae3ce0f9fe3e471ccccb445a70ee",
+      "route_token_digest": "faf836d1cfe2bd437279f924adc5e829641ee6556bb97ea996d01da39ba3c53c",
+      "seat": "reviewer",
+      "model_record_id": "codex_native",
+      "family": "openai",
+      "access_method": "codex-cli",
+      "model": "gpt-6.1-sol",
+      "provider_id": "codex",
+      "authority_class": "builder",
+      "stage": "build",
+      "critique_path": "AIGILE_PLAN/current/build_round_1/reviewer.md",
+      "critique_sha256": "dc5f2347bde34fe12837ca10b11ba6316a47c44d4f87f996b8f12ab981263269",
+      "critique_bytes": 5314,
+      "family_source": "detected"
+    }
+  ],
   "ship_fallback_authorizations": [],
   "archive_locator": null,
   "archive_receipts": [],
   "refreezes": [],
-  "reviews": {},
+  "reviews": {
+    "openai": [
+      {
+        "recorded_at": "2026-12-12T19:32:43Z",
+        "stage": "build",
+        "summary": "build review",
+        "reviewed_head": "65c243befb2c895675efed0bc2c26389023f8b0a",
+        "findings_count": 3,
+        "reviewer_family": "openai",
+        "reviewer_model": "gpt-6.1-sol",
+        "reviewer_family_source": "resolver",
+        "governance_sequence": 3,
+        "governance_route_token_digest": "faf836d1cfe2bd437279f924adc5e829641ee6556bb97ea996d01da39ba3c53c",
+        "burst_sha": "29f5dcfa7e5c60052cbffd7dc38b06695460003c",
+        "critique_path": "AIGILE_PLAN/current/build_round_1/reviewer.md",
+        "critique_sha256": "dc5f2347bde34fe12837ca10b11ba6316a47c44d4f87f996b8f12ab981263269",
+        "critique_bytes": 5314,
+        "round": 1
+      }
+    ]
+  },
   "contributors": [],
   "diff_stat": null,
   "token_economics": {
@@ -1194,5 +1239,83 @@
       "ag-probe": 1,
       "ui-review": 1
     }
-  }
+  },
+  "seat_usage": [
+    {
+      "seat": "Reviewer",
+      "provider": "openai",
+      "model": "gpt-6.1-sol@high",
+      "session_id": "01a26bbb-ebc3-7d02-88e5-ff852590bd2a",
+      "turn_id": "1",
+      "tokens": {
+        "input": 87726,
+        "output": 5111,
+        "cache_read": 451968,
+        "cache_write": 0
+      },
+      "cost": null,
+      "coverage": "observed",
+      "unavailable_cause": null,
+      "recorded_at": "2026-12-12T19:32:29Z",
+      "dispatch_id": "ddf23d66-a976-4739-bdb3-e38c35c37155",
+      "stream": "unattributed",
+      "caps": {
+        "tool_calls": 20,
+        "turns": 2
+      },
+      "observed": {
+        "tool_calls": 4,
+        "turns": 1
+      },
+      "capped": false,
+      "requests": [
+        {
+          "context": 101837,
+          "tokens": {
+            "input": 78541,
+            "output": 311,
+            "cache_read": 23296,
+            "cache_write": 0
+          }
+        },
+        {
+          "context": 107840,
+          "tokens": {
+            "input": 5824,
+            "output": 136,
+            "cache_read": 102016,
+            "cache_write": 0
+          }
+        },
+        {
+          "context": 108387,
+          "tokens": {
+            "input": 611,
+            "output": 499,
+            "cache_read": 107776,
+            "cache_write": 0
+          }
+        },
+        {
+          "context": 110309,
+          "tokens": {
+            "input": 1637,
+            "output": 51,
+            "cache_read": 108672,
+            "cache_write": 0
+          }
+        },
+        {
+          "context": 111321,
+          "tokens": {
+            "input": 1113,
+            "output": 4114,
+            "cache_read": 110208,
+            "cache_write": 0
+          }
+        }
+      ]
+    }
+  ],
+  "reviewer_family": "openai"
 }

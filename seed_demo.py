@@ -2,6 +2,10 @@
 
     python3 seed_demo.py              # writes data/pz2_demo.sqlite3
     python3 seed_demo.py --force      # rebuild it from scratch
+    python3 seed_demo.py --db <path>  # write somewhere else (a new file)
+
+PZ2_DB is deliberately ignored, so a rebuild can never reach the app's
+real database through an inherited environment.
 
 Every guest, booking and message here is invented. Demo users get random
 passwords, written to instance/demo_credentials.txt (readable only by you,
@@ -154,21 +158,32 @@ def build(db_path: str) -> dict[str, str]:
 
 
 def main(argv: list[str]) -> int:
-    db_path = os.environ.get("PZ2_DB", DEFAULT_DB)
+    # Never inherit the application's database target (PZ2_DB) here.
+    db_path = DEFAULT_DB
+    if "--db" in argv:
+        i = argv.index("--db")
+        if i + 1 >= len(argv):
+            print("--db needs a path.")
+            return 2
+        db_path = os.path.abspath(argv[i + 1])
     if os.path.exists(db_path):
-        if "--force" not in argv:
+        if "--force" not in argv or db_path != DEFAULT_DB:
+            if db_path != DEFAULT_DB:
+                print(f"{db_path} already exists. --db only writes a new file.")
+                return 1
             print(f"{db_path} already exists. Use --force to rebuild it.")
             return 1
         os.remove(db_path)
     passwords = build(db_path)
-    os.makedirs(os.path.dirname(CREDENTIALS), exist_ok=True)
-    fd = os.open(CREDENTIALS, os.O_WRONLY | os.O_CREAT | os.O_TRUNC, 0o600)
+    os.makedirs(os.path.dirname(CREDENTIALS), exist_ok=True)  # instance/
+    creds = CREDENTIALS if db_path == DEFAULT_DB else db_path + ".credentials.txt"
+    fd = os.open(creds, os.O_WRONLY | os.O_CREAT | os.O_TRUNC, 0o600)
     with os.fdopen(fd, "w") as f:
         f.write("PZ2 demo logins (made-up data only)\n\n")
         for name, _, roles in USERS:
             f.write(f"{name:<8} {passwords[name]:<16} {', '.join(roles)}\n")
     print(f"Demo database: {db_path}")
-    print(f"Demo logins:   {CREDENTIALS}")
+    print(f"Demo logins:   {creds}")
     return 0
 
 
