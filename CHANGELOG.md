@@ -28,6 +28,8 @@
 - Demo: `seed_demo.py` builds `data/pz2_demo.sqlite3` from made-up data
   (`schema_demo_rms.sql` supplies the booking/message tables), with random
   demo passwords in `instance/demo_credentials.txt`. See README.md.
+- Test suites moved to `tests/`; run all four with `python3 -m pytest`
+  (`pip install -r requirements-dev.txt` first). Each runs in its own process.
 - No schema change.
 
 ## 2026-11-18 — Claude Code (for John) — Database Browser tests

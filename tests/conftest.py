@@ -6,6 +6,7 @@ pytest's own module collection for them; this hook collects each file as
 a single item that runs `python <file>` and fails on a non-zero exit.
 """
 
+import os
 import subprocess
 import sys
 
@@ -14,8 +15,10 @@ import pytest
 
 class ScriptItem(pytest.Item):
     def runtest(self):
+        repo = self.path.parent.parent
+        env = dict(os.environ, PYTHONPATH=str(repo))
         proc = subprocess.run([sys.executable, "-B", str(self.path)],
-                              cwd=str(self.path.parent),
+                              cwd=str(repo), env=env,
                               capture_output=True, text=True, timeout=600)
         self.output = proc.stdout + proc.stderr
         if proc.returncode != 0:

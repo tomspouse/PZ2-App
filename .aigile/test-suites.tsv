@@ -1,1 +1,1 @@
-repo-pytest|app.py,auth.py,config.py,conftest.py,db.py,dbbrowser.py,fx.py,guests.py,invoices.py,manage.py,migration_,nl2sql.py,pdfgen.py,pricelist.py,pytest.ini,requirements,schema_,security.py,seed_demo.py,static/,tax.py,templates/,test_,testkit.py,todos.py,wsgi.py|.|.|.venv/bin/python -m pytest
+repo-pytest|app.py,auth.py,config.py,db.py,dbbrowser.py,fx.py,guests.py,invoices.py,manage.py,migration_,nl2sql.py,pdfgen.py,pricelist.py,pytest.ini,requirements,schema_,security.py,seed_demo.py,static/,tax.py,templates/,tests/,todos.py,wsgi.py|tests|.|.venv/bin/python -m pytest

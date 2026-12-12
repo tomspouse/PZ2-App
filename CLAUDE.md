@@ -767,9 +767,10 @@ Owner: John (non-technical). IMS testing & changes: Ben, helped by Said.
 
 ## Testing & delivery
 
-- Run ALL THREE suites before calling any change done:
-  `python3 test_phase2_regression.py`, `python3 test_phase3.py` and
-  `python3 test_dbbrowser.py` (the last never calls the real `claude` CLI).
+- Run ALL FOUR suites before calling any change done: `python3 -m pytest`
+  (runs tests/test_phase2_regression.py, test_phase3.py, test_dbbrowser.py
+  and test_security.py, each in its own process; the dbbrowser suite never
+  calls the real `claude` CLI). Tests never reach the internet.
 - `schema_for_tests.sql` must be updated whenever the schema changes.
 - Record every change in `CHANGELOG.md` (date, who, what). John and Ben work on
   separate copies until the Kenya server goes live (December), so the changelog

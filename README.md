@@ -43,11 +43,11 @@ Signed-in users change their own password from the Password link.
 
 ## Tests
 
-All four suites run offline:
+All four suites run offline, each in its own process:
 
 ```bash
-python3 test_phase2_regression.py
-python3 test_phase3.py
-python3 test_dbbrowser.py
-python3 test_security.py
+pip install -r requirements-dev.txt
+python3 -m pytest
 ```
+
+One suite on its own: `PYTHONPATH=. python3 tests/test_security.py`.
