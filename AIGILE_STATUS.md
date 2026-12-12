@@ -93,7 +93,7 @@ The "where are we right now" index. Thin by design. Plan content lives in `AIGIL
 
 **Stream main executor:** builder
 **Stream main dispatch:** builder-000001
-**Stream main status:** in-progress
+**Stream main status:** done
 **Stream main scope:** AIGILE_PLAN/current/round_1/plan.md - Stream main
 **Stream main artifact:** https://claude.ai/artifact/MLRKdozLzGqGnfDgwSoP9u
 
