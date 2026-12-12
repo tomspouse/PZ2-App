@@ -1602,5 +1602,72 @@
       ]
     }
   ],
-  "reviewer_family": "openai"
+  "reviewer_family": "openai",
+  "finding_dispositions": [
+    {
+      "finding": "M1",
+      "round": 1,
+      "severity": "Material",
+      "disposition": "act",
+      "scorer": "reviewer",
+      "evidence": "6f4e419",
+      "trigger": null,
+      "backlog": null,
+      "reason": null,
+      "stage": "build",
+      "recorded_at": "2026-12-12T19:38:54Z"
+    },
+    {
+      "finding": "M2",
+      "round": 1,
+      "severity": "Material",
+      "disposition": "act",
+      "scorer": "reviewer",
+      "evidence": "6f4e419",
+      "trigger": null,
+      "backlog": null,
+      "reason": null,
+      "stage": "build",
+      "recorded_at": "2026-12-12T19:38:54Z"
+    },
+    {
+      "finding": "M3",
+      "round": 1,
+      "severity": "Minor",
+      "disposition": "act",
+      "scorer": "reviewer",
+      "evidence": "6f4e419",
+      "trigger": null,
+      "backlog": null,
+      "reason": null,
+      "stage": "build",
+      "recorded_at": "2026-12-12T19:38:55Z"
+    },
+    {
+      "finding": "V1",
+      "round": 2,
+      "severity": "Material",
+      "disposition": "act",
+      "scorer": "reviewer",
+      "evidence": "88a8f82",
+      "trigger": null,
+      "backlog": null,
+      "reason": null,
+      "stage": "build",
+      "recorded_at": "2026-12-12T19:38:55Z"
+    },
+    {
+      "finding": "M1",
+      "round": 3,
+      "severity": "Material",
+      "disposition": "act",
+      "scorer": "reviewer",
+      "evidence": "14460d2",
+      "trigger": null,
+      "backlog": null,
+      "reason": null,
+      "stage": "build",
+      "recorded_at": "2026-12-12T19:38:55Z"
+    }
+  ]
 }
