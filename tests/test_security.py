@@ -166,6 +166,27 @@ check("seed_demo ignores PZ2_DB and takes no other target",
       'os.environ.get("PZ2_DB"' not in src_seed and "--db" not in src_seed)
 check("seed_demo only ever writes data/pz2_demo.sqlite3",
       seed_demo.DEFAULT_DB.endswith(os.path.join("data", "pz2_demo.sqlite3")))
+# Every argument shape main() can get: (args, expected exit, outputs touched?)
+_saved = (seed_demo.DEFAULT_DB, seed_demo.CREDENTIALS)
+seed_demo.DEFAULT_DB = os.path.join(tmpdir, "seed", "pz2_demo.sqlite3")
+seed_demo.CREDENTIALS = os.path.join(tmpdir, "seed", "demo_credentials.txt")
+os.makedirs(os.path.dirname(seed_demo.DEFAULT_DB), exist_ok=True)
+def _mtime(p):
+    return os.path.getmtime(p) if os.path.exists(p) else None
+for args, want, label in [
+    (["seed_demo.py"], 0, "no DB yet: builds it"),
+    (["seed_demo.py"], 1, "DB exists, no --force: refuses"),
+    (["seed_demo.py", "--db", "/x.sqlite3", "--force"], 2, "removed --db option: refused"),
+    (["seed_demo.py", "--forse"], 2, "typo: refused"),
+    (["seed_demo.py", "--force"], 0, "--force: rebuilds"),
+]:
+    before = (_mtime(seed_demo.DEFAULT_DB), _mtime(seed_demo.CREDENTIALS))
+    got = seed_demo.main(args)
+    after = (_mtime(seed_demo.DEFAULT_DB), _mtime(seed_demo.CREDENTIALS))
+    untouched = before == after
+    check(f"seed_demo {label} (exit {want})",
+          got == want and (untouched if want != 0 else True))
+seed_demo.DEFAULT_DB, seed_demo.CREDENTIALS = _saved
 demo_path = os.path.join(tmpdir, "demo.sqlite3")
 pw = seed_demo.build(demo_path)
 check("the demo build itself works (one login per role)",

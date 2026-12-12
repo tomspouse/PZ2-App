@@ -159,6 +159,12 @@ def build(db_path: str) -> dict[str, str]:
 
 def main(argv: list[str]) -> int:
     # Never inherit the application's database target (PZ2_DB) here.
+    # The only accepted argument is --force; anything else is refused
+    # before either output file is touched.
+    extra = [a for a in argv[1:] if a != "--force"]
+    if extra:
+        print(f"Unknown argument(s): {' '.join(extra)}. Only --force is supported.")
+        return 2
     db_path = DEFAULT_DB
     if os.path.exists(db_path):
         if "--force" not in argv:
