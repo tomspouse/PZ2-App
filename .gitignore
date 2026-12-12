@@ -42,3 +42,4 @@ AIGILE_PLAN/current/turns.jsonl
 AIGILE_PLAN/current/turns.jsonl.resolve.lock/
 **/AIGILE_PLAN/current/turns.jsonl.resolve.lock/
 !.aigile/mutation-runners.tsv
+!.aigile/test-suites.tsv

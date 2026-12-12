@@ -44,6 +44,18 @@
       },
       "managed_block_sha256": "f4752755f57151aa978899397aec53c2cce805a5086d11a3c059ea4bdfe8e0ef",
       "managed_block_state": "present"
+    },
+    {
+      "name": "Probing",
+      "entered_at": "2026-12-12T19:26:20Z",
+      "canonical_install": {
+        "mode": "develop",
+        "version": "16.24",
+        "source_commit": "d5ed47fa9ffe7d11c481ad61b0ffdac23e7ccd4f",
+        "dirty": 1
+      },
+      "managed_block_sha256": "f4752755f57151aa978899397aec53c2cce805a5086d11a3c059ea4bdfe8e0ef",
+      "managed_block_state": "present"
     }
   ],
   "streams": [

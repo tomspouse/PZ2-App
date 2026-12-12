@@ -4,11 +4,11 @@ The "where are we right now" index. Thin by design. Plan content lives in `AIGIL
 
 ## Current state
 
-**Phase:** Producing
+**Phase:** Probing
 **Active burst:** security-patch
 **Burst base:** 29f5dcfa7e5c60052cbffd7dc38b06695460003c
 **Plan reference:** AIGILE_PLAN/current/round_1/plan.md
-**Next action:** Build: security-patch stream main
+**Next action:** Probing security-patch: tests, review, steer
 **Last updated:** 2026-12-12
 
 <!-- Next action is the forward pointer for resume-on-/clear. Every phase  -->
