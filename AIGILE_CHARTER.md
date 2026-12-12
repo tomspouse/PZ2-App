@@ -44,8 +44,8 @@ source: existing CLAUDE.md, README_PHASE3.md, CHANGELOG.md; verbal - 2026-12-12
 
 - [x] [2026-12-12] Phases 1-3: login, roles, guests, price list, invoice lifecycle. source: adopted from existing CLAUDE.md
 - [x] [2026-12-12] Database browser, Ask in English, Home Screen task list. source: adopted from existing CLAUDE.md
-- [ ] Patch all security findings from the 2026-12-12 adoption review. source: verbal - 2026-12-12
-- [ ] Run the fork locally with synthetic demo data for testing. source: verbal - 2026-12-12
+- [x] [2026-12-12] Patch all security findings from the 2026-12-12 adoption review. source: verbal - 2026-12-12
+- [x] [2026-12-12] Run the fork locally with synthetic demo data for testing. source: verbal - 2026-12-12
 - [ ] Deploy to Railway for John once the Railway account is set up. source: verbal - 2026-12-12
 - [ ] Rebuild under AI-gile (scope set in a later burst). source: verbal - 2026-12-12
 - [ ] Reports section. source: adopted from existing CLAUDE.md

@@ -18,3 +18,7 @@ superseded_by: none
 **Round approved:** 1
 **Approved:** 2026-12-12 by Tom (Orchestrator): "Proceed as recommended" - D1 refuse self-approval, D2 manage.py set-password
 **Builder declaration_id:** builder-000001
+
+## Steer decision 2026-12-12
+
+Tom: "Ship it". Probe PASS; build review clean after rounds 1-4 (5 findings, all fixed). Stream main: done.
