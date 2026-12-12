@@ -27,3 +27,4 @@ Changed: settled the two open design choices in the plan.
 <!-- routine: 2026-12-12T19:04:20.131Z -->
 <!-- routine: 2026-12-12T19:05:01.211Z -->
 <!-- routine: 2026-12-12T19:05:24.432Z -->
+<!-- routine: 2026-12-12T19:51:07Z -->
