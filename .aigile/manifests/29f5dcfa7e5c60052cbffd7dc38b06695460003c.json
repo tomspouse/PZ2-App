@@ -310,6 +310,16 @@
         "critique_bytes": 814,
         "round": 4
       }
+    ],
+    "deepseek": [
+      {
+        "recorded_at": "2026-12-12T19:54:02Z",
+        "outcome": "SKIP",
+        "pr_number": null,
+        "notes": "VERSION_ONLY: the only code path changed in 14460d20..111d83de is VERSION",
+        "ship_independence": "third-party",
+        "round": 1
+      }
     ]
   },
   "contributors": [],
