@@ -56,6 +56,18 @@
       },
       "managed_block_sha256": "f4752755f57151aa978899397aec53c2cce805a5086d11a3c059ea4bdfe8e0ef",
       "managed_block_state": "present"
+    },
+    {
+      "name": "Piloting",
+      "entered_at": "2026-12-12T19:39:15Z",
+      "canonical_install": {
+        "mode": "develop",
+        "version": "16.24",
+        "source_commit": "d5ed47fa9ffe7d11c481ad61b0ffdac23e7ccd4f",
+        "dirty": 1
+      },
+      "managed_block_sha256": "f4752755f57151aa978899397aec53c2cce805a5086d11a3c059ea4bdfe8e0ef",
+      "managed_block_state": "present"
     }
   ],
   "streams": [
@@ -292,7 +304,7 @@
   "diff_stat": null,
   "token_economics": {
     "attribution": {
-      "attributed_turns": 103,
+      "attributed_turns": 140,
       "coverage_tokens": 1.0,
       "coverage_turns": 1.0,
       "excluded_ambiguous_turns": 0,
@@ -304,29 +316,29 @@
       ],
       "out_of_scope_turns": 32,
       "per_burst_turns": {
-        "29f5dcf": 103
+        "29f5dcf": 140
       },
       "primary_attributed_turns": 0,
-      "total_turns": 135
+      "total_turns": 172
     },
     "burst": "29f5dcfa7e5c60052cbffd7dc38b06695460003c",
     "burst_cost": {
-      "actual_cost": 8.141609200000001,
-      "completed_cost": 8.141609200000001,
+      "actual_cost": 12.619711200000005,
+      "completed_cost": 12.619711200000005,
       "cost_provenance": {
         "provider_recorded": 0,
-        "rate_table_modelled": 103
+        "rate_table_modelled": 144
       },
       "cumulative_tier_turns": 0,
       "display_basis": "actual",
-      "frontier_cost": 8.141609200000001,
+      "frontier_cost": 13.209754800000002,
       "frontier_model": "claude-opus-5-5",
       "harness_coverage": "complete",
       "incomplete_observed_cost": 0.0,
       "max_request_tier_turns": 0,
       "primary_usage_coverage": "unavailable",
-      "scope": "this burst's own attributed main-thread turns plus its seat_usage-recovered (or live-handoff) subagent turns (103 + 0 = 103 turns), token-weighted against rate table 2026-11-11",
-      "tokens": 27561569,
+      "scope": "this burst's own attributed main-thread turns plus its seat_usage-recovered (or live-handoff) subagent turns (140 + 4 = 144 turns), token-weighted against rate table 2026-11-11",
+      "tokens": 38803953,
       "uncovered_harnesses": [],
       "window_closed": false,
       "window_status": "OPEN (finalised_at is null): this burst's window runs to now, so this figure DRIFTS on every re-run until the burst is finalised - never publish it as final"
@@ -339,11 +351,11 @@
     "counterfactual": {
       "basis": "post-delegation regime only, token-weighted cost delta on delegated work against the claude-opus-5-5-everywhere counterfactual (positive = delegation cost MORE than the counterfactual, negative = it cost LESS); pre-delegation is excluded because delegated streams there run 0-2 of 3-6, so a figure computed over it would measure noise rather than the delegation lever",
       "coverage": {
-        "denominator": 135,
-        "numerator": 103
+        "denominator": 172,
+        "numerator": 140
       },
-      "delegation_cost_delta": null,
-      "provenance": "estimate",
+      "delegation_cost_delta": -0.5,
+      "provenance": "observed",
       "rate_table": {
         "generated": "2026-11-11",
         "version": "2026-11-11"
@@ -351,20 +363,20 @@
     },
     "coverage": {
       "blind_spot": {
-        "delegated_turns_observed": 0,
+        "delegated_turns_observed": 4,
         "dispatches_observed": 0,
         "is_denominator": false,
         "seat_usage_harvest_state": "no_dispatches",
-        "seat_usage_total": 0,
+        "seat_usage_total": 4,
         "seat_usage_unavailable": 0,
         "subagent_turns_excluded_out_of_window": 0,
         "subagent_turns_excluded_undated": 0,
         "subagent_turns_possibly_placeholder": 0,
-        "subagent_turns_recovered": 0,
+        "subagent_turns_recovered": 4,
         "unit": "dispatches"
       },
       "codex": {
-        "codex_invocations": 0,
+        "codex_invocations": 4,
         "excluded_population": "Legacy Codex invocation counts are separate from the captured primary Builder response usage. This count - governance invocations from the manifest (record-governance-invocation, record-reviewer-round, record-ship-review) - is now SUPERSEDED by the measured Codex tokens in `external.codex` (AGV-165): it stood proxy for an absence that does not exist, kept here beside the measurement as the invocation count, never as a stand-in for Codex spend.",
         "is_denominator": false,
         "superseded_by": "external.codex",
@@ -398,7 +410,7 @@
       "mismatch": false
     },
     "economics": {
-      "actual": 8.1416092,
+      "actual": 12.6197112,
       "compaction_and_clear_discipline": null,
       "context_management": 0,
       "context_management_at_max": 0,
@@ -414,18 +426,18 @@
       "context_window_source": "rate_table(claude-opus-5-5).context_window=1000000",
       "coordinator_buckets": {
         "cache_read": {
-          "actual_cost": 5.4663892,
-          "frontier_cost": 5.4663892,
-          "share_of_cost": 0.671413852681605,
-          "share_of_tokens": 0.9916687253907788,
-          "tokens": 27331946
+          "actual_cost": 7.4905156,
+          "frontier_cost": 7.4905156,
+          "share_of_cost": 0.6226702057835746,
+          "share_of_tokens": 0.98857424095922,
+          "tokens": 37452578
         },
         "cache_write_1h": {
-          "actual_cost": 1.2758559999999999,
-          "frontier_cost": 1.2758559999999999,
-          "share_of_cost": 0.15670808665196065,
-          "share_of_tokens": 0.005786390462749055,
-          "tokens": 159482
+          "actual_cost": 2.74232,
+          "frontier_cost": 2.74232,
+          "share_of_cost": 0.2279630735599045,
+          "share_of_tokens": 0.009048065104047338,
+          "tokens": 342790
         },
         "cache_write_5m": {
           "actual_cost": 0.0,
@@ -435,90 +447,107 @@
           "tokens": 0
         },
         "input": {
-          "actual_cost": 0.0008639999999999983,
-          "frontier_cost": 0.0008639999999999983,
-          "share_of_cost": 0.00010612152693352051,
-          "share_of_tokens": 7.836999410302077e-06,
-          "tokens": 216
+          "actual_cost": 0.0011919999999999975,
+          "frontier_cost": 0.0011919999999999975,
+          "share_of_cost": 9.908835718785759e-05,
+          "share_of_tokens": 7.865816975425499e-06,
+          "tokens": 298
         },
         "output": {
-          "actual_cost": 1.3984999999999999,
-          "frontier_cost": 1.3984999999999999,
-          "share_of_cost": 0.1717719391395008,
-          "share_of_tokens": 0.0025370471470619106,
-          "tokens": 69925
+          "actual_cost": 1.7956399999999992,
+          "frontier_cost": 1.7956399999999992,
+          "share_of_cost": 0.14926763229933296,
+          "share_of_tokens": 0.002369828119757222,
+          "tokens": 89782
         }
       },
       "coordinator_choice": null,
       "delegate_buckets": {
         "cache_read": {
-          "actual_cost": 0.0,
-          "frontier_cost": 0.0,
-          "share_of_cost": null,
-          "share_of_tokens": null,
-          "tokens": 0
+          "actual_cost": 0.0700416,
+          "frontier_cost": 0.14008320000000002,
+          "share_of_cost": 0.11870580411345873,
+          "share_of_tokens": 0.7625609005938999,
+          "tokens": 700416
         },
         "cache_write_1h": {
           "actual_cost": 0.0,
           "frontier_cost": 0.0,
-          "share_of_cost": null,
-          "share_of_tokens": null,
+          "share_of_cost": 0.0,
+          "share_of_tokens": 0.0,
           "tokens": 0
         },
         "cache_write_5m": {
           "actual_cost": 0.0,
           "frontier_cost": 0.0,
-          "share_of_cost": null,
-          "share_of_tokens": null,
+          "share_of_cost": 0.0,
+          "share_of_tokens": 0.0,
           "tokens": 0
         },
         "input": {
-          "actual_cost": 0.0,
-          "frontier_cost": 0.0,
-          "share_of_cost": null,
-          "share_of_tokens": null,
-          "tokens": 0
+          "actual_cost": 0.41522200000000004,
+          "frontier_cost": 0.8304440000000001,
+          "share_of_cost": 0.7037140984157781,
+          "share_of_tokens": 0.22603143151098795,
+          "tokens": 207611
         },
         "output": {
-          "actual_cost": 0.0,
-          "frontier_cost": 0.0,
-          "share_of_cost": null,
-          "share_of_tokens": null,
-          "tokens": 0
+          "actual_cost": 0.10478000000000001,
+          "frontier_cost": 0.20956,
+          "share_of_cost": 0.1775800974707632,
+          "share_of_tokens": 0.011407667895112166,
+          "tokens": 10478
         }
       },
-      "delegation_token_impact": 0.0,
-      "delegation_token_impact_per_model": {},
+      "delegation_token_impact": -0.5900436,
+      "delegation_token_impact_per_model": {
+        "gpt-6.1-sol": {
+          "actual_cost": 0.5900436,
+          "delegation_token_impact": -0.5900436,
+          "frontier_cost": 1.1800872,
+          "tokens": 918505
+        }
+      },
       "expert_escalation": 0,
-      "frontier_all": 8.1416092,
+      "frontier_all": 13.209754799999999,
       "frontier_model": "claude-opus-5-5",
       "method": "Opening comparison = frontier_all (every in-scope token priced at claude-opus-5-5) + context_management measured at K_max + own_carry(K_max, compactions and linked clears). waterfall: opening comparison + compaction_and_clear_discipline - context_management + delegation_token_impact + coordinator_choice == actual, to the cent (asserted, not just stated). compaction_and_clear_discipline is null when the configured window K equals K_max - there is no tighter-window discipline to price. coordinator_choice is null when every main-thread turn ran on the frontier model. expert_escalation is the actual cost of turns on a model flagged `escalation: true`: priced at the actual model in the opening comparison too, so it is neutral to every term above and shown at full cost.",
       "own_carry": {
-        "chains": [],
-        "compactions": 0,
+        "chains": [
+          {
+            "carried_tokens_reread": 3162056,
+            "compactions": 2,
+            "cost": 0.6324112000000001,
+            "linked_clears": 0,
+            "session_ids": [
+              "b40c6cd3-c612-4a2b-b33a-8d3cf16e232b"
+            ]
+          }
+        ],
+        "compactions": 2,
         "context_window_max": 1000000,
         "linked_clears": 0,
         "method": "per CHAIN (one session, or several linked by a /clear), per boundary event - a real compaction or a linked clear, both identical here: E += max(0, C_pre - C_post), the context a K_max=1000000 coordinator would still carry past it. At every subsequent turn, if C_t + E > K_max a counterfactual compaction fires (E=0, no charge); otherwise E is charged one frontier cache_read (no write - this context was already cached). Chain end flushes E with no charge. A PLAIN session end (no /clear marker) is NOT a boundary event and is never observed here - only a real compact_boundary record or a LINKED clear feeds this term; an UNLINKED clear (no predecessor session found) is counted (unlinked_clears) but carries nothing. A boundary event at either edge of a chain's own turns is excluded, never guessed.",
-        "total": 0.0,
+        "total": 0.6324112000000001,
         "unlinked_clears": 0
       },
-      "paid": 0.054282930127767415,
+      "paid": 0.0866087862175835,
       "per_model_buckets": [
         {
           "buckets": {
             "cache_read": {
-              "actual_cost": 5.4663892,
-              "frontier_cost": 5.4663892,
-              "share_of_cost": 0.671413852681605,
-              "share_of_tokens": 0.9916687253907788,
-              "tokens": 27331946
+              "actual_cost": 7.4905156,
+              "frontier_cost": 7.4905156,
+              "share_of_cost": 0.6226702057835746,
+              "share_of_tokens": 0.98857424095922,
+              "tokens": 37452578
             },
             "cache_write_1h": {
-              "actual_cost": 1.2758559999999999,
-              "frontier_cost": 1.2758559999999999,
-              "share_of_cost": 0.15670808665196065,
-              "share_of_tokens": 0.005786390462749055,
-              "tokens": 159482
+              "actual_cost": 2.74232,
+              "frontier_cost": 2.74232,
+              "share_of_cost": 0.2279630735599045,
+              "share_of_tokens": 0.009048065104047338,
+              "tokens": 342790
             },
             "cache_write_5m": {
               "actual_cost": 0.0,
@@ -528,60 +557,106 @@
               "tokens": 0
             },
             "input": {
-              "actual_cost": 0.0008639999999999983,
-              "frontier_cost": 0.0008639999999999983,
-              "share_of_cost": 0.00010612152693352051,
-              "share_of_tokens": 7.836999410302077e-06,
-              "tokens": 216
+              "actual_cost": 0.0011919999999999975,
+              "frontier_cost": 0.0011919999999999975,
+              "share_of_cost": 9.908835718785759e-05,
+              "share_of_tokens": 7.865816975425499e-06,
+              "tokens": 298
             },
             "output": {
-              "actual_cost": 1.3984999999999999,
-              "frontier_cost": 1.3984999999999999,
-              "share_of_cost": 0.1717719391395008,
-              "share_of_tokens": 0.0025370471470619106,
-              "tokens": 69925
+              "actual_cost": 1.7956399999999992,
+              "frontier_cost": 1.7956399999999992,
+              "share_of_cost": 0.14926763229933296,
+              "share_of_tokens": 0.002369828119757222,
+              "tokens": 89782
             }
           },
           "model": "claude-opus-5-5",
           "population": "coordinator",
           "totals": {
-            "actual_cost": 8.1416092,
-            "frontier_cost": 8.1416092,
-            "tokens": 27561569
+            "actual_cost": 12.0296676,
+            "frontier_cost": 12.0296676,
+            "tokens": 37885448
+          }
+        },
+        {
+          "buckets": {
+            "cache_read": {
+              "actual_cost": 0.0700416,
+              "frontier_cost": 0.14008320000000002,
+              "share_of_cost": 0.11870580411345873,
+              "share_of_tokens": 0.7625609005938999,
+              "tokens": 700416
+            },
+            "cache_write_1h": {
+              "actual_cost": 0.0,
+              "frontier_cost": 0.0,
+              "share_of_cost": 0.0,
+              "share_of_tokens": 0.0,
+              "tokens": 0
+            },
+            "cache_write_5m": {
+              "actual_cost": 0.0,
+              "frontier_cost": 0.0,
+              "share_of_cost": 0.0,
+              "share_of_tokens": 0.0,
+              "tokens": 0
+            },
+            "input": {
+              "actual_cost": 0.41522200000000004,
+              "frontier_cost": 0.8304440000000001,
+              "share_of_cost": 0.7037140984157781,
+              "share_of_tokens": 0.22603143151098795,
+              "tokens": 207611
+            },
+            "output": {
+              "actual_cost": 0.10478000000000001,
+              "frontier_cost": 0.20956,
+              "share_of_cost": 0.1775800974707632,
+              "share_of_tokens": 0.011407667895112166,
+              "tokens": 10478
+            }
+          },
+          "model": "gpt-6.1-sol",
+          "population": "delegate",
+          "totals": {
+            "actual_cost": 0.5900436,
+            "frontier_cost": 1.1800872,
+            "tokens": 918505
           }
         }
       ],
       "subscription": {
-        "burst_duration_seconds": 984.50517,
+        "burst_duration_seconds": 1570.784731,
         "method": "per subscription, in config order: attributed_usd = monthly_usd x burst_duration_seconds / month_seconds (month = 365.25/12 days); api_usd = actual cost of every in-scope turn whose model matches one of this subscription's glob patterns (first match wins, never double-counted); saving = api_usd - attributed_usd, signed. subscription_vs_api = -sum(saving); paid = actual + subscription_vs_api. burst_duration runs to now while the window is OPEN (window_open=True) - a rerun of an open burst grows this figure.",
         "month_seconds": 2629800.0,
-        "subscription_vs_api": -8.087326269872232,
+        "subscription_vs_api": -12.533102413782416,
         "subscriptions": [
           {
-            "api_usd": 8.1416092,
-            "attributed_usd": 0.046795629420488254,
+            "api_usd": 12.0296676,
+            "attributed_usd": 0.07466274673929577,
             "custom": false,
-            "matched_turns": 103,
+            "matched_turns": 140,
             "models": [
               "claude-*"
             ],
             "monthly_usd": 125.0,
             "plan": "claude-team-premium",
             "provider": "anthropic",
-            "saving": 8.094813570579511
+            "saving": 11.955004853260704
           },
           {
-            "api_usd": 0,
-            "attributed_usd": 0.00748730070727812,
+            "api_usd": 0.5900436,
+            "attributed_usd": 0.011946039478287322,
             "custom": false,
-            "matched_turns": 0,
+            "matched_turns": 4,
             "models": [
               "gpt-*"
             ],
             "monthly_usd": 20.0,
             "plan": "chatgpt-business-standard",
             "provider": "openai",
-            "saving": -0.00748730070727812
+            "saving": 0.5780975605217127
           }
         ],
         "unsubscribed": {
@@ -590,52 +665,52 @@
         },
         "window_open": true
       },
-      "subscription_vs_api": -8.087326269872232,
+      "subscription_vs_api": -12.533102413782416,
       "waterfall": [
         {
-          "amount": 8.1416092,
-          "running_total": 8.1416092,
+          "amount": 13.209754799999999,
+          "running_total": 13.209754799999999,
           "step": "worst_case"
         },
         {
           "amount": null,
-          "running_total": 8.1416092,
+          "running_total": 13.209754799999999,
           "step": "compaction_and_clear_discipline"
         },
         {
           "amount": 0,
-          "running_total": 8.1416092,
+          "running_total": 13.209754799999999,
           "step": "context_management"
         },
         {
-          "amount": 0.0,
-          "running_total": 8.1416092,
+          "amount": -0.5900436,
+          "running_total": 12.6197112,
           "step": "delegation_token_impact"
         },
         {
           "amount": null,
-          "running_total": 8.1416092,
+          "running_total": 12.6197112,
           "step": "coordinator_choice"
         },
         {
-          "amount": 8.1416092,
-          "running_total": 8.1416092,
+          "amount": 12.6197112,
+          "running_total": 12.6197112,
           "step": "actual"
         },
         {
-          "amount": -8.087326269872232,
-          "running_total": 0.054282930127767415,
+          "amount": -12.533102413782416,
+          "running_total": 0.0866087862175835,
           "step": "subscription_vs_api"
         },
         {
-          "amount": 0.054282930127767415,
-          "running_total": 0.054282930127767415,
+          "amount": 0.0866087862175835,
+          "running_total": 0.0866087862175835,
           "step": "paid"
         }
       ],
-      "worst_case": 8.1416092,
+      "worst_case": 13.209754799999999,
       "worst_case_scenario": {
-        "actual": 8.1416092,
+        "actual": 12.6197112,
         "compaction_and_clear_discipline": null,
         "context_management": 0,
         "context_management_at_max": 0,
@@ -651,18 +726,18 @@
         "context_window_source": "rate_table(claude-fable-5-1).context_window=1000000",
         "coordinator_buckets": {
           "cache_read": {
-            "actual_cost": 5.4663892,
-            "frontier_cost": 6.832986499999998,
-            "share_of_cost": 0.671413852681605,
-            "share_of_tokens": 0.9916687253907788,
-            "tokens": 27331946
+            "actual_cost": 7.4905156,
+            "frontier_cost": 9.363144499999995,
+            "share_of_cost": 0.6226702057835746,
+            "share_of_tokens": 0.98857424095922,
+            "tokens": 37452578
           },
           "cache_write_1h": {
-            "actual_cost": 1.2758559999999999,
-            "frontier_cost": 3.189640000000001,
-            "share_of_cost": 0.15670808665196065,
-            "share_of_tokens": 0.005786390462749055,
-            "tokens": 159482
+            "actual_cost": 2.74232,
+            "frontier_cost": 6.8557999999999995,
+            "share_of_cost": 0.2279630735599045,
+            "share_of_tokens": 0.009048065104047338,
+            "tokens": 342790
           },
           "cache_write_5m": {
             "actual_cost": 0.0,
@@ -672,90 +747,107 @@
             "tokens": 0
           },
           "input": {
-            "actual_cost": 0.0008639999999999983,
-            "frontier_cost": 0.002160000000000004,
-            "share_of_cost": 0.00010612152693352051,
-            "share_of_tokens": 7.836999410302077e-06,
-            "tokens": 216
+            "actual_cost": 0.0011919999999999975,
+            "frontier_cost": 0.002980000000000006,
+            "share_of_cost": 9.908835718785759e-05,
+            "share_of_tokens": 7.865816975425499e-06,
+            "tokens": 298
           },
           "output": {
-            "actual_cost": 1.3984999999999999,
-            "frontier_cost": 3.4962499999999994,
-            "share_of_cost": 0.1717719391395008,
-            "share_of_tokens": 0.0025370471470619106,
-            "tokens": 69925
+            "actual_cost": 1.7956399999999992,
+            "frontier_cost": 4.489099999999998,
+            "share_of_cost": 0.14926763229933296,
+            "share_of_tokens": 0.002369828119757222,
+            "tokens": 89782
           }
         },
-        "coordinator_choice": -5.3794273,
+        "coordinator_choice": -8.681356899999999,
         "delegate_buckets": {
           "cache_read": {
-            "actual_cost": 0.0,
-            "frontier_cost": 0.0,
-            "share_of_cost": null,
-            "share_of_tokens": null,
-            "tokens": 0
+            "actual_cost": 0.0700416,
+            "frontier_cost": 0.17510399999999998,
+            "share_of_cost": 0.11870580411345873,
+            "share_of_tokens": 0.7625609005938999,
+            "tokens": 700416
           },
           "cache_write_1h": {
             "actual_cost": 0.0,
             "frontier_cost": 0.0,
-            "share_of_cost": null,
-            "share_of_tokens": null,
+            "share_of_cost": 0.0,
+            "share_of_tokens": 0.0,
             "tokens": 0
           },
           "cache_write_5m": {
             "actual_cost": 0.0,
             "frontier_cost": 0.0,
-            "share_of_cost": null,
-            "share_of_tokens": null,
+            "share_of_cost": 0.0,
+            "share_of_tokens": 0.0,
             "tokens": 0
           },
           "input": {
-            "actual_cost": 0.0,
-            "frontier_cost": 0.0,
-            "share_of_cost": null,
-            "share_of_tokens": null,
-            "tokens": 0
+            "actual_cost": 0.41522200000000004,
+            "frontier_cost": 2.07611,
+            "share_of_cost": 0.7037140984157781,
+            "share_of_tokens": 0.22603143151098795,
+            "tokens": 207611
           },
           "output": {
-            "actual_cost": 0.0,
-            "frontier_cost": 0.0,
-            "share_of_cost": null,
-            "share_of_tokens": null,
-            "tokens": 0
+            "actual_cost": 0.10478000000000001,
+            "frontier_cost": 0.5239,
+            "share_of_cost": 0.1775800974707632,
+            "share_of_tokens": 0.011407667895112166,
+            "tokens": 10478
           }
         },
-        "delegation_token_impact": 0.0,
-        "delegation_token_impact_per_model": {},
+        "delegation_token_impact": -2.1850704,
+        "delegation_token_impact_per_model": {
+          "gpt-6.1-sol": {
+            "actual_cost": 0.5900436,
+            "delegation_token_impact": -2.1850704,
+            "frontier_cost": 2.775114,
+            "tokens": 918505
+          }
+        },
         "expert_escalation": 0,
-        "frontier_all": 13.5210365,
+        "frontier_all": 23.4861385,
         "frontier_model": "claude-fable-5-1",
         "method": "Opening comparison = frontier_all (every in-scope token priced at claude-fable-5-1) + context_management measured at K_max + own_carry(K_max, compactions and linked clears). waterfall: opening comparison + compaction_and_clear_discipline - context_management + delegation_token_impact + coordinator_choice == actual, to the cent (asserted, not just stated). compaction_and_clear_discipline is null when the configured window K equals K_max - there is no tighter-window discipline to price. coordinator_choice is null when every main-thread turn ran on the frontier model. expert_escalation is the actual cost of turns on a model flagged `escalation: true`: priced at the actual model in the opening comparison too, so it is neutral to every term above and shown at full cost.",
         "own_carry": {
-          "chains": [],
-          "compactions": 0,
+          "chains": [
+            {
+              "carried_tokens_reread": 3162056,
+              "compactions": 2,
+              "cost": 0.790514,
+              "linked_clears": 0,
+              "session_ids": [
+                "b40c6cd3-c612-4a2b-b33a-8d3cf16e232b"
+              ]
+            }
+          ],
+          "compactions": 2,
           "context_window_max": 1000000,
           "linked_clears": 0,
           "method": "per CHAIN (one session, or several linked by a /clear), per boundary event - a real compaction or a linked clear, both identical here: E += max(0, C_pre - C_post), the context a K_max=1000000 coordinator would still carry past it. At every subsequent turn, if C_t + E > K_max a counterfactual compaction fires (E=0, no charge); otherwise E is charged one frontier cache_read (no write - this context was already cached). Chain end flushes E with no charge. A PLAIN session end (no /clear marker) is NOT a boundary event and is never observed here - only a real compact_boundary record or a LINKED clear feeds this term; an UNLINKED clear (no predecessor session found) is counted (unlinked_clears) but carries nothing. A boundary event at either edge of a chain's own turns is excluded, never guessed.",
-          "total": 0.0,
+          "total": 0.790514,
           "unlinked_clears": 0
         },
-        "paid": 0.054282930127767415,
+        "paid": 0.0866087862175835,
         "per_model_buckets": [
           {
             "buckets": {
               "cache_read": {
-                "actual_cost": 5.4663892,
-                "frontier_cost": 6.832986499999998,
-                "share_of_cost": 0.671413852681605,
-                "share_of_tokens": 0.9916687253907788,
-                "tokens": 27331946
+                "actual_cost": 7.4905156,
+                "frontier_cost": 9.363144499999995,
+                "share_of_cost": 0.6226702057835746,
+                "share_of_tokens": 0.98857424095922,
+                "tokens": 37452578
               },
               "cache_write_1h": {
-                "actual_cost": 1.2758559999999999,
-                "frontier_cost": 3.189640000000001,
-                "share_of_cost": 0.15670808665196065,
-                "share_of_tokens": 0.005786390462749055,
-                "tokens": 159482
+                "actual_cost": 2.74232,
+                "frontier_cost": 6.8557999999999995,
+                "share_of_cost": 0.2279630735599045,
+                "share_of_tokens": 0.009048065104047338,
+                "tokens": 342790
               },
               "cache_write_5m": {
                 "actual_cost": 0.0,
@@ -765,60 +857,106 @@
                 "tokens": 0
               },
               "input": {
-                "actual_cost": 0.0008639999999999983,
-                "frontier_cost": 0.002160000000000004,
-                "share_of_cost": 0.00010612152693352051,
-                "share_of_tokens": 7.836999410302077e-06,
-                "tokens": 216
+                "actual_cost": 0.0011919999999999975,
+                "frontier_cost": 0.002980000000000006,
+                "share_of_cost": 9.908835718785759e-05,
+                "share_of_tokens": 7.865816975425499e-06,
+                "tokens": 298
               },
               "output": {
-                "actual_cost": 1.3984999999999999,
-                "frontier_cost": 3.4962499999999994,
-                "share_of_cost": 0.1717719391395008,
-                "share_of_tokens": 0.0025370471470619106,
-                "tokens": 69925
+                "actual_cost": 1.7956399999999992,
+                "frontier_cost": 4.489099999999998,
+                "share_of_cost": 0.14926763229933296,
+                "share_of_tokens": 0.002369828119757222,
+                "tokens": 89782
               }
             },
             "model": "claude-opus-5-5",
             "population": "coordinator",
             "totals": {
-              "actual_cost": 8.1416092,
-              "frontier_cost": 13.5210365,
-              "tokens": 27561569
+              "actual_cost": 12.0296676,
+              "frontier_cost": 20.711024499999994,
+              "tokens": 37885448
+            }
+          },
+          {
+            "buckets": {
+              "cache_read": {
+                "actual_cost": 0.0700416,
+                "frontier_cost": 0.17510399999999998,
+                "share_of_cost": 0.11870580411345873,
+                "share_of_tokens": 0.7625609005938999,
+                "tokens": 700416
+              },
+              "cache_write_1h": {
+                "actual_cost": 0.0,
+                "frontier_cost": 0.0,
+                "share_of_cost": 0.0,
+                "share_of_tokens": 0.0,
+                "tokens": 0
+              },
+              "cache_write_5m": {
+                "actual_cost": 0.0,
+                "frontier_cost": 0.0,
+                "share_of_cost": 0.0,
+                "share_of_tokens": 0.0,
+                "tokens": 0
+              },
+              "input": {
+                "actual_cost": 0.41522200000000004,
+                "frontier_cost": 2.07611,
+                "share_of_cost": 0.7037140984157781,
+                "share_of_tokens": 0.22603143151098795,
+                "tokens": 207611
+              },
+              "output": {
+                "actual_cost": 0.10478000000000001,
+                "frontier_cost": 0.5239,
+                "share_of_cost": 0.1775800974707632,
+                "share_of_tokens": 0.011407667895112166,
+                "tokens": 10478
+              }
+            },
+            "model": "gpt-6.1-sol",
+            "population": "delegate",
+            "totals": {
+              "actual_cost": 0.5900436,
+              "frontier_cost": 2.775114,
+              "tokens": 918505
             }
           }
         ],
         "subscription": {
-          "burst_duration_seconds": 984.50517,
+          "burst_duration_seconds": 1570.784731,
           "method": "per subscription, in config order: attributed_usd = monthly_usd x burst_duration_seconds / month_seconds (month = 365.25/12 days); api_usd = actual cost of every in-scope turn whose model matches one of this subscription's glob patterns (first match wins, never double-counted); saving = api_usd - attributed_usd, signed. subscription_vs_api = -sum(saving); paid = actual + subscription_vs_api. burst_duration runs to now while the window is OPEN (window_open=True) - a rerun of an open burst grows this figure.",
           "month_seconds": 2629800.0,
-          "subscription_vs_api": -8.087326269872232,
+          "subscription_vs_api": -12.533102413782416,
           "subscriptions": [
             {
-              "api_usd": 8.1416092,
-              "attributed_usd": 0.046795629420488254,
+              "api_usd": 12.0296676,
+              "attributed_usd": 0.07466274673929577,
               "custom": false,
-              "matched_turns": 103,
+              "matched_turns": 140,
               "models": [
                 "claude-*"
               ],
               "monthly_usd": 125.0,
               "plan": "claude-team-premium",
               "provider": "anthropic",
-              "saving": 8.094813570579511
+              "saving": 11.955004853260704
             },
             {
-              "api_usd": 0,
-              "attributed_usd": 0.00748730070727812,
+              "api_usd": 0.5900436,
+              "attributed_usd": 0.011946039478287322,
               "custom": false,
-              "matched_turns": 0,
+              "matched_turns": 4,
               "models": [
                 "gpt-*"
               ],
               "monthly_usd": 20.0,
               "plan": "chatgpt-business-standard",
               "provider": "openai",
-              "saving": -0.00748730070727812
+              "saving": 0.5780975605217127
             }
           ],
           "unsubscribed": {
@@ -827,50 +965,50 @@
           },
           "window_open": true
         },
-        "subscription_vs_api": -8.087326269872232,
+        "subscription_vs_api": -12.533102413782416,
         "waterfall": [
           {
-            "amount": 13.5210365,
-            "running_total": 13.5210365,
+            "amount": 23.4861385,
+            "running_total": 23.4861385,
             "step": "worst_case"
           },
           {
             "amount": null,
-            "running_total": 13.5210365,
+            "running_total": 23.4861385,
             "step": "compaction_and_clear_discipline"
           },
           {
             "amount": 0,
-            "running_total": 13.5210365,
+            "running_total": 23.4861385,
             "step": "context_management"
           },
           {
-            "amount": 0.0,
-            "running_total": 13.5210365,
+            "amount": -2.1850704,
+            "running_total": 21.3010681,
             "step": "delegation_token_impact"
           },
           {
-            "amount": -5.3794273,
-            "running_total": 8.1416092,
+            "amount": -8.681356899999999,
+            "running_total": 12.6197112,
             "step": "coordinator_choice"
           },
           {
-            "amount": 8.1416092,
-            "running_total": 8.1416092,
+            "amount": 12.6197112,
+            "running_total": 12.6197112,
             "step": "actual"
           },
           {
-            "amount": -8.087326269872232,
-            "running_total": 0.054282930127767415,
+            "amount": -12.533102413782416,
+            "running_total": 0.0866087862175835,
             "step": "subscription_vs_api"
           },
           {
-            "amount": 0.054282930127767415,
-            "running_total": 0.054282930127767415,
+            "amount": 0.0866087862175835,
+            "running_total": 0.0866087862175835,
             "step": "paid"
           }
         ],
-        "worst_case": 13.5210365
+        "worst_case": 23.4861385
       }
     },
     "external": {
@@ -880,7 +1018,7 @@
           "tokens": 0
         },
         "attribution": {
-          "attributed_records": 8,
+          "attributed_records": 21,
           "coverage_records": 1.0,
           "coverage_tokens": 1.0,
           "excluded_ambiguous": 0,
@@ -889,18 +1027,18 @@
         },
         "by_model": {
           "gpt-6.1-sol@high": {
-            "cost": 0.23553519999999997,
-            "sessions": 8,
-            "tokens": 449374
+            "cost": 0.8255788,
+            "sessions": 21,
+            "tokens": 1367879
           }
         },
         "by_provider": {
-          "codex": 8
+          "codex": 21
         },
         "detail_totals": {
           "cache_write_input_tokens": 0,
-          "cached_input_tokens": 365312,
-          "reasoning_output_tokens": 1831
+          "cached_input_tokens": 1065728,
+          "reasoning_output_tokens": 8978
         },
         "excluded_no_regime_records": 0,
         "excluded_unknown_model": {
@@ -913,12 +1051,12 @@
           "tokens": 0
         },
         "price_status": "priced: all 1 model(s) seen in this corpus carry a rate",
-        "records": 8,
+        "records": 21,
         "regimes": {
           "post-delegation": {
-            "cost": 0.23553519999999997,
-            "records": 8,
-            "tokens": 449374
+            "cost": 0.8255788,
+            "records": 21,
+            "tokens": 1367879
           },
           "pre-delegation": {
             "cost": 0.0,
@@ -978,7 +1116,7 @@
     },
     "findings": [
       {
-        "count": 66,
+        "count": 81,
         "detail": "record type 'api-request-route' is not admitted and carries no usage payload",
         "first_location": "/Users/toms/.claude/projects/-Users-toms-dev-PZ2/b40c6cd3-c612-4a2b-b33a-8d3cf16e232b.jsonl:1",
         "kind": "unrecognised-record-type",
@@ -1009,7 +1147,7 @@
     "pricing_speed": {
       "fast_turns": 0,
       "speed_unrecorded_turns": 0,
-      "standard_turns": 103
+      "standard_turns": 140
     },
     "primary_usage": {
       "coverage": "unavailable",
@@ -1063,16 +1201,38 @@
             "monotonic_replay_counterfactual_cost": 0.0,
             "monotonic_replay_saving": null,
             "observation_sufficiency": {
-              "admissible": 0,
+              "admissible": 1,
               "applicable_strata": [],
               "excluded": 0,
               "reason": "no (model, platform version) stratum reaches 10 admissible auto compactions; the published constants stand as documented assumptions",
               "required": 10,
               "satisfied_strata": [],
-              "strata": [],
+              "strata": [
+                {
+                  "compaction_output_tokens": 93969.0,
+                  "estimator": "median",
+                  "model": "",
+                  "observations": 1,
+                  "platform_version": "2.1.345",
+                  "retained_fraction": 0.25472894946570596,
+                  "sufficient": false
+                }
+              ],
               "sufficient": false
             },
-            "observed_sensitivity": [],
+            "observed_sensitivity": [
+              {
+                "compaction_output_tokens": 93969.0,
+                "interval": [
+                  null,
+                  null
+                ],
+                "model": "",
+                "platform_version": "2.1.345",
+                "published": false,
+                "retained_fraction": 0.25472894946570596
+              }
+            ],
             "parameters_applicable_to_turns": false,
             "parameters_source": "assumed-baseline-sufficiency-unmet",
             "sensitivity": {
@@ -1135,8 +1295,8 @@
       },
       {
         "coverage": {
-          "denominator": 135,
-          "numerator": 103
+          "denominator": 172,
+          "numerator": 140
         },
         "from": "2026-09-02",
         "rate_table": {
@@ -1146,35 +1306,57 @@
         "regime": "post-delegation",
         "terms": {
           "context_clearing": {
-            "actual_cost": 8.141609200000001,
+            "actual_cost": 12.029667600000003,
             "bounds_inverted": false,
             "compactions_modelled": 0,
-            "coverage": 0.762962962962963,
+            "coverage": 0.813953488372093,
             "finite_window_basis": "finite-window replay, platform auto-compaction at the model's context window",
-            "finite_window_counterfactual_cost": 8.972847000000002,
-            "finite_window_saving": 0.0926392481672762,
+            "finite_window_counterfactual_cost": 12.787812000000002,
+            "finite_window_saving": 0.0592864830981249,
             "interval": [
-              0.0926392481672762,
-              0.0926392481672762
+              0.0592864830981249,
+              0.0592864830981249
             ],
             "interval_lower_basis": "monotonic replay, no compaction",
-            "interval_lower_saving": 0.0926392481672762,
+            "interval_lower_saving": 0.0592864830981249,
             "interval_upper_basis": "finite-window replay, platform auto-compaction at the model's context window",
-            "interval_upper_saving": 0.0926392481672762,
+            "interval_upper_saving": 0.0592864830981249,
             "monotonic_replay_basis": "monotonic replay, no compaction",
-            "monotonic_replay_counterfactual_cost": 8.972847000000002,
-            "monotonic_replay_saving": 0.0926392481672762,
+            "monotonic_replay_counterfactual_cost": 12.787812000000002,
+            "monotonic_replay_saving": 0.0592864830981249,
             "observation_sufficiency": {
-              "admissible": 0,
+              "admissible": 1,
               "applicable_strata": [],
               "excluded": 0,
               "reason": "no (model, platform version) stratum reaches 10 admissible auto compactions; the published constants stand as documented assumptions",
               "required": 10,
               "satisfied_strata": [],
-              "strata": [],
+              "strata": [
+                {
+                  "compaction_output_tokens": 93969.0,
+                  "estimator": "median",
+                  "model": "",
+                  "observations": 1,
+                  "platform_version": "2.1.345",
+                  "retained_fraction": 0.25472894946570596,
+                  "sufficient": false
+                }
+              ],
               "sufficient": false
             },
-            "observed_sensitivity": [],
+            "observed_sensitivity": [
+              {
+                "compaction_output_tokens": 93969.0,
+                "interval": [
+                  0.0592864830981249,
+                  0.0592864830981249
+                ],
+                "model": "",
+                "platform_version": "2.1.345",
+                "published": false,
+                "retained_fraction": 0.25472894946570596
+              }
+            ],
             "parameters_applicable_to_turns": false,
             "parameters_source": "assumed-baseline-sufficiency-unmet",
             "sensitivity": {
@@ -1186,38 +1368,45 @@
             }
           },
           "downward_delegation": {
-            "actual_cost": 8.141609200000001,
+            "actual_cost": 12.619711200000005,
             "basis": "token-weighted, cache-tier aware, against an claude-opus-5-5-everywhere counterfactual",
             "cost_provenance": {
               "provider_recorded": 0,
-              "rate_table_modelled": 103
+              "rate_table_modelled": 144
             },
-            "coverage": 0.762962962962963,
-            "delegated_cost_delta_on_delegated_work": null,
-            "delegated_models": [],
-            "delegated_ratio": null,
+            "coverage": 0.813953488372093,
+            "delegated_cost_delta_on_delegated_work": -0.5,
+            "delegated_models": [
+              "gpt-6.1-sol@high"
+            ],
+            "delegated_ratio": 0.5,
             "delegated_scope": "window-joined: delegated turns are joined to burst 29f5dcfa7e5c [2026-12-12T19:13:10+00:00, open] on the same containment as main-thread turns; delegated_share_of_tokens is measured over that window",
-            "delegated_share_of_tokens": 0.0,
-            "delegated_tokens": 0,
-            "delegated_turns_observed": 0,
+            "delegated_share_of_tokens": 0.023670397704068966,
+            "delegated_tokens": 918505,
+            "delegated_turns_observed": 4,
             "delegation_measurable": true,
             "dispatches_observed": 0,
-            "frontier_cost": 8.141609200000001,
+            "frontier_cost": 13.209754800000002,
             "frontier_model": "claude-opus-5-5",
-            "main_thread_share": null,
+            "main_thread_share": 0.976329602295931,
             "main_thread_share_expected": 0.5,
-            "main_thread_share_vs_expected": "not-measurable",
-            "main_thread_tokens": 27561569,
+            "main_thread_share_vs_expected": "above",
+            "main_thread_tokens": 37885448,
             "per_model": {
               "claude-opus-5-5": {
-                "cost": 8.141609200000001,
-                "tokens": 27561569,
-                "turns": 103
+                "cost": 12.029667600000003,
+                "tokens": 37885448,
+                "turns": 140
+              },
+              "gpt-6.1-sol@high": {
+                "cost": 0.5900436,
+                "tokens": 918505,
+                "turns": 4
               }
             },
-            "ratio": 1.0,
+            "ratio": 0.9553327363805423,
             "reason": null,
-            "tokens": 27561569
+            "tokens": 38803953
           },
           "live_documentation": {
             "artefacts": 0,
@@ -1246,47 +1435,126 @@
     ],
     "seat_usage_report": {
       "reconciliation": {
-        "burst_total_actual_cost": 8.141609200000001,
-        "difference": 1.7763568394002505e-15,
-        "main_thread_actual_cost": 8.1416092,
+        "burst_total_actual_cost": 12.619711200000005,
+        "difference": 5.329070518200751e-15,
+        "main_thread_actual_cost": 12.0296676,
         "note": "seat-usage rows total plus this burst's own main-thread attributed cost equals the burst total above",
         "reconciles": true,
         "seat_usage_rows_in_reconciliation": true,
-        "seat_usage_rows_total_cost": 0.0,
-        "subagent_actual_cost": 0,
+        "seat_usage_rows_total_cost": 0.5900436,
+        "subagent_actual_cost": 0.5900436,
         "subagent_source": "seat_usage_durable_array"
       },
-      "rows": [],
+      "rows": [
+        {
+          "cost": 0.27175879999999997,
+          "cost_provenance": "rate_table_modelled",
+          "model": "gpt-6.1-sol@high",
+          "provider": "openai",
+          "seat": "Reviewer",
+          "session_id": "01a26bbb-ebc3-7d02-88e5-ff852590bd2a",
+          "tokens": {
+            "cache_read": 451968,
+            "cache_write_1h": 0,
+            "cache_write_5m": 0,
+            "input": 87726,
+            "output": 5111
+          },
+          "total_tokens": 544805,
+          "turn_id": "1",
+          "turns": 1
+        },
+        {
+          "cost": 0.1227148,
+          "cost_provenance": "rate_table_modelled",
+          "model": "gpt-6.1-sol@high",
+          "provider": "openai",
+          "seat": "Reviewer",
+          "session_id": "01a26bbf-86d3-7143-ac4f-9164c4f95698",
+          "tokens": {
+            "cache_read": 51968,
+            "cache_write_1h": 0,
+            "cache_write_5m": 0,
+            "input": 43969,
+            "output": 2958
+          },
+          "total_tokens": 98895,
+          "turn_id": "1",
+          "turns": 1
+        },
+        {
+          "cost": 0.1209092,
+          "cost_provenance": "rate_table_modelled",
+          "model": "gpt-6.1-sol@high",
+          "provider": "openai",
+          "seat": "Reviewer",
+          "session_id": "01a26bc1-c4e0-7df2-86f5-b169db59cf44",
+          "tokens": {
+            "cache_read": 88192,
+            "cache_write_1h": 0,
+            "cache_write_5m": 0,
+            "input": 49155,
+            "output": 1378
+          },
+          "total_tokens": 138725,
+          "turn_id": "1",
+          "turns": 1
+        },
+        {
+          "cost": 0.0746608,
+          "cost_provenance": "rate_table_modelled",
+          "model": "gpt-6.1-sol@high",
+          "provider": "openai",
+          "seat": "Reviewer",
+          "session_id": "01a26bc3-3b2b-78b3-97b6-02c7bdcad3f1",
+          "tokens": {
+            "cache_read": 108288,
+            "cache_write_1h": 0,
+            "cache_write_5m": 0,
+            "input": 26761,
+            "output": 1031
+          },
+          "total_tokens": 136080,
+          "turn_id": "1",
+          "turns": 1
+        }
+      ],
       "totals": {
-        "records_priced": 0,
-        "records_total": 0,
+        "records_priced": 4,
+        "records_total": 4,
         "records_unavailable": 0,
         "records_unpriced": 0,
-        "rows_total_cost": 0.0,
-        "rows_total_tokens": 0
+        "rows_total_cost": 0.5900436,
+        "rows_total_tokens": 918505
       }
     },
     "slug": "PZ2IMS(Pumzika-Tu)-Tomsfork",
     "spend_series": {
       "base_case_line": {
         "bounds": {
-          "claude-opus-5": 17.009998,
-          "claude-opus-5-5": 8.141609
+          "claude-opus-5": 26.050442,
+          "claude-opus-5-5": 13.209755
         },
         "carry": 0.0,
-        "cost": 8.141609,
-        "high": 17.009998,
+        "cost": 13.209755,
+        "high": 26.050442,
         "interval_basis": "the same turns priced at each base_case_models entry; the context carry held at the claude-opus-5-5 price",
-        "low": 8.141609,
+        "low": 13.209755,
         "model": "claude-opus-5-5",
         "sensitivity": "frontier model choice"
       },
       "layers": [
         {
-          "cost": 8.141609,
+          "cost": 12.029668,
           "key": "coordinator:claude-opus-5-5",
           "model": "claude-opus-5-5",
           "role": "coordinator"
+        },
+        {
+          "cost": 0.590044,
+          "key": "delegate:gpt-6.1-sol",
+          "model": "gpt-6.1-sol",
+          "role": "delegate"
         }
       ],
       "points": [
@@ -1296,7 +1564,8 @@
           "coordinator": 0.0,
           "cost": 0.0,
           "layers": {
-            "coordinator:claude-opus-5-5": 0.0
+            "coordinator:claude-opus-5-5": 0.0,
+            "delegate:gpt-6.1-sol": 0.0
           },
           "t": "2026-12-12T19:13:10+00:00"
         },
@@ -1306,7 +1575,8 @@
           "coordinator": 1.543841,
           "cost": 1.543841,
           "layers": {
-            "coordinator:claude-opus-5-5": 1.543841
+            "coordinator:claude-opus-5-5": 1.543841,
+            "delegate:gpt-6.1-sol": 0.0
           },
           "t": "2026-12-12T19:18:10+00:00"
         },
@@ -1316,7 +1586,8 @@
           "coordinator": 3.617731,
           "cost": 3.617731,
           "layers": {
-            "coordinator:claude-opus-5-5": 3.617731
+            "coordinator:claude-opus-5-5": 3.617731,
+            "delegate:gpt-6.1-sol": 0.0
           },
           "t": "2026-12-12T19:23:10+00:00"
         },
@@ -1326,23 +1597,47 @@
           "coordinator": 6.746075,
           "cost": 6.746075,
           "layers": {
-            "coordinator:claude-opus-5-5": 6.746075
+            "coordinator:claude-opus-5-5": 6.746075,
+            "delegate:gpt-6.1-sol": 0.0
           },
           "t": "2026-12-12T19:28:10+00:00"
         },
         {
-          "base": 8.141609,
-          "base_case": 8.141609,
-          "coordinator": 8.141609,
-          "cost": 8.141609,
+          "base": 9.574557,
+          "base_case": 9.574557,
+          "coordinator": 9.031039,
+          "cost": 9.302798,
           "layers": {
-            "coordinator:claude-opus-5-5": 8.141609
+            "coordinator:claude-opus-5-5": 9.031039,
+            "delegate:gpt-6.1-sol": 0.271759
           },
-          "t": "2026-12-12T19:29:33.737000+00:00"
+          "t": "2026-12-12T19:33:10+00:00"
+        },
+        {
+          "base": 12.631197,
+          "base_case": 12.631197,
+          "coordinator": 11.600432,
+          "cost": 12.115814,
+          "layers": {
+            "coordinator:claude-opus-5-5": 11.600432,
+            "delegate:gpt-6.1-sol": 0.515383
+          },
+          "t": "2026-12-12T19:38:10+00:00"
+        },
+        {
+          "base": 13.209755,
+          "base_case": 13.209755,
+          "coordinator": 12.029668,
+          "cost": 12.619711,
+          "layers": {
+            "coordinator:claude-opus-5-5": 12.029668,
+            "delegate:gpt-6.1-sol": 0.590044
+          },
+          "t": "2026-12-12T19:39:20.403000+00:00"
         }
       ],
       "same_turns": {
-        "cost": 8.141609,
+        "cost": 13.209755,
         "model": "claude-opus-5-5"
       },
       "start": "2026-12-12T19:13:10+00:00"
@@ -1350,8 +1645,8 @@
     "transcripts_read_since": "2026-12-12T19:13:10+00:00",
     "transcripts_skipped_before_window": 0,
     "snapshot": {
-      "phase": "Probing",
-      "recorded_at": "2026-12-12T19:29:35Z"
+      "phase": "Piloting",
+      "recorded_at": "2026-12-12T19:39:21Z"
     }
   },
   "test_economics": null,

@@ -376,11 +376,11 @@
       <span class="sep">/</span>
       <span>[YYYY-MM-DD]</span><span class="sep">/</span>
       <!-- RENDER:BEGIN stamp -->
-      <span data-stage="Probing">Produced at Probing &middot; gate 3</span>
+      <span data-stage="Piloting">Produced at Piloting &middot; gate 4</span>
     <!-- RENDER:END stamp -->
     </div>
     <!-- RENDER:BEGIN stages -->
-    <nav class="stages" aria-label="Burst evidence gates"><span>1 · Plan passed</span><span>2 · Build passed</span><span class="active">3 · Probe active</span><span class="pending-gate">4 · Steer pending</span><span class="pending-gate">5 · Ship pending</span></nav>
+    <nav class="stages" aria-label="Burst evidence gates"><span>1 · Plan passed</span><span>2 · Build passed</span><span>3 · Probe passed</span><span class="active">4 · Steer active</span><span class="pending-gate">5 · Ship pending</span></nav>
     <!-- RENDER:END stages -->
     <!-- RENDER:BEGIN plan-revision -->
       <p class="plan-revision">Plan record <code>round_1/plan.md</code> &middot; revision 0 &middot; sha256 <code>db1b00735d07e926a2624272003eef3809e7b2e6d7b16388f45e1881fdaecfcb</code></p>
@@ -391,42 +391,39 @@
 
   <section id="scorecard">
     <h2>AI-gile scorecard</h2>
-    <p class="todo">Rendered by <code>scripts/ag-artefact-render</code>.</p>
     <!-- RENDER:BEGIN scorecard -->
     <div class="scorecard">
-      <a class="tile" data-metric="money-saved" data-tone="warn" href="https://p33-acc-prod.up.railway.app/wiki/reference/headline-metrics.html#term-headline-metrics-money-saved"><span class="k">Money saved</span><span class="n">-</span><span class="s">not recorded: the manifest carries no cost economics</span></a>
+      <a class="tile" data-metric="money-saved" data-tone="ok" href="https://p33-acc-prod.up.railway.app/wiki/reference/headline-metrics.html#term-headline-metrics-money-saved"><span class="k">Money saved</span><span class="n">4.5%</span><span class="s">$0.59 saved: $12.62 actual vs $13.21 Base Case at claude-opus-5-5</span></a>
       <a class="tile" data-metric="human-added-value" data-tone="ok" href="https://p33-acc-prod.up.railway.app/wiki/reference/headline-metrics.html#term-headline-metrics-human-added-value"><span class="k">Human added value</span><span class="n">2</span><span class="s">redirects that changed the work; 0 AI errors also caught</span></a>
-      <a class="tile" data-metric="single-family-problems-avoided" data-tone="warn" href="https://p33-acc-prod.up.railway.app/wiki/reference/headline-metrics.html#term-headline-metrics-single-family-problems-avoided"><span class="k">Single-family problems avoided</span><span class="n">0</span><span class="s">no build-stage review recorded yet; tier: multi-family</span></a>
-      <a class="tile" data-metric="delivered" data-tone="warn" href="https://p33-acc-prod.up.railway.app/wiki/reference/headline-metrics.html#term-headline-metrics-delivered"><span class="k">Delivered</span><span class="n">0 / 1</span><span class="s">streams</span></a>
+      <a class="tile" data-metric="single-family-problems-avoided" data-tone="ok" href="https://p33-acc-prod.up.railway.app/wiki/reference/headline-metrics.html#term-headline-metrics-single-family-problems-avoided"><span class="k">Single-family problems avoided</span><span class="n">5</span><span class="s">0 Critical; 0 rejected on verification; build reviews only; tier: multi-family</span></a>
+      <a class="tile" data-metric="delivered" data-tone="ok" href="https://p33-acc-prod.up.railway.app/wiki/reference/headline-metrics.html#term-headline-metrics-delivered"><span class="k">Delivered</span><span class="n">1 / 1</span><span class="s">streams</span></a>
       <a class="tile" data-metric="backlog-burn-down" data-tone="ok" href="https://p33-acc-prod.up.railway.app/wiki/reference/headline-metrics.html#term-headline-metrics-backlog-burn-down"><span class="k">Backlog burn-down</span><span class="n">0</span><span class="s">open stock 0 &rarr; 0</span></a>
-      <a class="tile" data-metric="verified" data-tone="warn" href="https://p33-acc-prod.up.railway.app/wiki/reference/headline-metrics.html#term-headline-metrics-verified"><span class="k">Verified</span><span class="n">-</span><span class="s">no full run recorded for this burst</span></a>
+      <a class="tile" data-metric="verified" data-tone="ok" href="https://p33-acc-prod.up.railway.app/wiki/reference/headline-metrics.html#term-headline-metrics-verified"><span class="k">Verified</span><span class="n">4</span><span class="s">full run at 888bc524; no delta since</span></a>
     </div>
     <p class="def">Rendered by ag-artefact-render from the manifest, the plan store and .aigile/test-runs.jsonl. Each tile links its definition.</p>
     <!-- RENDER:END scorecard -->
   </section>
 
   <!-- TLDR:BEGIN -->
-  <section id="tldr" data-phase="Plan" class="tldr">
+  <section id="tldr" data-phase="Steer" class="tldr">
     <h2>TL;DR</h2>
-    <p class="eyebrow">As of: Plan &middot; 2026-12-12</p>
+    <p class="eyebrow">As of: Steer &middot; 2026-12-12</p>
     <ul class="tldr-lines">
-      <li>Close the security holes found in the guest-house invoicing app and get it running on Tom's Mac with made-up data.</li>
-      <li>Plan written, independently reviewed (4 findings, all accepted and applied); waiting for Tom's approval. No code changed yet.</li>
-      <li>One stream of 12 fixes, no database changes. Two decisions for Tom: block people approving their own invoices, and set first passwords by command rather than self-service.</li>
-      <li>On approval: build the fixes, run all four test suites offline, then start the app locally.</li>
+      <li>All 12 security holes in the guest-house invoicing app are closed, and it runs on Tom's Mac with made-up data at localhost:5001.</li>
+      <li>Every check passed: all four test suites (60 security checks) green offline, each changed screen checked signed in, and the independent review ended clean after its findings were fixed.</li>
+      <li>The independent reviewer found 5 more problems that a single-model build would have shipped, mostly in the demo-data script; all fixed.</li>
+      <li>Waiting on Tom: ship this to the GitHub repo (needs a remote set up first), then Railway once the account exists.</li>
     </ul>
   </section>
   <!-- TLDR:END -->
 
-  <section class="pending">
+  <section>
     <h2>Plan figures</h2>
-    <p class="todo">Four measured figures that frame the problem the plan addresses, as <code>.figs</code> tiles. Measured, never estimated. These are the plan's figures, not the burst's result - the result is the scorecard.</p>
     <div class="figs"><div class="fig"><span class="k">POST forms with no CSRF token</span><span class="n">17</span><span class="s">across the templates, measured by grep</span></div><div class="fig"><span class="k">Routes that change data</span><span class="n">19</span><span class="s">POST handlers, all reachable by a forged form today</span></div><div class="fig"><span class="k">Test suites failing online</span><span class="n">1 of 3</span><span class="s">test_phase3 picks up a live exchange rate</span></div><div class="fig"><span class="k">Login attempt limit</span><span class="n">none</span><span class="s">unlimited password guesses per name</span></div></div>
   </section>
 
   <section>
     <h2>The rulings this plan is built on</h2>
-    <p class="todo">The Orchestrator decisions the plan cannot be understood without, quoted. If there are none, delete this section. Rendered by <code>ag-artefact-render --plan</code> from the plan record; never typed.</p>
     <!-- RENDER:BEGIN plan-rulings -->
 <p class="lede">Tom (Orchestrator) instructed: fork John&#x27;s IMS into tomspouse/PZ2-App and build our own version; run it locally on Tom&#x27;s Mac for testing until the Railway account exists, then deploy to Railway as a demo for John; the public repo is accepted; patch all the vulnerabilities from the adoption review; ingest into AI-gile for a later rebuild. No AGV ids, Issue numbers or bundles were named.</p>
     <!-- RENDER:END plan-rulings -->
@@ -434,7 +431,6 @@
 
   <section>
     <h2>How it works</h2>
-    <p class="todo">The design, in prose. What changes, in what order, and why that order. Rendered by <code>ag-artefact-render --plan</code> from the plan record; never typed.</p>
     <!-- RENDER:BEGIN plan-how -->
 <div class="how"><p>1. <strong>CSRF (C1).</strong> <code>security.py</code> keeps a per-session random token, exposes <code>csrf_token()</code> to templates, and a <code>before_request</code> hook rejects (400) any POST whose <code>csrf_token</code> form field or <code>X-CSRF-Token</code> header does not match, using <code>hmac.compare_digest</code>. Every POST form gets <code>&lt;input type=&quot;hidden&quot; name=&quot;csrf_token&quot; value=&quot;{{ csrf_token() }}&quot;&gt;</code>. No new dependency (Flask-WTF not needed for one hidden field). 2. <strong>from-guest (C2).</strong> <code>GET /invoices/from-guest/&lt;id&gt;</code> renders the New-invoice screen with that guest preselected and a POST form to <code>invoices.start</code>; only the POST creates the draft. 3. <strong>First login (C3).</strong> A user with NULL <code>password_hash</code> can no longer claim the account by typing the name. Login refuses with &quot;Your account has no password yet - ask the Sysadmin&quot;. Passwords are set by <code>python3 manage.py set-password &lt;name&gt;</code> (prompted, not echoed, min length 8). <code>/set-password</code> remains for a logged-in user changing their own password (current password required). No schema change. 4. <strong>Throttle (C4).</strong> In-process counter keyed by (the name normalised exactly as <code>get_user_by_name</code> matches it - stripped and case-folded - plus remote addr; M1): 5 failures in 15 minutes locks that key for 15 minutes; success clears it. The message does not reveal whether the name exists (&quot;Name or password not recognised&quot;). 5. <strong>Serving (C5).</strong> Secret key from <code>PZ2_SECRET_KEY</code>, else the existing <code>instance/secret_key</code> file. <code>SESSION_COOKIE_HTTPONLY=True</code>, <code>SESSION_COOKIE_SAMESITE=&quot;Lax&quot;</code>, <code>SESSION_COOKIE_SECURE</code> from <code>PZ2_SECURE_COOKIES=1</code>. <code>app.run</code> binds <code>PZ2_HOST</code> (default <code>127.0.0.1</code>, no longer <code>0.0.0.0</code>) and <code>PZ2_PORT</code> (default 5001). <code>wsgi.py</code> exposes <code>app</code> for gunicorn. 6. <strong>Totals (C6, C7).</strong> <code>tax.py</code> defines <code>LEVY_RATE = 0.02</code>, <code>VAT_RATE = 0.16</code> and one totals function; <code>invoices.compute</code> and the guest invoice list both use it, so the guest list shows the same grand total as the invoice. Submitted and approved invoices keep their submission-time tax treatment: the guest list totals them as line net (prices are snapshotted on <code>invoice_lines</code>) plus the stored <code>total_hospitality_tax</code> and <code>total_vat</code>; only drafts recompute from the live price list (M2). 7. <strong>FX (C7).</strong> A failed live fetch is retried after 30 minutes instead of being cached for the day. <code>PZ2_FX_LIVE=0</code> turns live fetching off; every test suite sets it, so tests never touch the network and <code>test_phase3</code> passes online. 8. <strong>Access (C8, C9, C10).</strong> <code>/invoices/&lt;id&gt;/document</code>: approver roles see any; a clerk sees only invoices they created. To-do undo: allowed for the user who completed it, its creator, or Director/Sysadmin, else 403. Approve: refused with a flash when <code>created_by</code> equals the approver. 9. <strong>Requirements (C11).</strong> Pin <code>flask</code>, <code>fpdf2</code>, <code>gunicorn</code> to the versions installed in the test venv. 10. <strong>Local run (C12).</strong> <code>seed_demo.py</code> builds <code>data/pz2_demo.sqlite3</code> (gitignored) from <code>schema_for_tests.sql</code> plus the migrations plus a new demo-only <code>schema_demo_rms.sql</code> (the <code>bookings</code>, <code>message</code>, <code>msg_cat</code>, <code>t_notifications</code>, <code>todo</code> DDL, taken from the <code>test_dbbrowser.py</code> fixtures; it never touches a real DB; M3), with synthetic users (one per role), guests, price list, currencies and a few bookings/messages, and writes generated demo passwords to <code>instance/demo_credentials.txt</code> (gitignored, mode 600). <code>README.md</code> gives the three commands to run it.</p></div>
     <!-- RENDER:END plan-how -->
@@ -442,7 +438,6 @@
 
   <section>
     <h2>Streams</h2>
-    <p class="todo">One <code>.stream</code> card each: id, name, files WRITTEN, a sentence of what it does, and the executor with its rationale. Written file sets must be pairwise disjoint. Rendered by <code>ag-artefact-render --plan</code> from the plan record; never typed.</p>
     <!-- RENDER:BEGIN plan-streams -->
 <div class="streams"><div class="stream" data-tone="0"><div class="top"><span class="id">main</span><b>security patch and local run</b></div><p class="sum"><code>security.csrf_token()</code> (Jinja global), <code>security.init_app(app)</code>, <code>tax.LEVY_RATE</code>, <code>tax.VAT_RATE</code>, <code>tax.invoice_totals(rows)</code>.</p><ul class="mods"><li><span class="mod">root</span> security, app, auth, invoices +12</li><li><span class="mod">templates</span> base, login, set_password, guest_form +8</li><li><span class="mod">tests</span> 4 test files</li></ul><div class="tally">32 files &middot; 8 new</div><div class="route"><span>Work class <b>fix-known **Shared files:** none (single stream) **Integration gate:** an authenticated Director home page on the seeded DB shows the seeded check-ins and messages; `test_phase2_regression.py`, `test_phase3.py`, `test_dbbrowser.py` and the new `test_security.py` all pass with no network access; `seed_demo.py` builds a DB and the app serves the login page on 127.0.0.1:5001 from it; a grep shows every `method=&quot;post&quot;` form carries the CSRF field. **Deferred to next Burst:** Railway deployment (Procfile/railway.json, volume for SQLite); numbered-migration format (no schema change here); the rebuild.</b></span><span>Rung <b>builder</b></span></div><div class="exec"><span class="family" data-family="anthropic">Anthropic</span><b title="claude-sonnet-5-5">Claude Sonnet 5.5</b><span class="role">builder</span></div></div></div>
     <!-- RENDER:END plan-streams -->
@@ -450,7 +445,6 @@
 
   <section>
     <h2>Which stream discharges each clause</h2>
-    <p class="todo">One table row per clause of the Orchestrator's instruction, each naming a declared stream or the explicit form <code>none, [reason]</code>. <code>ag-gate validate-plan-record</code> refuses a plan record without this. Rendered by <code>ag-artefact-render --plan</code> from the plan record; never typed.</p>
     <!-- RENDER:BEGIN plan-clauses -->
 <div class="scroll"><table class="clauses"><thead><tr><th>Clause</th><th>Stream</th></tr></thead><tbody><tr><td>C1 CSRF protection on every POST form</td><td class="who">main</td></tr><tr><td>C2 GET /invoices/from-guest/&lt;id&gt; must not create an invoice</td><td class="who">main</td></tr><tr><td>C3 No first-login account takeover (NULL password_hash)</td><td class="who">main</td></tr><tr><td>C4 Login attempt rate limiting</td><td class="who">main</td></tr><tr><td>C5 Serving hardening: env SECRET_KEY, cookie flags, host/port from env, gunicorn entry</td><td class="who">main</td></tr><tr><td>C6 Guest invoice list totals include levy and VAT</td><td class="who">main</td></tr><tr><td>C7 FX: failed live fetch retried, not cached all day; tests never reach the network; levy/VAT rates defined once</td><td class="who">main</td></tr><tr><td>C8 Invoice PDF access limited to own invoices for clerks</td><td class="who">main</td></tr><tr><td>C9 To-do undo limited to the person who completed it, its creator, or Director/Sysadmin</td><td class="who">main</td></tr><tr><td>C10 No self-approval of one&#x27;s own invoice</td><td class="who">main</td></tr><tr><td>C11 Pinned requirements</td><td class="who">main</td></tr><tr><td>C12 Synthetic seed DB and local run instructions</td><td class="who">main</td></tr><tr class="none"><td>C13 Deploy to Railway</td><td><span class="notin">not in this burst</span> deferred until the Railway account exists (Orchestrator, 2026-12-12)</td></tr><tr class="none"><td>C14 The AI-gile rebuild</td><td><span class="notin">not in this burst</span> scope set in a later burst (CHARTER Objective)</td></tr><tr class="none"><td>C15 Make repo private</td><td><span class="notin">not in this burst</span> Orchestrator accepted public status</td></tr></tbody></table></div>
     <!-- RENDER:END plan-clauses -->
@@ -458,7 +452,6 @@
 
   <section>
     <h2>Integration gate</h2>
-    <p class="todo">The conditions under which the streams merge. Rendered by <code>ag-artefact-render --plan</code> from the plan record; never typed.</p>
     <!-- RENDER:BEGIN plan-integration -->
 <div class="how"><p>an authenticated Director home page on the seeded DB shows the seeded check-ins and messages; <code>test_phase2_regression.py</code>, <code>test_phase3.py</code>, <code>test_dbbrowser.py</code> and the new <code>test_security.py</code> all pass with no network access; <code>seed_demo.py</code> builds a DB and the app serves the login page on 127.0.0.1:5001 from it; a grep shows every <code>method=&quot;post&quot;</code> form carries the CSRF field.</p></div>
     <!-- RENDER:END plan-integration -->
@@ -466,7 +459,6 @@
 
   <section>
     <h2>Deferred, with the reason</h2>
-    <p class="todo">What this burst does NOT do, and why - one of the two admitted defeats, or an Orchestrator ruling. Rendered by <code>ag-artefact-render --plan</code> from the plan record; never typed.</p>
     <!-- RENDER:BEGIN plan-deferred -->
 <div class="how"><p>Railway deployment (Procfile/railway.json, volume for SQLite); numbered-migration format (no schema change here); the rebuild.</p></div>
     <!-- RENDER:END plan-deferred -->
@@ -474,7 +466,6 @@
 
   <section>
     <h2>Why, against the constraints</h2>
-    <p class="todo">The CHARTER Hard Specs and Constraints this plan is bounded by, and where it presses against one. Rendered by <code>ag-artefact-render --plan</code> from the plan record; never typed.</p>
     <!-- RENDER:BEGIN plan-constraints -->
 <div class="how"><p><strong>CHARTER alignment:</strong> Objectives &quot;Patch all security findings from the 2026-12-12 adoption review&quot; and &quot;Run the fork locally with synthetic demo data for testing&quot;. Prepares (does not deliver) &quot;Deploy to Railway&quot;.</p><p>No schema change in this burst: the repo rule says existing migration files are John&#x27;s historical record and the numbered-migration format is not decided yet; every fix above is achievable in application code. Self-approval is refused because the Duty Director gate exists to put a second person between raising and approving an invoice; with John as both Director and clerk in a small team, the Orchestrator may overrule this (named decision D1).</p></div>
     <!-- RENDER:END plan-constraints -->
@@ -482,7 +473,6 @@
 
   <section>
     <h2>Alternatives discarded</h2>
-    <p class="todo">Each candidate design and why it lost. The cheaper option that was rejected belongs here, named, with the reason. Rendered by <code>ag-artefact-render --plan</code> from the plan record; never typed.</p>
     <!-- RENDER:BEGIN plan-alternatives -->
 <div class="entries"><div class="entry out"><span class="tag">lost</span><p><span class="hd">Flask-WTF / Flask-Limiter.</span> proper libraries, but two dependencies for one hidden field and one counter on a single-process demo; the hand-rolled versions are ~60 lines and fully tested.</p></div><div class="entry out"><span class="tag">lost</span><p><span class="hd">One-time setup codes in a new <code>users</code> column.</span> stronger self-service onboarding, but needs a schema migration before the migration format is decided; deferred unless D2 picks it.</p></div><div class="entry out"><span class="tag">lost</span><p><span class="hd">Two streams (security vs fx/totals/seed).</span> <code>invoices.py</code> and the test files are written by both, so the streams are not disjoint; collapsed to one.</p></div></div>
     <!-- RENDER:END plan-alternatives -->
@@ -493,109 +483,270 @@
   <section>
     <p class="eyebrow">Part two <span class="sep">&middot;</span> written as the burst runs</p>
     <h2>What it turned into</h2>
-    <p class="todo">The plan above stays as written; the outcome follows.</p>
+    <p>The plan above stays as written; the outcome follows. One stream, built as planned, then four review rounds. The plan's twelve fixes all landed; the review rounds changed only the demo-data script and the login throttle.</p>
   </section>
 
   <section>
     <h2>Outcome</h2>
-    <p class="todo">One <code>.value-hero</code> sentence: the measured result in the Orchestrator\'s terms, then the probe, steer and ship verdicts in one line. The run chart below is rendered.</p>
+    <div class="value-hero"><span class="overline">Result</span><span class="claim">Forged forms, password guessing, first-login takeover, other clerks' invoices and self-approval are all refused now, and the app runs locally on made-up data.</span></div>
+    <p>Probe: PASS. Steer: awaiting Tom. Ship: not yet.</p>
     <!-- RENDER:BEGIN test-history -->
-    <figure class="run-history"><figcaption class="def">No test run recorded for this burst in .aigile/test-runs.jsonl or the manifest's test_economics.</figcaption></figure>
+    <figure class="run-history">
+      <style>
+figure.mm.spend-chart { display: block; margin: 0; padding: 18px 18px 12px; background: var(--surface);
+  border: 1px solid var(--rule); border-radius: 4px; box-shadow: var(--shadow); }
+.spend-chart svg, .run-history svg { display: block; width: 100%; height: auto; min-width: 520px; }
+figure.spend-chart, figure.run-history { overflow-x: auto; }
+.spend-chart .legend, .run-history .legend { display: flex; flex-wrap: wrap; gap: 6px 16px;
+  font: 11px var(--mono); color: var(--muted); margin-top: 8px; }
+.spend-chart .legend span, .run-history .legend span { display: inline-flex; align-items: center; gap: 6px; }
+.spend-chart .legend i, .run-history .legend i { display: inline-block; width: 11px; height: 11px; }
+.spend-chart .legend i.line { width: 18px; height: 0; border-top: 2px dashed var(--ink); }
+.spend-chart .legend i.line.dot { border-top: 2px dotted var(--muted); }
+.spend-chart figcaption, .run-history figcaption { font-size: .82rem; color: var(--muted); margin-top: 8px; }
+
+figure.run-history { display: block; margin: 0; padding: 18px 18px 12px; background: var(--surface);
+  border: 1px solid var(--rule); border-radius: 4px; box-shadow: var(--shadow); }
+.run-history svg { max-width: 1040px; }
+</style>
+      <svg viewBox="0 0 1040 170" role="img" aria-label="Tests passed and failed in each test run this burst, in run order">
+        <line x1="70" x2="1026" y1="140" y2="140" stroke="var(--rule)" stroke-width="1"/><text x="62" y="144" text-anchor="end" fill="var(--muted)" font-size="11" font-family="var(--mono)">0</text><line x1="70" x2="1026" y1="12" y2="12" stroke="var(--rule)" stroke-width="1"/><text x="62" y="16" text-anchor="end" fill="var(--muted)" font-size="11" font-family="var(--mono)">4</text>
+        <rect class="run" data-run="1" data-wall="10.2" data-state="pass" data-passed="4" data-failed="0" x="112.8" y="12" width="34" height="128" fill="var(--ok)"><title>Run 1, observed: 4 passed, 0 failed, 10.2s</title></rect><rect class="run" data-run="2" data-wall="8.0" data-state="pass" data-passed="4" data-failed="0" x="232.2" y="12" width="34" height="128" fill="var(--ok)"><title>Run 2, observed: 4 passed, 0 failed, 8s</title></rect><rect class="run" data-run="3" data-wall="10.8" data-state="pass" data-passed="4" data-failed="0" x="351.8" y="12" width="34" height="128" fill="var(--ok)"><title>Run 3, full: 4 passed, 0 failed, 10.8s</title></rect><rect class="run" data-run="4" data-wall="10.5" data-state="pass" data-passed="4" data-failed="0" x="471.2" y="12" width="34" height="128" fill="var(--ok)"><title>Run 4, observed: 4 passed, 0 failed, 10.5s</title></rect><rect class="run" data-run="5" data-wall="17.1" data-state="pass" data-passed="4" data-failed="0" x="590.8" y="12" width="34" height="128" fill="var(--ok)"><title>Run 5, observed: 4 passed, 0 failed, 17.1s</title></rect><rect class="run" data-run="6" data-wall="8.9" data-state="pass" data-passed="4" data-failed="0" x="710.2" y="12" width="34" height="128" fill="var(--ok)"><title>Run 6, observed: 4 passed, 0 failed, 8.9s</title></rect><rect class="run" data-run="7" data-wall="8.9" data-state="pass" data-passed="4" data-failed="0" x="829.8" y="12" width="34" height="128" fill="var(--ok)"><title>Run 7, observed: 4 passed, 0 failed, 8.9s</title></rect><rect class="run" data-run="8" data-wall="8.7" data-state="pass" data-passed="4" data-failed="0" x="949.2" y="12" width="34" height="128" fill="var(--ok)"><title>Run 8, full: 4 passed, 0 failed, 8.7s</title></rect>
+        <text x="70" y="162" text-anchor="start" fill="var(--muted)" font-size="11" font-family="var(--mono)">run 1</text><text x="1026" y="162" text-anchor="end" fill="var(--muted)" font-size="11" font-family="var(--mono)">run 8 &middot; run order, oldest first</text>
+      </svg>
+      <div class="legend"><span><i style="background:var(--ok)"></i>tests passed</span><span><i style="background:var(--warn)"></i>tests failed (count above the bar)</span><span><i style="background:var(--muted)"></i>run did not complete</span></div>
+      <figcaption>8 runs &middot; 0 red &middot; median 9.6s wall clock. Bar height is the tests counted; bars are in run order: a run record carries no timestamp.</figcaption>
+    </figure>
+    <p class="def">Rendered by ag-artefact-render from .aigile/test-runs.jsonl (or the manifest's frozen test_economics.runs): the newest 40 of this burst's runs.</p>
     <!-- RENDER:END test-history -->
   </section>
 
-  <section class="pending">
+  <section>
     <h2>F.I.R.S.T.</h2>
-    <p class="todo">Rendered by <code>scripts/ag-artefact-render</code>.</p>
     <!-- RENDER:BEGIN first -->
-    <div class="figs"><div class="fig"><span class="k">[property]</span><span class="n">[figure]</span><span class="s">[one line]</span></div></div>
+    <div class="figs">
+      <div class="fig" data-tone="warn"><span class="k">Fast</span><span class="n warn">8.70s</span><span class="s">burst ac8694f4c9bb4fea, 2026-12-12; per-test p95 not measured</span></div>
+      <div class="fig" data-tone="warn"><span class="k">Independent</span><span class="n warn">unmeasured</span><span class="s">pytest_randomly not importable under runner: .venv/bin/python -m pytest</span></div>
+      <div class="fig" data-tone="warn"><span class="k">Repeatable</span><span class="n warn">unmeasured</span><span class="s">fewer than two full runs with per-test outcomes; measured at ship once its full run and the CI run on push carry per-test outcomes, carried forward until re-measured</span></div>
+      <div class="fig" data-tone="warn"><span class="k">Self-validating</span><span class="n warn">unmeasured</span><span class="s">mutation: not_measured</span></div>
+      <div class="fig" data-tone="warn"><span class="k">Timely</span><span class="n warn">0/0</span><span class="s">burst timely-29f5dcfa7, 2026-12-12; red-first (feat with a mapped test); 0 feat with no test; co-located 0/0, 16 excluded not-new-behaviour, 0 unmapped</span></div>
+    </div>
+    <p class="def"><a href="https://p33-acc-prod.up.railway.app/wiki/reference/headline-metrics.html#term-headline-metrics-verified">Definition</a> &middot; <code>ag-test-quality --json --base 29f5dcfa</code></p>
     <!-- RENDER:END first -->
   </section>
 
   <section>
     <h2>Gate ledger</h2>
-    <p class="todo">Rendered by <code>scripts/ag-artefact-render</code>.</p>
     <!-- RENDER:BEGIN gate-ledger -->
     <div class="scroll"><table class="gate-ledger">
         <tr><th>Gate</th><th>Result</th><th>Evidence</th><th>Next action</th></tr>
         <tr data-state="pass"><td>Plan</td><td>Approved</td><td>burst base 29f5dcfa</td><td>none</td></tr>
-        <tr data-state="pending"><td>Build</td><td>0/1 streams done</td><td>STATUS active streams</td><td>finish the open streams</td></tr>
-        <tr data-state="pending"><td>Tests</td><td>No full run recorded</td><td>.aigile/test-runs.jsonl</td><td>probe records delta runs only; the full run is at ship (--tests, promotion to main)</td></tr>
-        <tr data-state="pending"><td>Reviewer</td><td>No build-stage review recorded</td><td>manifest reviews</td><td>run the build review</td></tr>
-        <tr data-state="pending"><td>Steer</td><td>Not reached</td><td>manifest phases</td><td>reach the steer checkpoint</td></tr>
+        <tr data-state="pass"><td>Build</td><td>1/1 streams done</td><td>STATUS active streams</td><td>none</td></tr>
+        <tr data-state="pass"><td>Tests</td><td>4 passed / 0 failed at 888bc524</td><td>.aigile/test-runs.jsonl</td><td>none</td></tr>
+        <tr data-state="pass"><td>Reviewer</td><td>Round 1: 3 findings, REQUEST_CHANGES — address the destructive demo target and persistent throttle-memory leak.; round 2: 1 finding, REQUEST_CHANGES New custom credentials output can overwrite existing files or expose passwords.; round 3: 1 finding, REQUEST_CHANGES Removed-option calls can unexpectedly overwrite the default demo outputs.; round 4: 0 findings, PASS_CLEAN Argument validation and rejection tests satisfy the requested check.</td><td>build_round_1/reviewer.md, build_round_2/reviewer.md, build_round_3/reviewer.md, build_round_4/reviewer.md</td><td>none</td></tr>
+        <tr data-state="pass"><td>Steer</td><td>Piloting entered 2026-12-12T19:39:15Z</td><td>manifest phases</td><td>none</td></tr>
         <tr data-state="pending"><td>Ship-review</td><td>Not yet run</td><td>n/a</td><td>runs on the PR to main</td></tr>
       </table></div>
     <!-- RENDER:END gate-ledger -->
   </section>
 
-  <section class="pending">
+  <section>
     <h2>The finding the plan did not contain</h2>
-    <p class="todo">What the burst learned that its own plan did not predict, one bullet each. If the plan predicted everything, say so - but check first.</p>
+    <ul><li>The demo-data script was the weak point, not the app: three review rounds in a row found a way its command-line handling could overwrite the wrong file. The fix was to remove options rather than harden them; it now accepts only <code>--force</code>, and every argument shape is tested.</li>
+    <li>The login throttle kept a memory entry for every made-up name, forever. Not in the plan; fixed with time-based expiry.</li></ul>
   </section>
 
   <section>
     <h2>Where the bill went</h2>
-    <p class="todo">Rendered by <code>scripts/ag-artefact-render</code>.</p>
     <!-- RENDER:BEGIN cost -->
-    <div class="wf"></div>
-    <p class="def">Not recorded: the manifest carries no cost economics yet (a snapshot is recorded with ag-manifest record-token-economics --snapshot at /ag-plan, /ag-probe Step 5 and the release stop).</p>
+    <style>
+      .cost-scenarios { display: flex; flex-wrap: wrap; gap: 0 8px; }
+      .cost-scenarios input { position: absolute; opacity: 0; width: 1px; height: 1px; }
+      .cost-scenarios label { display: inline-flex; flex-direction: column; gap: 2px; padding: 10px 15px; border: 1px solid var(--rule); border-bottom: 0; border-radius: 4px 4px 0 0; background: var(--sunk); cursor: pointer; font-weight: 600; }
+      .cost-scenarios label small { color: var(--muted); font: 10px var(--mono); }
+      .cost-scenarios input:checked + label { color: var(--accent-ink); background: var(--surface); border-top: 3px solid var(--accent); padding-top: 8px; }
+      .cost-scenarios input:focus-visible + label { outline: 2px solid var(--ink); outline-offset: 2px; }
+      .cost-panel { display: none; width: 100%; padding-top: 10px; border-top: 1px solid var(--rule); }
+      #cost-base:checked ~ .cost-panel-base, #cost-worst:checked ~ .cost-panel-worst { display: block; }
+      .cost-scenarios .wf-n small { display: block; margin-top: 2px; color: var(--muted); font-size: .7rem; font-weight: 400; }
+    </style>
+    <div class="cost-scenarios">
+      <input type="radio" name="cost-scenario" id="cost-base" checked>
+      <label for="cost-base">Base Case <small>claude-opus-5-5</small></label>
+      <input type="radio" name="cost-scenario" id="cost-worst">
+      <label for="cost-worst">Worst Case <small>claude-fable-5-1</small></label>
+      <div class="cost-panel cost-panel-base" aria-label="Base Case waterfall">
+    <div class="figs">
+      <div class="fig"><span class="k">actual</span><span class="n">$12.62</span><span class="s">API-equivalent; 95.5% of comparison</span></div>
+      <div class="fig"><span class="k">Base Case</span><span class="n">$13.21</span><span class="s">every token at claude-opus-5-5</span></div>
+      <div class="fig" data-tone="ok"><span class="k">optimisation</span><span class="n">&minus;$0.59</span><span class="s">4.5% below Base Case</span></div>
+      <div class="fig" data-tone="ok"><span class="k">largest term</span><span class="n">&minus;$0.59</span><span class="s">-4.5% of comparison; delegation token impact</span></div>
+    </div>
+    <div class="wf" aria-label="Waterfall from $13.21 to actual $12.62">
+      <div class="wf-row"><span class="wf-lab"><strong><a href="https://p33-acc-prod.up.railway.app/wiki/reference/cost-waterfall-terms.html#term-cost-waterfall-terms-base-case">Base Case</a></strong></span><div class="wf-track"><i class="wf-total" style="left:0%;width:100%"></i></div><span class="wf-n"><strong>$13.21</strong><small>100.0%</small></span></div>
+      <div class="wf-row"><span class="wf-lab"><strong><a href="https://p33-acc-prod.up.railway.app/wiki/reference/cost-waterfall-terms.html#term-cost-waterfall-terms-compaction-and-clear-discipline">Compaction and clear discipline</a></strong></span><div class="wf-track"><i class="wf-save" style="left:100%;width:0%"></i></div><span class="wf-n save">$0.00<small>0.0%</small></span></div>
+      <div class="wf-row"><span class="wf-lab"><strong><a href="https://p33-acc-prod.up.railway.app/wiki/reference/cost-waterfall-terms.html#term-cost-waterfall-terms-context-management">Context management</a></strong></span><div class="wf-track"><i class="wf-save" style="left:100%;width:0%"></i></div><span class="wf-n save">$0.00<small>0.0%</small></span></div>
+      <div class="wf-row"><span class="wf-lab"><strong><a href="https://p33-acc-prod.up.railway.app/wiki/reference/cost-waterfall-terms.html#term-cost-waterfall-terms-delegation-token-impact">Delegation token impact</a></strong></span><div class="wf-track"><i class="wf-save" style="left:95.53%;width:4.47%"></i></div><span class="wf-n save">&minus;$0.59<small>-4.5%</small></span></div>
+      <div class="wf-row"><span class="wf-lab"><strong><a href="https://p33-acc-prod.up.railway.app/wiki/reference/cost-waterfall-terms.html#term-cost-waterfall-terms-coordinator-choice">Coordinator choice</a></strong></span><div class="wf-track"><i class="wf-save" style="left:95.53%;width:0%"></i></div><span class="wf-n save">$0.00<small>0.0%</small></span></div>
+      <div class="wf-row"><span class="wf-lab"><strong>Actual (API-equivalent)</strong></span><div class="wf-track"><i class="wf-actual" style="left:0%;width:95.53%"></i></div><span class="wf-n"><strong>$12.62</strong><small>95.5%</small></span></div>
+      <div class="wf-row"><span class="wf-lab"><strong><a href="https://p33-acc-prod.up.railway.app/wiki/reference/cost-waterfall-terms.html#term-cost-waterfall-terms-subscription-against-api">Subscription against API</a></strong></span><div class="wf-track"><i class="wf-payment" style="left:0.66%;width:94.88%"></i></div><span class="wf-n soft">&minus;$12.53<small>-94.9%</small></span></div>
+      <div class="wf-row"><span class="wf-lab"><strong>Paid</strong></span><div class="wf-track"><i class="wf-payment" style="left:0%;width:0.66%"></i></div><span class="wf-n"><strong>$0.09</strong><small>0.7%</small></span></div>
+    </div>
+      </div>
+      <div class="cost-panel cost-panel-worst" aria-label="Worst Case waterfall">
+    <div class="figs">
+      <div class="fig"><span class="k">actual</span><span class="n">$12.62</span><span class="s">API-equivalent; 53.7% of comparison</span></div>
+      <div class="fig"><span class="k">Worst Case</span><span class="n">$23.49</span><span class="s">every token at claude-fable-5-1</span></div>
+      <div class="fig" data-tone="ok"><span class="k">optimisation</span><span class="n">&minus;$10.87</span><span class="s">46.3% below Worst Case</span></div>
+      <div class="fig" data-tone="ok"><span class="k">largest term</span><span class="n">&minus;$8.68</span><span class="s">-37.0% of comparison; coordinator choice</span></div>
+    </div>
+    <div class="wf" aria-label="Waterfall from $23.49 to actual $12.62">
+      <div class="wf-row"><span class="wf-lab"><strong><a href="https://p33-acc-prod.up.railway.app/wiki/reference/cost-waterfall-terms.html#term-cost-waterfall-terms-worst-case">Worst Case</a></strong></span><div class="wf-track"><i class="wf-total" style="left:0%;width:100%"></i></div><span class="wf-n"><strong>$23.49</strong><small>100.0%</small></span></div>
+      <div class="wf-row"><span class="wf-lab"><strong><a href="https://p33-acc-prod.up.railway.app/wiki/reference/cost-waterfall-terms.html#term-cost-waterfall-terms-compaction-and-clear-discipline">Compaction and clear discipline</a></strong></span><div class="wf-track"><i class="wf-save" style="left:100%;width:0%"></i></div><span class="wf-n save">$0.00<small>0.0%</small></span></div>
+      <div class="wf-row"><span class="wf-lab"><strong><a href="https://p33-acc-prod.up.railway.app/wiki/reference/cost-waterfall-terms.html#term-cost-waterfall-terms-context-management">Context management</a></strong></span><div class="wf-track"><i class="wf-save" style="left:100%;width:0%"></i></div><span class="wf-n save">$0.00<small>0.0%</small></span></div>
+      <div class="wf-row"><span class="wf-lab"><strong><a href="https://p33-acc-prod.up.railway.app/wiki/reference/cost-waterfall-terms.html#term-cost-waterfall-terms-delegation-token-impact">Delegation token impact</a></strong></span><div class="wf-track"><i class="wf-save" style="left:90.7%;width:9.3%"></i></div><span class="wf-n save">&minus;$2.19<small>-9.3%</small></span></div>
+      <div class="wf-row"><span class="wf-lab"><strong><a href="https://p33-acc-prod.up.railway.app/wiki/reference/cost-waterfall-terms.html#term-cost-waterfall-terms-coordinator-choice">Coordinator choice</a></strong></span><div class="wf-track"><i class="wf-save" style="left:53.73%;width:36.96%"></i></div><span class="wf-n save">&minus;$8.68<small>-37.0%</small></span></div>
+      <div class="wf-row"><span class="wf-lab"><strong>Actual (API-equivalent)</strong></span><div class="wf-track"><i class="wf-actual" style="left:0%;width:53.73%"></i></div><span class="wf-n"><strong>$12.62</strong><small>53.7%</small></span></div>
+      <div class="wf-row"><span class="wf-lab"><strong><a href="https://p33-acc-prod.up.railway.app/wiki/reference/cost-waterfall-terms.html#term-cost-waterfall-terms-subscription-against-api">Subscription against API</a></strong></span><div class="wf-track"><i class="wf-payment" style="left:0.37%;width:53.36%"></i></div><span class="wf-n soft">&minus;$12.53<small>-53.4%</small></span></div>
+      <div class="wf-row"><span class="wf-lab"><strong>Paid</strong></span><div class="wf-track"><i class="wf-payment" style="left:0%;width:0.37%"></i></div><span class="wf-n"><strong>$0.09</strong><small>0.4%</small></span></div>
+    </div>
+      </div>
+    </div>
+    <p class="def">Manifest token_economics, rate table 2026-11-11; running total at Piloting, recorded 2026-12-12T19:39:21Z; window open until close-out.</p>
     <!-- RENDER:END cost -->
   </section>
 
   <section>
     <h2>Where the work actually ran</h2>
-    <p class="todo">Rendered by <code>scripts/ag-artefact-render</code>; at most one sentence of reading may follow.</p>
     <!-- RENDER:BEGIN routes -->
-    <p class="def">No spend series recorded for this burst: its manifest's token_economics predates spend_series (ag-cost-report --json, recorded by ag-manifest record-token-economics).</p>
-    <p class="def">Not recorded: the manifest carries no cost economics yet (a snapshot is recorded with ag-manifest record-token-economics --snapshot at /ag-plan, /ag-probe Step 5 and the release stop).</p>
+    <figure class="mm spend-chart">
+      <style>
+figure.mm.spend-chart { display: block; margin: 0; padding: 18px 18px 12px; background: var(--surface);
+  border: 1px solid var(--rule); border-radius: 4px; box-shadow: var(--shadow); }
+.spend-chart svg, .run-history svg { display: block; width: 100%; height: auto; min-width: 520px; }
+figure.spend-chart, figure.run-history { overflow-x: auto; }
+.spend-chart .legend, .run-history .legend { display: flex; flex-wrap: wrap; gap: 6px 16px;
+  font: 11px var(--mono); color: var(--muted); margin-top: 8px; }
+.spend-chart .legend span, .run-history .legend span { display: inline-flex; align-items: center; gap: 6px; }
+.spend-chart .legend i, .run-history .legend i { display: inline-block; width: 11px; height: 11px; }
+.spend-chart .legend i.line { width: 18px; height: 0; border-top: 2px dashed var(--ink); }
+.spend-chart .legend i.line.dot { border-top: 2px dotted var(--muted); }
+.spend-chart figcaption, .run-history figcaption { font-size: .82rem; color: var(--muted); margin-top: 8px; }
+.spend-chart { --m-orange: var(--warn); --m-purple: var(--churn); --m-blue: var(--series-1); --m-teal: var(--accent); --m-other: var(--muted); }</style>
+      <svg viewBox="0 0 640 230" role="img" aria-label="Cumulative modelled cost over the burst, stacked by model: $12.62 actual against the $13.21 Base Case, every token at Opus 5.5">
+        <defs><pattern id="spend-hatch-0" width="6" height="6" patternUnits="userSpaceOnUse" patternTransform="rotate(45)"><rect width="6" height="6" fill="var(--m-orange)" opacity=".3"/><rect width="2.2" height="6" fill="var(--m-orange)"/></pattern></defs>
+        <line x1="70" x2="626" y1="200" y2="200" stroke="var(--rule)" stroke-width="1"/><text x="62" y="204" text-anchor="end" fill="var(--muted)" font-size="11" font-family="var(--mono)">$0</text><line x1="70" x2="626" y1="106" y2="106" stroke="var(--rule)" stroke-width="1"/><text x="62" y="110" text-anchor="end" fill="var(--muted)" font-size="11" font-family="var(--mono)">$7</text><line x1="70" x2="626" y1="12" y2="12" stroke="var(--rule)" stroke-width="1"/><text x="62" y="16" text-anchor="end" fill="var(--muted)" font-size="11" font-family="var(--mono)">$13</text>
+        <path class="layer" data-layer="coordinator:claude-opus-5-5" data-cost="12.029668" data-colour="orange" d="M70,200 L176.2,178 L282.4,148.5 L388.6,104 L494.9,71.5 L601.1,34.9 L626,28.8 L626,200 L601.1,200 L494.9,200 L388.6,200 L282.4,200 L176.2,200 L70,200 Z" fill="url(#spend-hatch-0)" stroke="var(--surface)" stroke-width="1"><title>Coordinator on Opus 5.5: $12.03</title></path><path class="layer" data-layer="delegate:gpt-6.1-sol" data-cost="0.590044" data-colour="teal" d="M70,200 L176.2,178 L282.4,148.5 L388.6,104 L494.9,67.6 L601.1,27.6 L626,20.4 L626,28.8 L601.1,34.9 L494.9,71.5 L388.6,104 L282.4,148.5 L176.2,178 L70,200 Z" fill="var(--m-teal)" stroke="var(--surface)" stroke-width="1"><title>Delegates on gpt-6.1-sol: $0.59</title></path><path class="same-turns" data-cost="13.209755" d="M70,200 L176.2,178 L282.4,148.5 L388.6,104 L494.9,63.7 L601.1,20.2 L626,12" fill="none" stroke="var(--muted)" stroke-width="1.5" stroke-dasharray="2 3"><title>Same turns, all on Opus 5.5, routing only: $13.21</title></path><path class="base" data-cost="13.209755" d="M70,200 L176.2,178 L282.4,148.5 L388.6,104 L494.9,63.7 L601.1,20.2 L626,12" fill="none" stroke="var(--ink)" stroke-width="2" stroke-dasharray="6 4"><title>Base Case: every token at Opus 5.5: $13.21</title></path>
+        <text x="70" y="222" text-anchor="start" fill="var(--muted)" font-size="11" font-family="var(--mono)">12 Dec 19:13 UTC</text><text x="626" y="222" text-anchor="end" fill="var(--muted)" font-size="11" font-family="var(--mono)">+0.4h &middot; 19:39</text>
+      </svg>
+      <div class="legend models"><span data-model="claude-opus-5-5"><i style="background:var(--m-orange)"></i>Opus 5.5</span><span data-model="gpt-6.1-sol"><i style="background:var(--m-teal)"></i>gpt-6.1-sol</span></div>
+      <div class="legend keys"><span><i style="background:repeating-linear-gradient(135deg,var(--muted) 0 2px,transparent 2px 5px);box-shadow:inset 0 0 0 1px var(--muted)"></i>Hatched: coordinator</span><span><i style="background:var(--muted)"></i>Solid: delegates</span><span><i class="line"></i>Base Case: every token at Opus 5.5</span><span><i class="line dot"></i>Same turns: all on Opus 5.5, routing only</span></div>
+      <figcaption>Colour: the model, by price rank - warm for dear, cool for cheap - the same as on the cockpit. Dashed: the Base Case, the waterfall's opening bar, accrued at the turn each charge landed. Dotted: the same turns priced on Opus 5.5 - routing only, without the context the Base Case carries.</figcaption>
+    </figure>
+    <style>
+.mm-routes { display: flex; flex-direction: column; margin-top: 14px; background: var(--surface);
+  border: 1px solid var(--rule); border-radius: 4px; padding: 2px 16px; box-shadow: var(--shadow); }
+.mm-routes .mm { display: grid; grid-template-columns: 180px 1fr 150px; gap: 12px; align-items: center; padding: 11px 0; }
+.mm-routes .mm + .mm { border-top: 1px solid var(--rule); }
+.mm-routes .mm.mm-total { border-top: 2px solid var(--ink); }
+.mm-routes .mm-lab { font-size: .84rem; line-height: 1.3; }
+.mm-routes .mm-lab small { display: block; color: var(--muted); font-size: .75rem; }
+.mm-routes .mm-bars { display: grid; gap: 5px; }
+.mm-routes .mm-bar { display: flex; height: 11px; background: var(--sunk); }
+.mm-routes .mm-bar.cost { height: 17px; }
+.mm-routes .mm-bar i { display: block; height: 100%; }
+.mm-routes .mm-n { font-family: var(--mono); font-size: 11px; text-align: right; color: var(--muted); }
+.mm-routes .mm-n strong { color: var(--ink); font-size: 12.5px; }
+.mm-routes .mm-n .save { color: var(--ok); font-weight: 600; }
+.routes-legend { display: flex; flex-wrap: wrap; gap: 6px 16px; font: 11px var(--mono); color: var(--muted); margin-top: 12px; }
+.routes-legend span { display: inline-flex; align-items: center; gap: 6px; }
+.routes-legend i { display: inline-block; width: 11px; height: 11px; }
+.r-tok { background: var(--series-1); }
+.r-act { background: var(--accent); }
+.r-sav { background: color-mix(in srgb, var(--ok) 38%, var(--surface)); box-shadow: inset 0 0 0 1px var(--ok); }
+@media (max-width: 640px) { .mm-routes .mm { grid-template-columns: 1fr; } .mm-routes .mm-n { text-align: left; } }
+</style>
+    <div class="routes-legend"><span><i class="r-tok"></i>share of tokens</span><span><i class="r-act"></i>actual cost</span><span><i class="r-sav"></i>saving against claude-opus-5-5</span></div>
+    <div class="mm-routes">
+      <div class="mm"><span class="mm-lab"><strong>claude-opus-5-5</strong><small>main thread &middot; 37.9M tokens, 97.6%</small></span><div class="mm-bars"><div class="mm-bar"><i class="r-tok" style="width:97.63%"></i></div><div class="mm-bar cost"><i class="r-act" style="width:91.07%"></i><i class="r-sav" style="width:0%"></i></div></div><span class="mm-n"><strong>$12.03</strong> actual<br>$12.03 at frontier<br><span class="save">$0.00</span> saving</span></div>
+      <div class="mm"><span class="mm-lab"><strong>gpt-6.1-sol</strong><small>delegated &middot; 0.9M tokens, 2.4%</small></span><div class="mm-bars"><div class="mm-bar"><i class="r-tok" style="width:2.37%"></i></div><div class="mm-bar cost"><i class="r-act" style="width:4.47%"></i><i class="r-sav" style="width:4.47%"></i></div></div><span class="mm-n"><strong>$0.59</strong> actual<br>$1.18 at frontier<br><span class="save">$0.59</span> saving</span></div>
+      <div class="mm mm-total"><span class="mm-lab"><strong>All routes</strong><small>38.8M tokens</small></span><div class="mm-bars"><div class="mm-bar"><i class="r-tok" style="width:100%"></i></div><div class="mm-bar cost"><i class="r-act" style="width:95.53%"></i><i class="r-sav" style="width:4.47%"></i></div></div><span class="mm-n"><strong>$12.62</strong> actual<br>$13.21 at frontier<br><span class="save">$0.59</span> saving</span></div>
+    </div>
+    <p class="def"><strong>Spend by rung.</strong> The same routes grouped by the rung of the work ladder their model fills.</p>
+    <div class="mm-routes">
+      <div class="mm"><span class="mm-lab"><strong>Designer</strong><small>gpt-6.1-sol &middot; 0.9M tokens</small></span><div class="mm-bars"><div class="mm-bar"><i class="r-tok" style="width:2.37%"></i></div><div class="mm-bar cost"><i class="r-act" style="width:4.47%"></i><i class="r-sav" style="width:4.47%"></i></div></div><span class="mm-n"><strong>$0.59</strong> actual<br>$1.18 at frontier<br><span class="save">$0.59</span> saving</span></div>
+      <div class="mm"><span class="mm-lab"><strong>Coordinator (main thread)</strong><small>claude-opus-5-5 &middot; 37.9M tokens</small></span><div class="mm-bars"><div class="mm-bar"><i class="r-tok" style="width:97.63%"></i></div><div class="mm-bar cost"><i class="r-act" style="width:91.07%"></i><i class="r-sav" style="width:0%"></i></div></div><span class="mm-n"><strong>$12.03</strong> actual<br>$12.03 at frontier<br><span class="save">$0.00</span> saving</span></div>
+    </div>
+    <p class="def">Bars are shares of all tokens and of the $13.21 bill at claude-opus-5-5 list price. Saving is frontier minus actual, positive when cheaper; a delegated row's is its <a href="https://p33-acc-prod.up.railway.app/wiki/reference/cost-waterfall-terms.html#term-cost-waterfall-terms-delegation-token-impact">delegation token impact</a> and the main thread's its <a href="https://p33-acc-prod.up.railway.app/wiki/reference/cost-waterfall-terms.html#term-cost-waterfall-terms-coordinator-choice">coordinator choice</a>, both with the sign flipped. The total reconciles to the burst's actual $12.62 and frontier $13.21. Manifest token_economics, rate table 2026-11-11; running total at Piloting, recorded 2026-12-12T19:39:21Z; window open until close-out.</p>
     <!-- RENDER:END routes -->
   </section>
 
-  <section class="pending">
+  <section>
     <h2>Where the delegated bill went</h2>
-    <p class="todo">The <code>.hero-cf</code> ratio (delegates' actual against the same tokens at the frontier), then the delegate billing buckets. If the context-isolation join is not captured, one line saying it is unmeasured.</p>
-    <div class="hero-cf"><span class="big">[$ actual : $ at frontier]</span></div>
+    <p>No build work was delegated: the one stream ran in this session. The only delegate spend is the Reviewer seat's four rounds; the whole-burst figure is in "Where the bill went" above.</p>
   </section>
 
-  <section class="pending">
+  <section>
     <h2>What a single-family build would have shipped</h2>
-    <p class="todo">Rendered by <code>scripts/ag-artefact-render</code>.</p>
     <!-- RENDER:BEGIN findings -->
-    <div class="figs"><div class="fig"><span class="k">Would have reached dev</span><span class="n">[n]</span><span class="s">counted findings</span></div></div>
+    <div class="figs">
+      <div class="fig" data-tone="warn"><span class="k">Would have reached dev</span><span class="n warn">5</span><span class="s">counted findings</span></div>
+      <div class="fig"><span class="k">Raised</span><span class="n">5</span><span class="s">across 4 review rounds</span></div>
+    </div>
+    <div class="scroll"><table>
+        <tr><th>ID</th><th>Severity</th><th>Finding</th><th>Disposition</th></tr>
+        <tr><td>1.M1</td><td>Material</td><td>M1 — Material: demo rebuild can delete the application database.</td><td>act - 6f4e419</td></tr>
+        <tr><td>1.M2</td><td>Material</td><td>M2 — Material: unauthenticated login attempts leak throttle memory indefinitely.</td><td>act - 6f4e419</td></tr>
+        <tr><td>1.M3</td><td>Minor</td><td>M3 — Minor: passwordless accounts remain enumerable and bypass failure counting.</td><td>act - 6f4e419</td></tr>
+        <tr><td>2.V1</td><td>Material</td><td>V1 — Material: `--db` can overwrite an existing credentials file.</td><td>act - 88a8f82</td></tr>
+        <tr><td>3.M1</td><td>Material</td><td>M1 — Material: removed `--db` silently redirects destructive calls to the default database.</td><td>act - 14460d2</td></tr>
+    </table></div>
+    <p class="def"><a href="https://p33-acc-prod.up.railway.app/wiki/reference/headline-metrics.html#term-headline-metrics-single-family-problems-avoided">Definition</a>. IDs are round.finding, from each build round's reviewer record. Build-stage reviews only: dev ship-review and plan-stage review findings are not counted. Recorded verdicts: round 1 REQUEST_CHANGES — address the destructive demo target and persistent throttle-memory leak.; round 2 REQUEST_CHANGES New custom credentials output can overwrite existing files or expose passwords.; round 3 REQUEST_CHANGES Removed-option calls can unexpectedly overwrite the default demo outputs.; round 4 PASS_CLEAN Argument validation and rejection tests satisfy the requested check..</p>
     <!-- RENDER:END findings -->
   </section>
 
-  <section class="pending">
+  <section>
     <h2>Human added value</h2>
-    <p class="todo">Rendered by <code>scripts/ag-artefact-render</code> from feedback.md and the per-phase feedback-review records, one row per phase.</p>
     <!-- RENDER:BEGIN hav -->
-    <p class="def hav">Not scored yet: /ag-hav scores the captured redirects at each phase boundary (plan approval, build end, probe).</p>
+    <div class="figs">
+      <div class="fig" data-tone="warn"><span class="k">HAV band</span><span class="n warn">no</span><span class="s">from feedback-review-build; scored 2 of 3 captured redirects</span></div>
+      <div class="fig"><span class="k">Strategic</span><span class="n">2</span><span class="s">2 of 3 captured redirects</span></div>
+      <div class="fig"><span class="k">Scored</span><span class="n">2</span><span class="s">2 scored, six dimensions each (0-3)</span></div>
+    </div>
+    <div class="scroll"><table class="hav"><tr><th>Phase</th><th>Band</th><th>Scored</th></tr>
+      <tr class="phase"><td>plan</td><td>yes</td><td>2</td></tr>
+      <tr class="phase"><td>build</td><td>no</td><td>0</td></tr>
+      <tr class="phase"><td>probe</td><td>-</td><td>not scored yet</td></tr>
+    </table></div>
+    <div class="scroll"><table class="hav"><tr><th>Phase</th><th>Redirect</th><th>What it changed</th><th class="d">Spec</th><th class="d">Evid</th><th class="d">Counter</th><th class="d">Strat</th><th class="d">Pattern</th><th class="d">Post-hoc</th></tr>
+      <tr><td>plan</td><td>fork for a Railway demo</td><td>Changed: the burst&#x27;s whole frame - from advising John&#x27;s live system (make repo private, hardening for the Kenya server) to a fork with synthetic data and a security-patch burst; the privacy recommendation was dropped.</td><td class="d">2</td><td class="d">1</td><td class="d">2</td><td class="d">3</td><td class="d">0</td><td class="d">0</td></tr>
+      <tr><td>plan</td><td>local first, Railway later</td><td>Changed: Railway deployment moved out of this burst (clause C13 excluded); added the synthetic seed DB and local-run objective (C12).</td><td class="d">3</td><td class="d">1</td><td class="d">1</td><td class="d">2</td><td class="d">0</td><td class="d">0</td></tr>
+    </table></div>
+    <p class="def">Rendered by <code>scripts/ag-artefact-render</code> from feedback.md and the per-phase feedback-review records; every scored redirect, in phase order; band from the build phase. Dimensions: docs/standing/hav-classification-rubric.md.</p>
     <!-- RENDER:END hav -->
   </section>
 
-  <section class="pending">
+  <section>
     <h2>Backlog delta, by bundle</h2>
-    <p class="todo">Rendered by <code>scripts/ag-artefact-render</code>; the closed and opened ids may follow.</p>
     <!-- RENDER:BEGIN backlog -->
     <div class="bl"><div class="bl-grid">
       <div class="bl-row bl-head"><div></div><div class="bl-l">&larr; closed</div><div class="bl-c">open</div><div class="bl-r">opened &rarr;</div><div class="bl-n">net</div></div>
-      <div class="bl-row"><div class="bl-lab">[bundle]</div><div class="bl-l"><i style="width:0%"></i></div><div class="bl-c">[a &rarr; b]</div><div class="bl-r"><i style="width:0%"></i></div><div class="bl-n">[net]</div></div>
-      <div class="bl-row bl-total"><div class="bl-lab">All bundles</div><div></div><div class="bl-c">[a &rarr; b]</div><div></div><div class="bl-n">[net]</div></div>
+      <div class="bl-row bl-total"><div class="bl-lab">All bundles</div><div></div><div class="bl-c">0</div><div></div><div class="bl-n">0</div></div>
     </div></div>
+    <p><strong>0 + 0 opened &minus; 0 closed = 0.</strong></p>
+    <p><strong>Issues fixed: 0</strong></p>
+    <p class="def"><a href="https://p33-acc-prod.up.railway.app/wiki/reference/headline-metrics.html#term-headline-metrics-backlog-burn-down">Definition</a> &middot; <code>ag-backlog report --bundle-delta --since 29f5dcfa</code></p>
     <!-- RENDER:END backlog -->
   </section>
 
-  <section class="pending">
+  <section>
     <h2>Incidents</h2>
-    <p class="todo">Everything that went wrong and was recovered, one bullet each.</p>
+    <ul><li>The test planner refused to run because no suite was registered; the tests moved into <code>tests/</code> with a pytest bridge so it could.</li>
+    <li>test_phase3 failed online because it picked up a live exchange rate; tests now switch live rates off.</li>
+    <li>A historic-invoice total check failed because discounts were ignored; non-draft totals now subtract the stored discount.</li></ul>
   </section>
 
-  <section class="pending">
-    <h2>The ship window</h2>
-    <p class="todo">What landed after the last review, as a list of commits and what each fixed. Delete this section if nothing did.</p>
-  </section>
-
-  <footer>
+    <footer>
     <!-- RENDER:BEGIN planner -->
     Planner: claude-codex-opencode / Planner -&gt; builder seat, claude-cli, anthropic opus, in-session (route_token 0cbb6f7e8b31ddb24f5c42fff273b49f517c827f1c35668e0befc7d2d18ffda7) &middot; state READY<br>
     <!-- RENDER:END planner -->
