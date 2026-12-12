@@ -1,0 +1,595 @@
+<meta charset="utf-8">
+<title>security-patch · AI-gile</title>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Archivo:wght@500;600;700&family=Source+Serif+4:opsz,wght@8..60,400;8..60,600&family=JetBrains+Mono:wght@400;600&display=swap">
+<style>
+  :root {
+    --ground: #f2f5f4;
+    --surface: #ffffff;
+    --sunk: #eceff0;
+    --ink: #172b33;
+    --muted: #5b676e;
+    --faint: #606a70;
+    --rule: #dbe1e3;
+    --accent: #08746d;
+    --accent-soft: #d6e8e6;
+    --accent-ink: #06635d;
+    --warn: #9c4a15;
+    --warn-soft: #f3e3d6;
+    --shadow: 0 1px 2px rgba(19, 24, 26, .06);
+    --ok: #1f6b45; --ok-soft: #e7f1eb; --churn: #7a3e9d;
+    --series-1: #2f5d8c; --series-3: #4a7a3f; --series-5: #38706e;
+    --blue-soft: #e6eff8; --purple-soft: #eee8f6;
+
+    --display: "Archivo", "Helvetica Neue", Arial, sans-serif;
+    --body: "Source Serif 4", Georgia, "Times New Roman", serif;
+    --mono: "JetBrains Mono", ui-monospace, "SF Mono", Menlo, monospace;
+  }
+
+  @media (prefers-color-scheme: dark) {
+    :root:not([data-theme="light"]) {
+      --ground: #0f1315;
+      --surface: #171d1f;
+      --sunk: #121719;
+      --ink: #e5eaeb;
+      --muted: #95a2a8;
+      --faint: #8a979d;
+      --rule: #293134;
+      --accent: #59b6b0;
+      --accent-soft: #17302f;
+      --accent-ink: #59b6b0;
+      --warn: #d08b5a;
+      --warn-soft: #2d2018;
+      --shadow: 0 1px 2px rgba(0, 0, 0, .4);
+      --ok: #6fcf97; --ok-soft: #16291f; --churn: #c79be8;
+      --series-1: #7fa8d8; --series-3: #8fc47f; --series-5: #74bdb8;
+      --blue-soft: #182a3c; --purple-soft: #2a2137;
+    }
+  }
+
+  :root[data-theme="dark"] {
+    --ground: #0f1315;
+    --surface: #171d1f;
+    --sunk: #121719;
+    --ink: #e5eaeb;
+    --muted: #95a2a8;
+    --faint: #8a979d;
+    --rule: #293134;
+    --accent: #59b6b0;
+    --accent-soft: #17302f;
+    --accent-ink: #59b6b0;
+    --warn: #d08b5a;
+    --warn-soft: #2d2018;
+    --ok: #6fcf97; --ok-soft: #16291f; --churn: #c79be8;
+    --series-1: #7fa8d8; --series-3: #8fc47f; --series-5: #74bdb8;
+    --blue-soft: #182a3c; --purple-soft: #2a2137;
+    --shadow: 0 1px 2px rgba(0, 0, 0, .4);
+  }
+
+  body {
+    background: var(--ground);
+    color: var(--ink);
+    font-family: var(--body);
+    font-size: 17px;
+    line-height: 1.62;
+    padding-inline: 20px;
+    padding-block: 0;
+    -webkit-font-smoothing: antialiased;
+  }
+
+  .wrap { padding-block: 56px 96px; display: flex; flex-direction: column; gap: 46px; }
+
+  /* ---------- masthead ---------- */
+  .mast { display: flex; flex-direction: column; gap: 18px; padding: 34px 38px 38px; border-radius: 9px; color: #f3faf8; background: linear-gradient(125deg, #133a45 0%, #0a5052 72%, #0b5c59 100%); box-shadow: 0 14px 32px rgba(14, 57, 64, .14); }
+  .mast .eyebrow { color: #b8f3e5; }
+  .mast .eyebrow .sep { color: #a4d3ce; }
+  .eyebrow {
+    font-family: var(--mono); font-size: 11.5px; font-weight: 600;
+    letter-spacing: .14em; text-transform: uppercase; color: var(--accent);
+    display: flex; flex-wrap: wrap; gap: 8px 14px; align-items: baseline;
+  }
+  .eyebrow .sep { color: var(--faint); }
+  h1 {
+    font-family: var(--display); font-weight: 700; font-size: clamp(2.1rem, 6vw, 3.1rem);
+    line-height: 1.02; letter-spacing: -.028em; margin: 0; text-wrap: balance;
+  }
+  .stages { display: flex; flex-wrap: wrap; gap: 7px; margin: 0; }
+  .mast .stages span { font-family: var(--mono); font-size: 10px; letter-spacing: .04em; padding: 5px 8px; border: 1px solid rgba(209, 244, 236, .36); border-radius: 3px; background: rgba(255,255,255,.09); color: #e6f8f3; }
+  .mast .stages .active { background: #d9f1dd; border-color: #d9f1dd; color: #155344; font-weight: 600; }
+  .mast .stages .pending-gate { color: #c9e6e1; }
+  .mast .plan-revision { margin: 9px 0 0; font-family: var(--mono); font-size: 10px; letter-spacing: .03em; color: #e6f8f3; overflow-wrap: anywhere; }
+  .mast .standfirst { font-size: 1.16rem; color: #dcedea; margin: 0; }
+  .mast .mast-result { display: flex; flex-wrap: wrap; align-items: baseline; gap: 8px 24px; border-top: 1px solid rgba(216, 246, 237, .25); padding-top: 13px; font: 11px var(--mono); color: #d3ebe5; }
+  .mast .mast-result strong { color: #ffffff; font-size: 16px; }
+  .mast .mast-result a { color: #b8f3e5; margin-left: auto; }
+  .wrap > #tldr + section::before { content: "FROZEN PLAN BASELINE"; font: 600 10px var(--mono); letter-spacing: .12em; color: var(--accent); }
+
+  /* ---------- TL;DR: rewritten wholesale at each phase, never appended to ---------- */
+  .tldr {
+    border: 1px solid var(--rule);
+    border-left: 4px solid var(--accent);
+    background: var(--accent-soft);
+    border-radius: 0 4px 4px 0;
+    padding: 17px 20px 19px;
+    gap: 9px;
+  }
+  .tldr .eyebrow { color: var(--accent-ink); }
+  .tldr h2 { font-size: 1.7rem; letter-spacing: -.02em; margin: 0; color: var(--ink); }
+  .tldr-lines li { font-size: 1.02rem; line-height: 1.55; }
+  .tldr-lines { margin: 0; padding-left: 1.15em; display: flex; flex-direction: column; gap: 5px; }
+  .tldr-lines li { color: var(--ink); font-size: .95rem; }
+  .tldr-lines li::marker { color: var(--accent-ink); }
+
+  /* ---------- generic type ---------- */
+  h2 {
+    font-family: var(--display); font-weight: 600; font-size: 1.44rem;
+    letter-spacing: -.016em; margin: 0 0 4px; text-wrap: balance;
+  }
+  h3 {
+    font-family: var(--display); font-weight: 600; font-size: 1.04rem;
+    letter-spacing: -.008em; margin: 0 0 2px;
+  }
+  p { margin: 0; }
+  section { display: flex; flex-direction: column; gap: 16px; }
+  .lede { color: var(--muted); }
+  strong { font-weight: 600; }
+  code, .m { font-family: var(--mono); font-size: .855em; }
+  code { background: var(--sunk); padding: .1em .34em; border-radius: 3px; }
+  a { color: var(--accent); text-underline-offset: 3px; }
+
+  .rule { height: 1px; background: var(--rule); border: 0; margin: 0; }
+
+  /* ---------- figure strip ---------- */
+  .figs { display: grid; grid-template-columns: repeat(auto-fit, minmax(150px, 1fr)); gap: 1px; background: var(--rule); border: 1px solid var(--rule); border-radius: 4px; overflow: hidden; }
+  .fig { background: var(--surface); padding: 16px 18px; display: flex; flex-direction: column; gap: 3px; }
+  .fig .n { font-family: var(--mono); font-weight: 600; font-size: 1.5rem; letter-spacing: -.02em; font-variant-numeric: tabular-nums; }
+  .fig .n.warn { color: var(--warn); }
+  .fig .k { font-family: var(--mono); font-size: 10.5px; letter-spacing: .1em; text-transform: uppercase; color: var(--faint); }
+  .fig .s { font-size: .82rem; color: var(--muted); line-height: 1.4; }
+  .fig[data-tone="ok"] { box-shadow: inset 0 4px var(--ok); }
+  .fig[data-tone="warn"] { box-shadow: inset 0 4px var(--warn); }
+  .fig[data-tone="blue"] { box-shadow: inset 0 4px var(--series-1); }
+  .fig[data-tone="purple"] { box-shadow: inset 0 4px var(--churn); }
+  .fig[data-tone="ok"] .n { color: var(--ok); }
+  .fig[data-tone="blue"] .n { color: var(--series-1); }
+  .fig[data-tone="purple"] .n { color: var(--churn); }
+
+  /* ---------- chart ---------- */
+  .chart { background: var(--surface); border: 1px solid var(--rule); border-radius: 4px; padding: 20px 18px 14px; box-shadow: var(--shadow); }
+  .chart figcaption { font-size: .82rem; color: var(--muted); margin-top: 10px; }
+  .chart svg { display: block; width: 100%; height: auto; max-width: 100%; }
+  .ct { font-family: var(--mono); font-size: 10px; fill: var(--faint); }
+  .ct.val { fill: var(--muted); font-weight: 600; }
+  .ct.hi { fill: var(--warn); font-weight: 600; }
+
+  /* ---------- streams: one card per stream, a tone each ---------- */
+  .streams { display: grid; grid-template-columns: repeat(auto-fit, minmax(290px, 1fr)); gap: 16px; }
+  .stream, .chip { --tone: var(--accent); }
+  [data-tone="1"] { --tone: var(--series-1); }
+  [data-tone="2"] { --tone: var(--churn); }
+  [data-tone="3"] { --tone: var(--warn); }
+  [data-tone="4"] { --tone: var(--series-3); }
+  [data-tone="5"] { --tone: var(--series-5); }
+  .stream { background: var(--surface); border: 1px solid var(--rule); border-top: 4px solid var(--tone); border-radius: 5px; padding: 15px 17px 14px; display: flex; flex-direction: column; gap: 10px; box-shadow: var(--shadow); min-width: 0; }
+  .stream .top { display: flex; align-items: baseline; gap: 10px; }
+  .stream .top b { font-family: var(--display); font-weight: 600; font-size: 1.06rem; line-height: 1.25; letter-spacing: -.008em; }
+  .stream .id {
+    font-family: var(--mono); font-weight: 600; font-size: 12.5px; color: var(--tone);
+    background: color-mix(in srgb, var(--tone) 15%, transparent); border-radius: 3px; padding: 1px 7px; flex: none;
+  }
+  .stream .sum { font-size: .93rem; line-height: 1.5; }
+  .stream .mods { list-style: none; margin: 0; padding: 0; display: flex; flex-direction: column; gap: 3px; font-family: var(--mono); font-size: 11.5px; color: var(--muted); line-height: 1.55; }
+  .stream .mods li { overflow-wrap: anywhere; }
+  .stream .mods .mod { color: var(--ink); font-weight: 600; margin-right: 4px; }
+  .stream .tally { font-family: var(--mono); font-size: 10.5px; letter-spacing: .04em; color: var(--faint); }
+  .stream .exec { display: flex; flex-wrap: wrap; align-items: baseline; gap: 4px 9px; margin-top: auto; padding-top: 10px; border-top: 1px dotted var(--rule); font-size: .84rem; }
+  .stream .exec b { font-family: var(--display); font-weight: 600; }
+  .stream .exec .role { flex-basis: 100%; font-family: var(--mono); font-size: 10.5px; color: var(--faint); }
+  .stream .exec .unknown { font-style: italic; color: var(--muted); }
+  .stream .route { display: flex; flex-wrap: wrap; gap: 3px 12px; margin-top: auto; padding-top: 10px; border-top: 1px dotted var(--rule); font-family: var(--mono); font-size: 11px; color: var(--muted); }
+  .stream .route b { color: var(--ink); font-weight: 600; }
+  .stream .route .above { color: var(--warn); font-weight: 600; }
+  .stream .route .esc { flex-basis: 100%; line-height: 1.5; }
+  .stream .route + .exec { margin-top: 0; border-top: 0; padding-top: 6px; }
+  .family { font-family: var(--mono); font-size: 10px; font-weight: 600; letter-spacing: .08em; text-transform: uppercase; padding: 2px 7px; border-radius: 999px; color: var(--accent-ink); background: var(--accent-soft); }
+  .family[data-family="anthropic"] { color: var(--warn); background: var(--warn-soft); }
+  .family[data-family="openai"] { color: var(--ok); background: var(--ok-soft); }
+  .family[data-family="google"] { color: var(--series-1); background: var(--blue-soft); }
+
+  /* ---------- how it works: the design, as a lead panel ---------- */
+  .how { background: var(--surface); border: 1px solid var(--rule); border-left: 4px solid var(--accent); border-radius: 0 5px 5px 0; padding: 18px 22px; display: flex; flex-direction: column; gap: 10px; font-size: 1.02rem; line-height: 1.65; box-shadow: var(--shadow); }
+
+  /* ---------- clause table: stream chips ---------- */
+  .chip { display: inline-block; font-family: var(--mono); font-size: 11px; font-weight: 600; min-width: 1.7em; text-align: center; padding: 1px 6px; margin: 0 3px 3px 0; border-radius: 3px; color: var(--tone); background: color-mix(in srgb, var(--tone) 15%, transparent); }
+  table.clauses tbody tr:hover td { background: var(--sunk); }
+  table.clauses td:first-child { width: 58%; }
+  tr.none td { color: var(--muted); }
+  .notin { font-family: var(--mono); font-size: 10px; font-weight: 600; letter-spacing: .08em; text-transform: uppercase; color: var(--faint); border: 1px solid var(--rule); border-radius: 3px; padding: 1px 6px; margin-right: 6px; white-space: nowrap; }
+
+  /* ---------- tables ---------- */
+  .scroll { overflow-x: auto; }
+  table { border-collapse: collapse; width: 100%; font-size: .88rem; min-width: 460px; color: var(--ink); }
+  th, td { text-align: left; padding: 9px 14px 9px 0; border-bottom: 1px solid var(--rule); vertical-align: top; }
+  th { font-family: var(--mono); font-size: 10.5px; letter-spacing: .1em; text-transform: uppercase; color: var(--faint); font-weight: 600; }
+  td.who { font-family: var(--mono); font-size: .8rem; color: var(--accent); white-space: nowrap; }
+  td.who.none { color: var(--faint); white-space: normal; }
+
+  /* ---------- entry list ---------- */
+  .entries { display: flex; flex-direction: column; gap: 0; }
+  .entry { display: grid; grid-template-columns: 78px 1fr; gap: 0 16px; padding: 13px 0; border-bottom: 1px solid var(--rule); }
+  .entry:first-child { border-top: 1px solid var(--rule); }
+  .entry .tag { font-family: var(--mono); font-size: 12px; font-weight: 600; color: var(--accent); padding-top: 2px; }
+  .entry.out .tag { color: var(--faint); }
+  .entry p { font-size: .93rem; }
+  .entry .hd { font-weight: 600; }
+  .entry > * { min-width: 0; overflow-wrap: anywhere; }
+  .entries.lead .entry { grid-template-columns: 190px 1fr; }
+  .entries.lead .tag { font-family: var(--display); font-size: .98rem; color: var(--accent-ink); padding-top: 0; }
+  .entries.lead .entry > div { display: flex; flex-direction: column; gap: 6px; }
+  .entry .sub { margin: 0; padding-left: 1.1em; display: flex; flex-direction: column; gap: 3px; font-size: .9rem; color: var(--muted); }
+  .entry .sub li::marker { color: var(--accent); }
+  .entry.out .tag { color: var(--warn); text-transform: uppercase; font-size: 10.5px; letter-spacing: .1em; }
+  .entry blockquote, section > blockquote { margin: 0; padding: 4px 0 4px 16px; border-left: 3px solid var(--accent); font-style: italic; }
+
+  /* ---------- callout ---------- */
+  .call { background: var(--warn-soft); border-left: 3px solid var(--warn); border-radius: 0 4px 4px 0; padding: 15px 18px; display: flex; flex-direction: column; gap: 7px; }
+  .call h3 { color: var(--warn); }
+  .call p { font-size: .93rem; }
+
+  .note { background: var(--sunk); border-radius: 4px; padding: 15px 18px; display: flex; flex-direction: column; gap: 7px; }
+  .note p { font-size: .93rem; }
+
+  ul { margin: 0; padding-left: 1.15em; display: flex; flex-direction: column; gap: 7px; }
+  li::marker { color: var(--faint); }
+
+  footer { font-family: var(--mono); font-size: 11px; color: var(--faint); letter-spacing: .04em; line-height: 1.9; }
+
+
+  /* ---------- outcome: cost, families, buckets, backlog divergence ---------- */
+  .cost { display: grid; gap: 3px; margin-top: 4px; }
+  .cost-row { display: grid; grid-template-columns: 132px 1fr; gap: 12px; align-items: center; }
+  .cost-lab { font-family: var(--mono); font-size: 11px; color: var(--muted); text-align: right; line-height: 1.3; }
+  .cost-bar { position: relative; height: 40px; background: var(--sunk); border: 1px solid var(--rule); }
+  .cost-fill { position: absolute; inset: 0 auto 0 0; display: flex; align-items: center; }
+  .cost-fill span { font-family: var(--mono); font-size: 17px; font-weight: 600; padding-left: 11px; white-space: nowrap; }
+  .cost-saving { border-left: 3px solid var(--ok); background: var(--ok-soft); padding: 12px 15px; margin-top: 12px; display: flex; flex-direction: column; gap: 7px; }
+  .cost-saving .big { font-family: var(--mono); font-size: 23px; font-weight: 600; color: var(--ok); letter-spacing: -.02em; }
+  .fam { display: grid; grid-template-columns: 210px 1fr 96px; gap: 10px; align-items: center; font-size: 12.3px; padding: 6px 0; }
+  .fam + .fam { border-top: 1px solid var(--rule); }
+  .fam .track { height: 16px; background: var(--sunk); border: 1px solid var(--rule); position: relative; }
+  .fam .track i { position: absolute; inset: 0 auto 0 0; display: block; }
+  .fam .n { font-family: var(--mono); text-align: right; font-variant-numeric: tabular-nums; font-size: 11.5px; }
+  .hero-cf { border: 1px solid var(--ok); border-left: 4px solid var(--ok); background: var(--ok-soft); padding: 16px 18px; margin-top: 16px; display: flex; flex-direction: column; gap: 6px; }
+  .hero-cf .big { font-family: var(--mono); font-size: 29px; font-weight: 600; letter-spacing: -.03em; color: var(--ok); line-height: 1.1; }
+  .value-hero { border: 1px solid var(--rule); border-left: 5px solid var(--accent); background: linear-gradient(110deg, var(--accent-soft), var(--surface) 75%); padding: 21px 24px; border-radius: 4px; }
+  .value-hero .overline { display: block; font: 600 10px var(--mono); letter-spacing: .13em; color: var(--accent-ink); text-transform: uppercase; margin-bottom: 7px; }
+  .value-hero .claim { font-family: var(--display); font-size: 1.35rem; line-height: 1.28; font-weight: 600; }
+  .gate-ledger tr[data-state="pass"] td:first-child { border-left: 3px solid var(--ok); padding-left: 9px; }
+  .gate-ledger tr[data-state="pending"] td:first-child { border-left: 3px solid var(--warn); padding-left: 9px; }
+  .gate-ledger tr[data-state="warn"] td:first-child { border-left: 3px solid var(--churn); padding-left: 9px; }
+  .wf { display: flex; flex-direction: column; background: var(--surface); border: 1px solid var(--rule); border-radius: 4px; padding: 10px 16px; box-shadow: var(--shadow); }
+  .wf-row { display: grid; grid-template-columns: 205px 1fr 105px; gap: 14px; align-items: center; padding: 10px 0; }
+  .wf-row + .wf-row { border-top: 1px dotted var(--rule); }
+  .wf-lab { font-size: .86rem; line-height: 1.3; }
+  .wf-lab small { display: block; color: var(--muted); font-size: .75rem; }
+  .wf-track { position: relative; height: 25px; background: var(--sunk); }
+  .wf-track i { position: absolute; inset: 0 auto 0 0; display: block; border-radius: 2px; }
+  .wf-total { background: var(--series-1); }
+  .wf-actual { background: var(--accent); }
+  .wf-save { background: var(--ok); }
+  .wf-other { background: var(--churn); }
+  .wf-scenario { background: var(--warn); }
+  .wf-payment { background: var(--muted); }
+  .wf-n { font-family: var(--mono); font-size: .85rem; font-weight: 600; text-align: right; font-variant-numeric: tabular-nums; }
+  .wf-n.save { color: var(--ok); }
+  .wf-n.soft { color: var(--muted); }
+  .scenario-panel { margin-top: 18px; padding: 16px 19px; border: 1px solid var(--rule); border-left: 4px solid var(--churn); background: var(--purple-soft); }
+  .scenario-panel h3 { margin: 0 0 6px; }
+  .scenario-panel p:last-child { margin-bottom: 0; }
+  .legend { display: flex; flex-wrap: wrap; gap: 7px 18px; font: 10px var(--mono); color: var(--muted); }
+  .legend span { display: inline-flex; align-items: center; gap: 6px; }
+  .legend i { display: inline-block; width: 10px; height: 10px; }
+  .b-cr { background: var(--series-1); } .b-cw { background: var(--churn); } .b-in { background: var(--warn); } .b-out { background: var(--ok); } .b-total { background: var(--series-5); }
+  .bundle-table td:nth-child(n+2) { font-family: var(--mono); font-size: .8rem; text-align: right; }
+  .bundle-table th:nth-child(n+2) { text-align: right; }
+  .bundle-table tfoot td { font-weight: 600; background: var(--accent-soft); }
+  /* backlog burn-down: closures extend left, openings right, open stock in the centre */
+  .bl { overflow-x: auto; padding: 10px 14px; background: var(--surface); border: 1px solid var(--rule); border-radius: 4px; }
+  .bl-grid { min-width: 520px; }
+  .bl-row { display: grid; grid-template-columns: minmax(150px, 1.3fr) 1fr 84px 1fr 44px; align-items: center; font-size: 12.3px; }
+  .bl-row + .bl-row { border-top: 1px solid var(--rule); }
+  .bl-head { font-family: var(--mono); font-size: 10px; letter-spacing: .09em; text-transform: uppercase; color: var(--muted); }
+  .bl-head .bl-l { text-align: right; padding-right: 8px; }
+  .bl-head .bl-r { padding-left: 8px; }
+  .bl-lab { padding: 7px 10px 7px 0; }
+  .bl-l, .bl-r { position: relative; height: 26px; }
+  .bl-head .bl-l, .bl-head .bl-r { height: auto; }
+  .bl-l i { position: absolute; right: 0; top: 7px; height: 12px; background: var(--ok); display: block; }
+  .bl-r i { position: absolute; left: 0; top: 7px; height: 12px; background: var(--warn); display: block; }
+  .bl-c { font-family: var(--mono); text-align: center; font-weight: 600; border-left: 2px solid var(--ink); border-right: 2px solid var(--ink); padding: 5px 0; }
+  .bl-head .bl-c { border: 0; font-weight: 600; }
+  .bl-n { font-family: var(--mono); text-align: right; color: var(--muted); font-variant-numeric: tabular-nums; }
+  .bl-n.down { color: var(--ok); }
+  .bl-n.up { color: var(--warn); }
+  .bl-row.bl-total { border-top: 2px solid var(--ink); font-weight: 600; }
+
+  /* scorecard: one tile per headline metric, each a link to its definition */
+  .scorecard { display: grid; grid-template-columns: repeat(auto-fit, minmax(128px, 1fr)); grid-auto-rows: auto; gap: 1px; background: var(--rule); border: 1px solid var(--rule); border-radius: 4px; overflow: hidden; }
+  .scorecard .tile { background: var(--surface); padding: 14px 15px 15px; display: grid; grid-row: span 3; grid-template-rows: subgrid; row-gap: 3px; align-content: start; color: var(--ink); text-decoration: none; box-shadow: inset 0 4px var(--accent); }
+  .scorecard .tile:hover, .scorecard .tile:focus-visible { background: var(--accent-soft); }
+  .scorecard .tile:focus-visible { outline: 2px solid var(--accent); outline-offset: -2px; }
+  .scorecard .k { font-family: var(--mono); font-size: 10px; letter-spacing: .1em; text-transform: uppercase; color: var(--ink); font-weight: 600; }
+  .scorecard .n { font-family: var(--mono); font-weight: 600; font-size: 1.42rem; letter-spacing: -.02em; font-variant-numeric: tabular-nums; color: var(--ink); line-height: 1.15; }
+  .scorecard .s { font-size: .8rem; color: var(--ink); line-height: 1.35; }
+  .scorecard .tile[data-tone="ok"] { box-shadow: inset 0 4px var(--ok); }
+  .scorecard .tile[data-tone="ok"] .n { color: var(--ok); }
+  .scorecard .tile[data-tone="warn"] { box-shadow: inset 0 4px var(--warn); }
+  .scorecard .tile[data-tone="warn"] .n { color: var(--warn); }
+
+  /* human added value: the six-dimension scores per redirect */
+  .hav td.d { font-family: var(--mono); text-align: center; font-variant-numeric: tabular-nums; }
+  .hav th.d { text-align: center; }
+  .def { font: 11px var(--mono); color: var(--muted); }
+  @media (max-width: 560px) {
+    .cost-row, .wf-row { grid-template-columns: 1fr; }
+    .cost-lab { text-align: left; }
+    .wf-n { text-align: left; }
+    .fam { grid-template-columns: 1fr; gap: 4px; }
+  }
+
+  @media (max-width: 480px) {
+    body { font-size: 16px; }
+    .entry, .entries.lead .entry { grid-template-columns: 1fr; gap: 4px; }
+    .mast { padding: 25px 22px 28px; }
+  }
+
+  /* ---------- a section not yet written -------------------------------------
+     Every section of this template ships PRESENT and COLLAPSED. An artefact
+     that silently omits a section reads as complete; one that shows the
+     section's name and says "not written yet" tells the Orchestrator what is
+     missing, which is the whole reason the sections are enumerated.
+
+     To populate: delete `class="pending"` from the <section> and replace the
+     <p class="todo"> with the content. Nothing else changes.                 */
+  section.pending { gap: 6px; opacity: .72; }
+  section.pending > *:not(h2):not(.todo) { display: none; }
+  section.pending h2 { font-size: 1.06rem; color: var(--muted); font-weight: 600; }
+  section.pending h2::after {
+    content: " — not written yet"; font-family: var(--mono); font-size: 10.5px;
+    letter-spacing: .09em; text-transform: uppercase; color: var(--faint);
+    font-weight: 600; white-space: nowrap;
+  }
+  .todo {
+    font-size: .88rem; color: var(--muted); border-left: 2px solid var(--rule);
+    padding: 2px 0 2px 12px;
+  }
+  section:not(.pending) > .todo { display: none; }
+</style>
+
+<div class="wrap">
+
+  <header class="mast">
+    <div class="eyebrow">
+      <span>Burst plan &middot; round 0</span><span class="sep">/</span>
+      <!-- RENDER:BEGIN repo -->
+      <span>PZ2</span>
+    <!-- RENDER:END repo -->
+      <span class="sep">/</span>
+      <span>[YYYY-MM-DD]</span><span class="sep">/</span>
+      <!-- RENDER:BEGIN stamp -->
+      <span data-stage="Producing">Produced at Producing &middot; gate 2</span>
+    <!-- RENDER:END stamp -->
+    </div>
+    <!-- RENDER:BEGIN stages -->
+    <nav class="stages" aria-label="Burst evidence gates"><span>1 · Plan passed</span><span class="active">2 · Build active</span><span class="pending-gate">3 · Probe pending</span><span class="pending-gate">4 · Steer pending</span><span class="pending-gate">5 · Ship pending</span></nav>
+    <!-- RENDER:END stages -->
+    <!-- RENDER:BEGIN plan-revision -->
+      <p class="plan-revision">Plan record <code>round_1/plan.md</code> &middot; revision 0 &middot; sha256 <code>db1b00735d07e926a2624272003eef3809e7b2e6d7b16388f45e1881fdaecfcb</code></p>
+    <!-- RENDER:END plan-revision -->
+    <h1>[Burst name]</h1>
+    <p class="standfirst">The invoicing app Tom is forking for his father has open doors: forged form posts, claimable accounts, no login limits and a dev-only server setup. This burst closes them and gets the app running on Tom's Mac with made-up data.</p>
+  </header>
+
+  <section id="scorecard" class="pending">
+    <h2>AI-gile scorecard</h2>
+    <p class="todo">Rendered by <code>scripts/ag-artefact-render</code>.</p>
+    <!-- RENDER:BEGIN scorecard -->
+    <div class="scorecard">
+      <a class="tile" data-metric="money-saved" href="https://p33-acc-prod.up.railway.app/wiki/reference/headline-metrics.html#term-headline-metrics-money-saved"><span class="k">Money saved</span><span class="n">[%]</span><span class="s">[$ saved: $ actual vs $ Base Case at model]</span></a>
+      <a class="tile" data-metric="human-added-value" href="https://p33-acc-prod.up.railway.app/wiki/reference/headline-metrics.html#term-headline-metrics-human-added-value"><span class="k">Human added value</span><span class="n">[n]</span><span class="s">[redirects that changed the work; AI errors caught]</span></a>
+      <a class="tile" data-metric="single-family-problems-avoided" href="https://p33-acc-prod.up.railway.app/wiki/reference/headline-metrics.html#term-headline-metrics-single-family-problems-avoided"><span class="k">Single-family problems avoided</span><span class="n">[n]</span><span class="s">[of which Critical]</span></a>
+      <a class="tile" data-metric="delivered" href="https://p33-acc-prod.up.railway.app/wiki/reference/headline-metrics.html#term-headline-metrics-delivered"><span class="k">Delivered</span><span class="n">[n / N]</span><span class="s">[streams, incl. added]</span></a>
+      <a class="tile" data-metric="backlog-burn-down" href="https://p33-acc-prod.up.railway.app/wiki/reference/headline-metrics.html#term-headline-metrics-backlog-burn-down"><span class="k">Backlog burn-down</span><span class="n">[&minus;n]</span><span class="s">[open a &rarr; b]</span></a>
+      <a class="tile" data-metric="verified" href="https://p33-acc-prod.up.railway.app/wiki/reference/headline-metrics.html#term-headline-metrics-verified"><span class="k">Verified</span><span class="n">[n]</span><span class="s">[tests in cited evidence]</span></a>
+    </div>
+    <!-- RENDER:END scorecard -->
+  </section>
+
+  <!-- TLDR:BEGIN -->
+  <section id="tldr" data-phase="Plan" class="tldr">
+    <h2>TL;DR</h2>
+    <p class="eyebrow">As of: Plan &middot; 2026-12-12</p>
+    <ul class="tldr-lines">
+      <li>Close the security holes found in the guest-house invoicing app and get it running on Tom's Mac with made-up data.</li>
+      <li>Plan written, independently reviewed (4 findings, all accepted and applied); waiting for Tom's approval. No code changed yet.</li>
+      <li>One stream of 12 fixes, no database changes. Two decisions for Tom: block people approving their own invoices, and set first passwords by command rather than self-service.</li>
+      <li>On approval: build the fixes, run all four test suites offline, then start the app locally.</li>
+    </ul>
+  </section>
+  <!-- TLDR:END -->
+
+  <section class="pending">
+    <h2>Plan figures</h2>
+    <p class="todo">Four measured figures that frame the problem the plan addresses, as <code>.figs</code> tiles. Measured, never estimated. These are the plan's figures, not the burst's result - the result is the scorecard.</p>
+    <div class="figs"><div class="fig"><span class="k">POST forms with no CSRF token</span><span class="n">17</span><span class="s">across the templates, measured by grep</span></div><div class="fig"><span class="k">Routes that change data</span><span class="n">19</span><span class="s">POST handlers, all reachable by a forged form today</span></div><div class="fig"><span class="k">Test suites failing online</span><span class="n">1 of 3</span><span class="s">test_phase3 picks up a live exchange rate</span></div><div class="fig"><span class="k">Login attempt limit</span><span class="n">none</span><span class="s">unlimited password guesses per name</span></div></div>
+  </section>
+
+  <section>
+    <h2>The rulings this plan is built on</h2>
+    <p class="todo">The Orchestrator decisions the plan cannot be understood without, quoted. If there are none, delete this section. Rendered by <code>ag-artefact-render --plan</code> from the plan record; never typed.</p>
+    <!-- RENDER:BEGIN plan-rulings -->
+<p class="lede">Tom (Orchestrator) instructed: fork John&#x27;s IMS into tomspouse/PZ2-App and build our own version; run it locally on Tom&#x27;s Mac for testing until the Railway account exists, then deploy to Railway as a demo for John; the public repo is accepted; patch all the vulnerabilities from the adoption review; ingest into AI-gile for a later rebuild. No AGV ids, Issue numbers or bundles were named.</p>
+    <!-- RENDER:END plan-rulings -->
+  </section>
+
+  <section>
+    <h2>How it works</h2>
+    <p class="todo">The design, in prose. What changes, in what order, and why that order. Rendered by <code>ag-artefact-render --plan</code> from the plan record; never typed.</p>
+    <!-- RENDER:BEGIN plan-how -->
+<div class="how"><p>1. <strong>CSRF (C1).</strong> <code>security.py</code> keeps a per-session random token, exposes <code>csrf_token()</code> to templates, and a <code>before_request</code> hook rejects (400) any POST whose <code>csrf_token</code> form field or <code>X-CSRF-Token</code> header does not match, using <code>hmac.compare_digest</code>. Every POST form gets <code>&lt;input type=&quot;hidden&quot; name=&quot;csrf_token&quot; value=&quot;{{ csrf_token() }}&quot;&gt;</code>. No new dependency (Flask-WTF not needed for one hidden field). 2. <strong>from-guest (C2).</strong> <code>GET /invoices/from-guest/&lt;id&gt;</code> renders the New-invoice screen with that guest preselected and a POST form to <code>invoices.start</code>; only the POST creates the draft. 3. <strong>First login (C3).</strong> A user with NULL <code>password_hash</code> can no longer claim the account by typing the name. Login refuses with &quot;Your account has no password yet - ask the Sysadmin&quot;. Passwords are set by <code>python3 manage.py set-password &lt;name&gt;</code> (prompted, not echoed, min length 8). <code>/set-password</code> remains for a logged-in user changing their own password (current password required). No schema change. 4. <strong>Throttle (C4).</strong> In-process counter keyed by (the name normalised exactly as <code>get_user_by_name</code> matches it - stripped and case-folded - plus remote addr; M1): 5 failures in 15 minutes locks that key for 15 minutes; success clears it. The message does not reveal whether the name exists (&quot;Name or password not recognised&quot;). 5. <strong>Serving (C5).</strong> Secret key from <code>PZ2_SECRET_KEY</code>, else the existing <code>instance/secret_key</code> file. <code>SESSION_COOKIE_HTTPONLY=True</code>, <code>SESSION_COOKIE_SAMESITE=&quot;Lax&quot;</code>, <code>SESSION_COOKIE_SECURE</code> from <code>PZ2_SECURE_COOKIES=1</code>. <code>app.run</code> binds <code>PZ2_HOST</code> (default <code>127.0.0.1</code>, no longer <code>0.0.0.0</code>) and <code>PZ2_PORT</code> (default 5001). <code>wsgi.py</code> exposes <code>app</code> for gunicorn. 6. <strong>Totals (C6, C7).</strong> <code>tax.py</code> defines <code>LEVY_RATE = 0.02</code>, <code>VAT_RATE = 0.16</code> and one totals function; <code>invoices.compute</code> and the guest invoice list both use it, so the guest list shows the same grand total as the invoice. Submitted and approved invoices keep their submission-time tax treatment: the guest list totals them as line net (prices are snapshotted on <code>invoice_lines</code>) plus the stored <code>total_hospitality_tax</code> and <code>total_vat</code>; only drafts recompute from the live price list (M2). 7. <strong>FX (C7).</strong> A failed live fetch is retried after 30 minutes instead of being cached for the day. <code>PZ2_FX_LIVE=0</code> turns live fetching off; every test suite sets it, so tests never touch the network and <code>test_phase3</code> passes online. 8. <strong>Access (C8, C9, C10).</strong> <code>/invoices/&lt;id&gt;/document</code>: approver roles see any; a clerk sees only invoices they created. To-do undo: allowed for the user who completed it, its creator, or Director/Sysadmin, else 403. Approve: refused with a flash when <code>created_by</code> equals the approver. 9. <strong>Requirements (C11).</strong> Pin <code>flask</code>, <code>fpdf2</code>, <code>gunicorn</code> to the versions installed in the test venv. 10. <strong>Local run (C12).</strong> <code>seed_demo.py</code> builds <code>data/pz2_demo.sqlite3</code> (gitignored) from <code>schema_for_tests.sql</code> plus the migrations plus a new demo-only <code>schema_demo_rms.sql</code> (the <code>bookings</code>, <code>message</code>, <code>msg_cat</code>, <code>t_notifications</code>, <code>todo</code> DDL, taken from the <code>test_dbbrowser.py</code> fixtures; it never touches a real DB; M3), with synthetic users (one per role), guests, price list, currencies and a few bookings/messages, and writes generated demo passwords to <code>instance/demo_credentials.txt</code> (gitignored, mode 600). <code>README.md</code> gives the three commands to run it.</p></div>
+    <!-- RENDER:END plan-how -->
+  </section>
+
+  <section>
+    <h2>Streams</h2>
+    <p class="todo">One <code>.stream</code> card each: id, name, files WRITTEN, a sentence of what it does, and the executor with its rationale. Written file sets must be pairwise disjoint. Rendered by <code>ag-artefact-render --plan</code> from the plan record; never typed.</p>
+    <!-- RENDER:BEGIN plan-streams -->
+<div class="streams"><div class="stream" data-tone="0"><div class="top"><span class="id">main</span><b>security patch and local run</b></div><p class="sum"><code>security.csrf_token()</code> (Jinja global), <code>security.init_app(app)</code>, <code>tax.LEVY_RATE</code>, <code>tax.VAT_RATE</code>, <code>tax.invoice_totals(rows)</code>.</p><ul class="mods"><li><span class="mod">root</span> security, app, auth, invoices +12</li><li><span class="mod">templates</span> base, login, set_password, guest_form +8</li><li><span class="mod">tests</span> 4 test files</li></ul><div class="tally">32 files &middot; 8 new</div><div class="route"><span>Work class <b>fix-known **Shared files:** none (single stream) **Integration gate:** an authenticated Director home page on the seeded DB shows the seeded check-ins and messages; `test_phase2_regression.py`, `test_phase3.py`, `test_dbbrowser.py` and the new `test_security.py` all pass with no network access; `seed_demo.py` builds a DB and the app serves the login page on 127.0.0.1:5001 from it; a grep shows every `method=&quot;post&quot;` form carries the CSRF field. **Deferred to next Burst:** Railway deployment (Procfile/railway.json, volume for SQLite); numbered-migration format (no schema change here); the rebuild.</b></span><span>Rung <b>builder</b></span></div><div class="exec"><span class="family" data-family="anthropic">Anthropic</span><b title="claude-sonnet-5-5">Claude Sonnet 5.5</b> <span class="unknown">planned</span><span class="role">builder</span></div></div></div>
+    <!-- RENDER:END plan-streams -->
+  </section>
+
+  <section>
+    <h2>Which stream discharges each clause</h2>
+    <p class="todo">One table row per clause of the Orchestrator's instruction, each naming a declared stream or the explicit form <code>none, [reason]</code>. <code>ag-gate validate-plan-record</code> refuses a plan record without this. Rendered by <code>ag-artefact-render --plan</code> from the plan record; never typed.</p>
+    <!-- RENDER:BEGIN plan-clauses -->
+<div class="scroll"><table class="clauses"><thead><tr><th>Clause</th><th>Stream</th></tr></thead><tbody><tr><td>C1 CSRF protection on every POST form</td><td class="who">main</td></tr><tr><td>C2 GET /invoices/from-guest/&lt;id&gt; must not create an invoice</td><td class="who">main</td></tr><tr><td>C3 No first-login account takeover (NULL password_hash)</td><td class="who">main</td></tr><tr><td>C4 Login attempt rate limiting</td><td class="who">main</td></tr><tr><td>C5 Serving hardening: env SECRET_KEY, cookie flags, host/port from env, gunicorn entry</td><td class="who">main</td></tr><tr><td>C6 Guest invoice list totals include levy and VAT</td><td class="who">main</td></tr><tr><td>C7 FX: failed live fetch retried, not cached all day; tests never reach the network; levy/VAT rates defined once</td><td class="who">main</td></tr><tr><td>C8 Invoice PDF access limited to own invoices for clerks</td><td class="who">main</td></tr><tr><td>C9 To-do undo limited to the person who completed it, its creator, or Director/Sysadmin</td><td class="who">main</td></tr><tr><td>C10 No self-approval of one&#x27;s own invoice</td><td class="who">main</td></tr><tr><td>C11 Pinned requirements</td><td class="who">main</td></tr><tr><td>C12 Synthetic seed DB and local run instructions</td><td class="who">main</td></tr><tr class="none"><td>C13 Deploy to Railway</td><td><span class="notin">not in this burst</span> deferred until the Railway account exists (Orchestrator, 2026-12-12)</td></tr><tr class="none"><td>C14 The AI-gile rebuild</td><td><span class="notin">not in this burst</span> scope set in a later burst (CHARTER Objective)</td></tr><tr class="none"><td>C15 Make repo private</td><td><span class="notin">not in this burst</span> Orchestrator accepted public status</td></tr></tbody></table></div>
+    <!-- RENDER:END plan-clauses -->
+  </section>
+
+  <section>
+    <h2>Integration gate</h2>
+    <p class="todo">The conditions under which the streams merge. Rendered by <code>ag-artefact-render --plan</code> from the plan record; never typed.</p>
+    <!-- RENDER:BEGIN plan-integration -->
+<div class="how"><p>an authenticated Director home page on the seeded DB shows the seeded check-ins and messages; <code>test_phase2_regression.py</code>, <code>test_phase3.py</code>, <code>test_dbbrowser.py</code> and the new <code>test_security.py</code> all pass with no network access; <code>seed_demo.py</code> builds a DB and the app serves the login page on 127.0.0.1:5001 from it; a grep shows every <code>method=&quot;post&quot;</code> form carries the CSRF field.</p></div>
+    <!-- RENDER:END plan-integration -->
+  </section>
+
+  <section>
+    <h2>Deferred, with the reason</h2>
+    <p class="todo">What this burst does NOT do, and why - one of the two admitted defeats, or an Orchestrator ruling. Rendered by <code>ag-artefact-render --plan</code> from the plan record; never typed.</p>
+    <!-- RENDER:BEGIN plan-deferred -->
+<div class="how"><p>Railway deployment (Procfile/railway.json, volume for SQLite); numbered-migration format (no schema change here); the rebuild.</p></div>
+    <!-- RENDER:END plan-deferred -->
+  </section>
+
+  <section>
+    <h2>Why, against the constraints</h2>
+    <p class="todo">The CHARTER Hard Specs and Constraints this plan is bounded by, and where it presses against one. Rendered by <code>ag-artefact-render --plan</code> from the plan record; never typed.</p>
+    <!-- RENDER:BEGIN plan-constraints -->
+<div class="how"><p><strong>CHARTER alignment:</strong> Objectives &quot;Patch all security findings from the 2026-12-12 adoption review&quot; and &quot;Run the fork locally with synthetic demo data for testing&quot;. Prepares (does not deliver) &quot;Deploy to Railway&quot;.</p><p>No schema change in this burst: the repo rule says existing migration files are John&#x27;s historical record and the numbered-migration format is not decided yet; every fix above is achievable in application code. Self-approval is refused because the Duty Director gate exists to put a second person between raising and approving an invoice; with John as both Director and clerk in a small team, the Orchestrator may overrule this (named decision D1).</p></div>
+    <!-- RENDER:END plan-constraints -->
+  </section>
+
+  <section>
+    <h2>Alternatives discarded</h2>
+    <p class="todo">Each candidate design and why it lost. The cheaper option that was rejected belongs here, named, with the reason. Rendered by <code>ag-artefact-render --plan</code> from the plan record; never typed.</p>
+    <!-- RENDER:BEGIN plan-alternatives -->
+<div class="entries"><div class="entry out"><span class="tag">lost</span><p><span class="hd">Flask-WTF / Flask-Limiter.</span> proper libraries, but two dependencies for one hidden field and one counter on a single-process demo; the hand-rolled versions are ~60 lines and fully tested.</p></div><div class="entry out"><span class="tag">lost</span><p><span class="hd">One-time setup codes in a new <code>users</code> column.</span> stronger self-service onboarding, but needs a schema migration before the migration format is decided; deferred unless D2 picks it.</p></div><div class="entry out"><span class="tag">lost</span><p><span class="hd">Two streams (security vs fx/totals/seed).</span> <code>invoices.py</code> and the test files are written by both, so the streams are not disjoint; collapsed to one.</p></div></div>
+    <!-- RENDER:END plan-alternatives -->
+  </section>
+
+  <hr class="rule">
+
+  <section>
+    <p class="eyebrow">Part two <span class="sep">&middot;</span> written as the burst runs</p>
+    <h2>What it turned into</h2>
+    <p class="todo">The plan above stays as written; the outcome follows.</p>
+  </section>
+
+  <section class="pending">
+    <h2>Outcome</h2>
+    <p class="todo">One <code>.value-hero</code> sentence: the measured result in the Orchestrator\'s terms, then the probe, steer and ship verdicts in one line. The run chart below is rendered.</p>
+    <!-- RENDER:BEGIN test-history -->
+    <figure class="run-history"><svg viewBox="0 0 640 150" role="img" aria-label="Test runs this burst"></svg></figure>
+    <!-- RENDER:END test-history -->
+  </section>
+
+  <section class="pending">
+    <h2>F.I.R.S.T.</h2>
+    <p class="todo">Rendered by <code>scripts/ag-artefact-render</code>.</p>
+    <!-- RENDER:BEGIN first -->
+    <div class="figs"><div class="fig"><span class="k">[property]</span><span class="n">[figure]</span><span class="s">[one line]</span></div></div>
+    <!-- RENDER:END first -->
+  </section>
+
+  <section class="pending">
+    <h2>Gate ledger</h2>
+    <p class="todo">Rendered by <code>scripts/ag-artefact-render</code>.</p>
+    <!-- RENDER:BEGIN gate-ledger -->
+    <div class="scroll"><table class="gate-ledger"><tr><th>Gate</th><th>Result</th><th>Evidence</th><th>Next action</th></tr><tr data-state="pending"><td>[gate]</td><td></td><td></td><td></td></tr></table></div>
+    <!-- RENDER:END gate-ledger -->
+  </section>
+
+  <section class="pending">
+    <h2>The finding the plan did not contain</h2>
+    <p class="todo">What the burst learned that its own plan did not predict, one bullet each. If the plan predicted everything, say so - but check first.</p>
+  </section>
+
+  <section class="pending">
+    <h2>Where the bill went</h2>
+    <p class="todo">Rendered by <code>scripts/ag-artefact-render</code>.</p>
+    <!-- RENDER:BEGIN cost -->
+    <div class="wf"><div class="wf-row"><span class="wf-lab"><strong><a href="https://p33-acc-prod.up.railway.app/wiki/reference/cost-waterfall-terms.html#term-cost-waterfall-terms-base-case">Base Case</a></strong></span><div class="wf-track"><i class="wf-total" style="left:0;width:100%"></i></div><span class="wf-n">[$]<small>100%</small></span></div></div>
+    <!-- RENDER:END cost -->
+  </section>
+
+  <section class="pending">
+    <h2>Where the work actually ran</h2>
+    <p class="todo">Rendered by <code>scripts/ag-artefact-render</code>; at most one sentence of reading may follow.</p>
+    <!-- RENDER:BEGIN routes -->
+    <figure class="mm spend-chart"><svg viewBox="0 0 640 230" role="img" aria-label="Cumulative spend by model"></svg></figure>
+    <!-- RENDER:END routes -->
+  </section>
+
+  <section class="pending">
+    <h2>Where the delegated bill went</h2>
+    <p class="todo">The <code>.hero-cf</code> ratio (delegates' actual against the same tokens at the frontier), then the delegate billing buckets. If the context-isolation join is not captured, one line saying it is unmeasured.</p>
+    <div class="hero-cf"><span class="big">[$ actual : $ at frontier]</span></div>
+  </section>
+
+  <section class="pending">
+    <h2>What a single-family build would have shipped</h2>
+    <p class="todo">Rendered by <code>scripts/ag-artefact-render</code>.</p>
+    <!-- RENDER:BEGIN findings -->
+    <div class="figs"><div class="fig"><span class="k">Would have reached dev</span><span class="n">[n]</span><span class="s">counted findings</span></div></div>
+    <!-- RENDER:END findings -->
+  </section>
+
+  <section class="pending">
+    <h2>Human added value</h2>
+    <p class="todo">Rendered by <code>scripts/ag-artefact-render</code> from feedback.md and the per-phase feedback-review records, one row per phase.</p>
+    <!-- RENDER:BEGIN hav -->
+    <p class="def hav">Not scored yet: /ag-hav scores the captured redirects at each phase boundary (plan approval, build end, probe).</p>
+    <!-- RENDER:END hav -->
+  </section>
+
+  <section class="pending">
+    <h2>Backlog delta, by bundle</h2>
+    <p class="todo">Rendered by <code>scripts/ag-artefact-render</code>; the closed and opened ids may follow.</p>
+    <!-- RENDER:BEGIN backlog -->
+    <div class="bl"><div class="bl-grid">
+      <div class="bl-row bl-head"><div></div><div class="bl-l">&larr; closed</div><div class="bl-c">open</div><div class="bl-r">opened &rarr;</div><div class="bl-n">net</div></div>
+      <div class="bl-row"><div class="bl-lab">[bundle]</div><div class="bl-l"><i style="width:0%"></i></div><div class="bl-c">[a &rarr; b]</div><div class="bl-r"><i style="width:0%"></i></div><div class="bl-n">[net]</div></div>
+      <div class="bl-row bl-total"><div class="bl-lab">All bundles</div><div></div><div class="bl-c">[a &rarr; b]</div><div></div><div class="bl-n">[net]</div></div>
+    </div></div>
+    <!-- RENDER:END backlog -->
+  </section>
+
+  <section class="pending">
+    <h2>Incidents</h2>
+    <p class="todo">Everything that went wrong and was recovered, one bullet each.</p>
+  </section>
+
+  <section class="pending">
+    <h2>The ship window</h2>
+    <p class="todo">What landed after the last review, as a list of commits and what each fixed. Delete this section if nothing did.</p>
+  </section>
+
+  <footer>
+    <!-- RENDER:BEGIN planner -->
+    Planner: claude-codex-opencode / Planner -&gt; builder seat, claude-cli, anthropic opus, in-session (route_token 0cbb6f7e8b31ddb24f5c42fff273b49f517c827f1c35668e0befc7d2d18ffda7) &middot; state READY<br>
+    <!-- RENDER:END planner -->
+    Plan record: AIGILE_PLAN/current/round_0/plan.md<br>
+    Template: templates/burst-artefact.template.html
+  </footer>
+
+</div>

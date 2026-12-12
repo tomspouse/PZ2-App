@@ -4,12 +4,12 @@ The "where are we right now" index. Thin by design. Plan content lives in `AIGIL
 
 ## Current state
 
-**Phase:** Idle
-**Active burst:** None
-**Burst base:** None
-**Plan reference:** None
-**Next action:** Idle - run /ag-plan to start a burst
-**Last updated:** [YYYY-MM-DD]
+**Phase:** Producing
+**Active burst:** security-patch
+**Burst base:** 29f5dcfa7e5c60052cbffd7dc38b06695460003c
+**Plan reference:** AIGILE_PLAN/current/round_1/plan.md
+**Next action:** Build: security-patch stream main
+**Last updated:** 2026-12-12
 
 <!-- Next action is the forward pointer for resume-on-/clear. Every phase  -->
 <!-- transition updates it. A new session reads this field via             -->
@@ -40,6 +40,8 @@ The "where are we right now" index. Thin by design. Plan content lives in `AIGIL
 <!-- when an in-session rescue thread may already exist. See AIGILE_RULES  -->
 <!-- ### Codex invocation for the full rule.                               -->
 
+**Planning started:** 2026-12-12T19:13:10Z
+**Burst base accepted dirty:** yes - uncommitted planning artefacts only; committed at Step 7.5
 ## Active streams
 
 <!-- Per-stream executor block (seven fields). Populated by /ag-plan       -->
@@ -87,6 +89,13 @@ The "where are we right now" index. Thin by design. Plan content lives in `AIGIL
 <!-- this schema version - full write-side migration is deferred. When     -->
 <!-- both shapes are present on one stream, `executor` wins over           -->
 <!-- `builders`, and the `status` line is authoritative for status.        -->
+
+
+**Stream main executor:** builder
+**Stream main dispatch:** builder-000001
+**Stream main status:** in-progress
+**Stream main scope:** AIGILE_PLAN/current/round_1/plan.md - Stream main
+**Stream main artifact:** https://claude.ai/artifact/MLRKdozLzGqGnfDgwSoP9u
 
 ## Ship Reviews
 

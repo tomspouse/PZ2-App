@@ -1,0 +1,95 @@
+{
+  "schema_version": "1.16.0",
+  "aigile_version": "16.24",
+  "canonical_pin": "unpinned",
+  "canonical_install": {
+    "mode": "develop",
+    "version": "16.24",
+    "source_commit": "d5ed47fa9ffe7d11c481ad61b0ffdac23e7ccd4f",
+    "dirty": 1
+  },
+  "managed_block_sha256": "f4752755f57151aa978899397aec53c2cce805a5086d11a3c059ea4bdfe8e0ef",
+  "managed_block_state": "present",
+  "model_config": {
+    "wanted": "claude-codex-opencode",
+    "wanted_source": "methodology",
+    "enforcement": null,
+    "ran": "claude-codex-opencode",
+    "status": "preferred",
+    "grade": "aligned",
+    "grade_reason": "",
+    "reason": "claude-codex-opencode runs as wanted",
+    "missing": []
+  },
+  "burst_sha": "29f5dcfa7e5c60052cbffd7dc38b06695460003c",
+  "project_slug": "PZ2IMS(Pumzika-Tu)-Tomsfork",
+  "burst_label": null,
+  "orchestrator": {
+    "name": "Tom Spouse",
+    "email": "tom.spouse@prospect33.com"
+  },
+  "status": "in-flight",
+  "started_at": "2026-12-12T19:13:10Z",
+  "finalised_at": null,
+  "primary_usage": null,
+  "phases": [
+    {
+      "name": "Producing",
+      "entered_at": "2026-12-12T19:20:03Z",
+      "canonical_install": {
+        "mode": "develop",
+        "version": "16.24",
+        "source_commit": "d5ed47fa9ffe7d11c481ad61b0ffdac23e7ccd4f",
+        "dirty": 1
+      },
+      "managed_block_sha256": "f4752755f57151aa978899397aec53c2cce805a5086d11a3c059ea4bdfe8e0ef",
+      "managed_block_state": "present"
+    }
+  ],
+  "streams": [
+    {
+      "name": "main",
+      "status": "in-progress",
+      "builder": "claude_native",
+      "builder_family": "anthropic",
+      "builder_model": "claude-sonnet-5-5",
+      "executor": "builder",
+      "executor_rationale": "Work class: fix-known (builder)",
+      "work_class": "fix-known",
+      "rung": "builder"
+    }
+  ],
+  "stream_dependency_edges": [],
+  "builder_declarations": [
+    {
+      "declaration_id": "builder-000001",
+      "sequence": 1,
+      "recorded_at": "2026-12-12T19:20:09Z",
+      "burst_sha": "29f5dcfa7e5c60052cbffd7dc38b06695460003c",
+      "profile_id": "claude-codex-opencode",
+      "profile_digest": "d6e581953d4230e7b0619eb2eba43ad9bd3c71ecaa96690e8504449de4fd0c12",
+      "route_token": "7a2de878eb24a227afb608abefb683fb481a53ec665b2c0da1f7ce844d1d8146",
+      "route_token_digest": "571748d15380e28f80422fc2e3669545fff33437d4c7700e8116fc950f76e08d",
+      "seat": "builder",
+      "requested_capability": "build",
+      "model_record_id": "claude_native",
+      "family": "anthropic",
+      "access_method": "claude-cli",
+      "model": "opus",
+      "provider_id": "claude",
+      "authority_class": "builder",
+      "executor": "builder"
+    }
+  ],
+  "builder_terminal_invocations": [],
+  "governance_invocations": [],
+  "ship_fallback_authorizations": [],
+  "archive_locator": null,
+  "archive_receipts": [],
+  "refreezes": [],
+  "reviews": {},
+  "contributors": [],
+  "diff_stat": null,
+  "token_economics": null,
+  "test_economics": null
+}
