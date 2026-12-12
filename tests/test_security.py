@@ -160,16 +160,17 @@ check("names never tried again are forgotten after the window (no memory growth)
       len(th) == 1)
 
 print("Demo seed safety:")
-import subprocess, sys  # noqa: E401,E402
-victim = os.path.join(tmpdir, "real.sqlite3")
-open(victim, "wb").write(b"pretend real data")
-env = dict(os.environ, PZ2_DB=victim)
-subprocess.run([sys.executable, "-B", "seed_demo.py", "--db", victim, "--force"],
-               env=env, capture_output=True, text=True)
-check("seed_demo --db never overwrites an existing file, even with --force",
-      open(victim, "rb").read() == b"pretend real data")
+import seed_demo  # noqa: E402
 src_seed = open("seed_demo.py").read()
-check("seed_demo ignores PZ2_DB", 'os.environ.get("PZ2_DB"' not in src_seed)
+check("seed_demo ignores PZ2_DB and takes no other target",
+      'os.environ.get("PZ2_DB"' not in src_seed and "--db" not in src_seed)
+check("seed_demo only ever writes data/pz2_demo.sqlite3",
+      seed_demo.DEFAULT_DB.endswith(os.path.join("data", "pz2_demo.sqlite3")))
+demo_path = os.path.join(tmpdir, "demo.sqlite3")
+pw = seed_demo.build(demo_path)
+check("the demo build itself works (one login per role)",
+      set(pw) == {u[0] for u in seed_demo.USERS}
+      and sqlite3.connect(demo_path).execute("SELECT COUNT(*) FROM bookings").fetchone()[0] == 7)
 
 print("Invoice PDFs, approvals and totals:")
 said = t  # signed in as Said above

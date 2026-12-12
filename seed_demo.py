@@ -2,8 +2,8 @@
 
     python3 seed_demo.py              # writes data/pz2_demo.sqlite3
     python3 seed_demo.py --force      # rebuild it from scratch
-    python3 seed_demo.py --db <path>  # write somewhere else (a new file)
 
+It only ever writes data/pz2_demo.sqlite3 and instance/demo_credentials.txt.
 PZ2_DB is deliberately ignored, so a rebuild can never reach the app's
 real database through an inherited environment.
 
@@ -160,23 +160,14 @@ def build(db_path: str) -> dict[str, str]:
 def main(argv: list[str]) -> int:
     # Never inherit the application's database target (PZ2_DB) here.
     db_path = DEFAULT_DB
-    if "--db" in argv:
-        i = argv.index("--db")
-        if i + 1 >= len(argv):
-            print("--db needs a path.")
-            return 2
-        db_path = os.path.abspath(argv[i + 1])
     if os.path.exists(db_path):
-        if "--force" not in argv or db_path != DEFAULT_DB:
-            if db_path != DEFAULT_DB:
-                print(f"{db_path} already exists. --db only writes a new file.")
-                return 1
+        if "--force" not in argv:
             print(f"{db_path} already exists. Use --force to rebuild it.")
             return 1
         os.remove(db_path)
     passwords = build(db_path)
     os.makedirs(os.path.dirname(CREDENTIALS), exist_ok=True)  # instance/
-    creds = CREDENTIALS if db_path == DEFAULT_DB else db_path + ".credentials.txt"
+    creds = CREDENTIALS
     fd = os.open(creds, os.O_WRONLY | os.O_CREAT | os.O_TRUNC, 0o600)
     with os.fdopen(fd, "w") as f:
         f.write("PZ2 demo logins (made-up data only)\n\n")
