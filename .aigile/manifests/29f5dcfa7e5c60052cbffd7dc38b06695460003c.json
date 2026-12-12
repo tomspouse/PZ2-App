@@ -23,7 +23,7 @@
   },
   "burst_sha": "29f5dcfa7e5c60052cbffd7dc38b06695460003c",
   "project_slug": "PZ2IMS(Pumzika-Tu)-Tomsfork",
-  "burst_label": null,
+  "burst_label": "security-patch",
   "orchestrator": {
     "name": "Tom Spouse",
     "email": "tom.spouse@prospect33.com"
@@ -237,7 +237,10 @@
     }
   ],
   "ship_fallback_authorizations": [],
-  "archive_locator": null,
+  "archive_locator": {
+    "path": "AIGILE_PLAN/closed/2026-12-12-security-patch-29f5dcf",
+    "recorded_at": "2026-12-12T19:54:34Z"
+  },
   "archive_receipts": [],
   "refreezes": [],
   "reviews": {
