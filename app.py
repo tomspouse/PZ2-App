@@ -16,6 +16,7 @@ from werkzeug.security import check_password_hash, generate_password_hash
 
 import auth
 import db
+import security
 import dbbrowser
 import guests
 import invoices
@@ -30,6 +31,11 @@ MIN_PASSWORD_LENGTH = 8
 
 
 def _load_secret_key():
+    """PZ2_SECRET_KEY from the environment (servers), else a key file
+    created once under instance/ (local runs)."""
+    from_env = os.environ.get("PZ2_SECRET_KEY", "").strip()
+    if from_env:
+        return from_env
     os.makedirs(INSTANCE_DIR, exist_ok=True)
     if not os.path.exists(SECRET_FILE):
         with open(SECRET_FILE, "w") as f:
@@ -41,6 +47,12 @@ def _load_secret_key():
 
 app = Flask(__name__)
 app.secret_key = _load_secret_key()
+app.config.update(
+    SESSION_COOKIE_HTTPONLY=True,
+    SESSION_COOKIE_SAMESITE="Lax",
+    SESSION_COOKIE_SECURE=os.environ.get("PZ2_SECURE_COOKIES") == "1",
+)
+security.init_app(app)
 db.init_app(app)
 app.register_blueprint(guests.bp)
 app.register_blueprint(pricelist.bp)
@@ -110,6 +122,9 @@ def forbidden(exc):
     return render_template("forbidden.html"), 403
 
 
+NOT_RECOGNISED = "Name or password not recognised. Check them and try again."
+
+
 @app.route("/login", methods=["GET", "POST"])
 def login():
     if auth.current_user() is not None:
@@ -117,19 +132,22 @@ def login():
     if request.method == "POST":
         name = request.form.get("name", "")
         password = request.form.get("password", "")
+        addr = request.remote_addr
+        if security.login_throttle.is_locked(name, addr):
+            flash("Too many failed attempts. Wait 15 minutes and try again.")
+            return render_template("login.html"), 429
         user = get_user_by_name(name)
-        if user is None:
-            flash("That name isn't recognised. Check the spelling and try again.")
-        elif user["password_hash"] is None:
-            session.clear()
-            session["pending_user_id"] = user["id"]
-            return redirect(url_for("set_password"))
-        elif check_password_hash(user["password_hash"], password):
+        if user is not None and user["password_hash"] is None:
+            flash("Your account has no password yet. Ask the Sysadmin to set one.")
+        elif user is not None and check_password_hash(user["password_hash"],
+                                                      password):
+            security.login_throttle.clear(name, addr)
             session.clear()
             session["user_id"] = user["id"]
             return redirect(url_for("home"))
         else:
-            flash("Wrong password. Try again.")
+            security.login_throttle.record_failure(name, addr)
+            flash(NOT_RECOGNISED)
     return render_template("login.html")
 
 
@@ -142,33 +160,29 @@ def get_user_by_name(name):
 
 
 @app.route("/set-password", methods=["GET", "POST"])
+@auth.login_required
 def set_password():
-    pending_id = session.get("pending_user_id")
-    if pending_id is None:
-        return redirect(url_for("login"))
-    conn = db.get_db()
-    user = conn.execute(
-        "SELECT * FROM users WHERE id = ? AND deactivated_at IS NULL",
-        (pending_id,),
-    ).fetchone()
-    if user is None or user["password_hash"] is not None:
-        session.clear()
-        return redirect(url_for("login"))
+    """A signed-in user changes their own password. First passwords are set
+    by the Sysadmin with `python3 manage.py set-password <name>`."""
+    user = auth.current_user()
     if request.method == "POST":
+        current = request.form.get("current_password", "")
         pw1 = request.form.get("password", "")
         pw2 = request.form.get("password_again", "")
-        if len(pw1) < MIN_PASSWORD_LENGTH:
+        if not check_password_hash(user["password_hash"], current):
+            flash("Your current password is not right.")
+        elif len(pw1) < MIN_PASSWORD_LENGTH:
             flash(f"Password must be at least {MIN_PASSWORD_LENGTH} characters.")
         elif pw1 != pw2:
             flash("The two passwords don't match. Type them again.")
         else:
+            conn = db.get_db()
             conn.execute(
                 "UPDATE users SET password_hash = ? WHERE id = ?",
                 (generate_password_hash(pw1), user["id"]),
             )
             conn.commit()
-            session.clear()
-            session["user_id"] = user["id"]
+            flash("Password changed.")
             return redirect(url_for("home"))
     return render_template("set_password.html", user=user)
 
@@ -210,4 +224,5 @@ def home():
 
 
 if __name__ == "__main__":
-    app.run(host="0.0.0.0", port=5001, debug=False)
+    app.run(host=os.environ.get("PZ2_HOST", "127.0.0.1"),
+            port=int(os.environ.get("PZ2_PORT", "5001")), debug=False)

@@ -16,7 +16,7 @@
   {% for g in guests %}
     <tr>
       <td>
-        <form method="post" action="{{ url_for('invoices.start') }}">
+        <form method="post" action="{{ url_for('invoices.start') }}"><input type="hidden" name="csrf_token" value="{{ csrf_token() }}">
           <input type="hidden" name="guest_id" value="{{ g['id'] }}">
           <button type="submit" class="btn-select">Select</button>
         </form>

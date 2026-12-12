@@ -7,16 +7,15 @@
 </div>
 <div class="card card-narrow card-login">
   <h1>Sign in</h1>
-  <p class="lede">Use your short name. If this is your first time here,
-     you'll be asked to choose a password.</p>
-  <form method="post" action="{{ url_for('login') }}">
+  <p class="lede">Use your short name and password. New here? Ask the
+     Sysadmin to set your first password.</p>
+  <form method="post" action="{{ url_for('login') }}"><input type="hidden" name="csrf_token" value="{{ csrf_token() }}">
     <label for="name">Name</label>
     <input id="name" name="name" type="text" autocomplete="username"
            autocapitalize="none" autofocus required>
     <label for="password">Password</label>
     <input id="password" name="password" type="password"
-           autocomplete="current-password">
-    <p class="hint">Leave the password empty if you haven't set one yet.</p>
+           autocomplete="current-password" required>
     <button type="submit">Sign in</button>
   </form>
 </div>

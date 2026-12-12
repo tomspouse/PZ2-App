@@ -65,9 +65,11 @@ conn.executemany("INSERT INTO message (guest_id, direction, orig_txt) VALUES (11
 conn.executescript(open("migration_phase4_todo.sql").read())
 conn.commit(); conn.close()
 
+import testkit  # noqa: E402  (before the app: no live FX)
 import app as app_module  # noqa: E402
 import dbbrowser, nl2sql  # noqa: E402
 app = app_module.app
+testkit.install(app)
 
 passed = 0
 def check(label, cond):
@@ -77,8 +79,7 @@ def check(label, cond):
     print(f"  ok — {label}")
 
 def login(c, name):
-    c.post("/login", data={"name": name, "password": ""})
-    c.post("/set-password", data={"password": "testing-123", "password_again": "testing-123"})
+    testkit.login(c, name)
 
 def text(r):
     return html.unescape(r.get_data(as_text=True))
@@ -306,8 +307,12 @@ john.post(f"/todo/{tid}/done")
 t = text(said.get("/"))
 check("done task moves to 'Done in the last day' (for everyone)",
       "<s>Order printer paper</s>" in t)
-said.post(f"/todo/{tid}/undo")
-check("undo reopens it", sqlite3.connect(db_path).execute(
+r = said.post(f"/todo/{tid}/undo")
+check("someone who neither made nor finished the task can't undo it",
+      r.status_code == 403 and sqlite3.connect(db_path).execute(
+          "SELECT done_at FROM todo WHERE id=?", (tid,)).fetchone()[0] is not None)
+john.post(f"/todo/{tid}/undo")
+check("the person who finished it can undo it", sqlite3.connect(db_path).execute(
     "SELECT done_at FROM todo WHERE id=?", (tid,)).fetchone()[0] is None)
 check("signed-out visitor can't add tasks",
       app.test_client().post("/todo/add", data={"title": "x"}).status_code == 302)

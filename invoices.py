@@ -9,6 +9,7 @@ from flask import (
 )
 
 import fx
+import tax
 from auth import current_user, roles_for, roles_required
 from config import SELLER, SMTP
 from db import get_db
@@ -70,31 +71,43 @@ def unit_price_for(item, inv_currency, inv_rate):
 
 
 def compute(invoice, rows):
-    """Totals in the invoice currency. Levy: +2% on levy-marked lines.
-    VAT: per line tax_type (0 while everything is no_vat)."""
+    """Totals in the invoice currency. Levy and VAT per line, at the rates
+    in tax.py (VAT is 0 while everything is no_vat)."""
     net = levy = vat = 0.0
+    kes_total = 0.0
     view = []
     for r in rows:
         unit = r["currency_price"]
         line_net = r["qty"] * unit
-        line_levy = line_net * 0.02 if (r["levy"] or "N") == "Y" else 0.0
-        line_vat = line_net * 0.16 if r["tax_type"] == "standard_16" else 0.0
+        line_levy, line_vat = tax.line_taxes(line_net, r["levy"], r["tax_type"])
         net += line_net
         levy += line_levy
         vat += line_vat
+        kes_net = r["qty"] * r["kes_price"]
+        kes_levy, kes_vat = tax.line_taxes(kes_net, r["levy"], r["tax_type"])
+        kes_total += kes_net + kes_levy + kes_vat
         view.append({"menuref": r["menuref"] or "", "menu_item": r["menu_item"],
                      "qty": r["qty"], "unit_price": unit,
                      "levy_flag": "Y" if line_levy else "N",
                      "line_total": line_net + line_levy + line_vat,
                      "id": r["id"]})
-    kes_net = sum(r["qty"] * r["kes_price"] for r in rows)
-    kes_levy = sum(r["qty"] * r["kes_price"] * 0.02
-                   for r in rows if (r["levy"] or "N") == "Y")
-    kes_vat = sum(r["qty"] * r["kes_price"] * 0.16
-                  for r in rows if r["tax_type"] == "standard_16")
     return view, {"net": net, "levy": levy, "vat": vat,
-                  "total": net + levy + vat,
-                  "kes_total": kes_net + kes_levy + kes_vat}
+                  "total": net + levy + vat, "kes_total": kes_total}
+
+
+def invoice_total(inv):
+    """Grand total in the invoice currency. Drafts are worked out from the
+    live price list; submitted and approved invoices keep the levy and VAT
+    stored at submission, so later price-list edits cannot change them
+    (line prices are already snapshotted on invoice_lines)."""
+    rows = line_rows(inv["id"])
+    if inv["status"] == "draft":
+        return compute(inv, rows)[1]["total"]
+    # discount_amount is only set on historic (imported) invoices; new
+    # discounts are negative-quantity lines.
+    net = sum(r["qty"] * r["currency_price"] - (r["discount_amount"] or 0)
+              for r in rows)
+    return net + (inv["total_hospitality_tax"] or 0) + (inv["total_vat"] or 0)
 
 
 def duty_directors():
@@ -198,25 +211,14 @@ def edit(invoice_id):
 @bp.route("/from-guest/<int:guest_id>")
 @roles_required(*CLERK_ROLES)
 def confirm_new_guest(guest_id):
-    """After ADD NEW GUEST: show the generation screen with this guest via
-    the normal start flow (POST simulated by a small form-free redirect)."""
-    db = get_db()
-    guest = db.execute("SELECT * FROM guest WHERE id = ?", (guest_id,)).fetchone()
+    """After ADD NEW GUEST: the generation screen with this guest chosen.
+    Nothing is created until the clerk presses Start (a POST to start)."""
+    guest = get_db().execute("SELECT * FROM guest WHERE id = ?",
+                             (guest_id,)).fetchone()
     if guest is None:
         return redirect(url_for("invoices.new"))
-    currency = guest["preferred_currency"] or "KES"
-    rate, source = fx.rate_for(currency)
-    if rate is None:
-        currency, rate, source = "KES", 1.0, "kes"
-    db.execute(
-        """INSERT INTO invoice (guest_id, currency, created_by, kra_pin,
-               status, fx_rate, fx_source, total_vat, total_hospitality_tax)
-           VALUES (?, ?, ?, ?, 'draft', ?, ?, 0, 0)""",
-        (guest["id"], currency, current_user()["id"], guest["kra_pin"],
-         rate, source))
-    db.commit()
-    inv_id = db.execute("SELECT last_insert_rowid() AS i").fetchone()["i"]
-    return redirect(url_for("invoices.edit", invoice_id=inv_id))
+    return render_template("invoice_form.html", inv=None, guest=guest,
+                           lines=[], totals=None, symbol="")
 
 
 @bp.route("/<int:invoice_id>/currency", methods=["POST"])
@@ -433,10 +435,14 @@ def approvals():
 @roles_required(*CLERK_ROLES)
 def document(invoice_id):
     row = get_db().execute(
-        "SELECT invoice_document FROM invoice WHERE id = ?",
+        "SELECT invoice_document, created_by FROM invoice WHERE id = ?",
         (invoice_id,)).fetchone()
     if row is None or row["invoice_document"] is None:
         abort(404)
+    user = current_user()
+    if (row["created_by"] != user["id"]
+            and not set(roles_for(user["id"])) & set(APPROVER_ROLES)):
+        abort(403)
     return Response(row["invoice_document"], mimetype="application/pdf")
 
 
@@ -449,6 +455,9 @@ def approve(invoice_id):
         (invoice_id,)).fetchone()
     if inv is None:
         abort(404)
+    if inv["created_by"] == current_user()["id"]:
+        flash("You raised this invoice, so someone else must approve it.")
+        return redirect(url_for("invoices.approvals"))
     number = request.form.get("number", "").strip()
     if not number.isdigit():
         flash("Enter the numeric invoice number issued by eTIMS.")

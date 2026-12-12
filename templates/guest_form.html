@@ -3,7 +3,7 @@
 {% block page_class %}page-wide{% endblock %}
 {% block content %}
 <h1>Pz Guest {{ 'Edit' if guest_id else 'Entry' }} Screen</h1>
-<form method="post" class="card form-grid" data-require="fullname,phone,email">
+<form method="post" class="card form-grid" data-require="fullname,phone,email"><input type="hidden" name="csrf_token" value="{{ csrf_token() }}">
   <div class="col">
     <label for="fullname">Name (first and last) *</label>
     <input id="fullname" name="fullname" value="{{ v['fullname'] }}" required>

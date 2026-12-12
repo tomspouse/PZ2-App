@@ -17,7 +17,7 @@
       <td>{{ r['number'] if r['number'] is not none else '(draft)' }}</td>
       <td>{{ r['invoice_date'] }}</td>
       <td>{{ r['currency'] }}</td>
-      <td class="num">{{ '{:,}'.format(r['total']) }}</td>
+      <td class="num">{{ '{:,.2f}'.format(r['total']) }}</td>
     </tr>
     {% endfor %}
   </tbody>

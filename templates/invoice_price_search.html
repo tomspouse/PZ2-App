@@ -17,7 +17,7 @@
   {% for it in items %}
     <tr>
       <td>
-        <form method="post" action="{{ url_for('invoices.lines', invoice_id=invoice) }}">
+        <form method="post" action="{{ url_for('invoices.lines', invoice_id=invoice) }}"><input type="hidden" name="csrf_token" value="{{ csrf_token() }}">
           <input type="hidden" name="menuref" value="{{ it['menuref'] }}">
           <input type="hidden" name="qty" value="1">
           <button type="submit" class="btn-select">Select</button>

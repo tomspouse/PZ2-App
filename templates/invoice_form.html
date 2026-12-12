@@ -4,7 +4,17 @@
 {% block content %}
 <h1>Pz Invoice Generation</h1>
 
-{% if inv is none %}
+{% if inv is none and guest %}
+{# --- Guest just added: confirm before a draft is created --- #}
+<div class="card">
+  <p class="lede">Guest <strong>{{ guest['fullname'] }}</strong> is ready. Start the invoice?</p>
+  <form method="post" action="{{ url_for('invoices.start') }}"><input type="hidden" name="csrf_token" value="{{ csrf_token() }}">
+    <input type="hidden" name="guest_id" value="{{ guest['id'] }}">
+    <button type="submit" class="btn-select">Start invoice</button>
+  </form>
+</div>
+
+{% elif inv is none %}
 {# --- No draft yet: choose the guest --- #}
 <form method="get" action="{{ url_for('invoices.guest_search') }}" class="card">
   <label for="q">Guest name (full or part)</label>
@@ -40,7 +50,7 @@
     <div>
       <label>&nbsp;</label>
       <form id="curform" method="post"
-            action="{{ url_for('invoices.change_currency', invoice_id=inv['id']) }}">
+            action="{{ url_for('invoices.change_currency', invoice_id=inv['id']) }}"><input type="hidden" name="csrf_token" value="{{ csrf_token() }}">
         <button type="submit" class="btn-select">Change</button>
       </form>
     </div>
@@ -91,7 +101,7 @@
   {% endif %}
 </div>
 
-<form method="post" class="inv-actions">
+<form method="post" class="inv-actions"><input type="hidden" name="csrf_token" value="{{ csrf_token() }}">
   <label for="notes">Notes</label>
   <textarea id="notes" name="notes" rows="2">{{ inv['notes'] or '' }}</textarea>
   <div class="inv-buttons">

@@ -34,6 +34,28 @@ Add sections as the design acquires them. Suggested starting shape:
 
 <!-- Components and how they fit together. -->
 
+Flask app (`app.py`) with one blueprint per section (guests, pricelist,
+invoices, dbbrowser, todos), one SQLite database (`db.py`, foreign keys on
+per connection), server-rendered Jinja templates. Roles gate every route
+through `auth.roles_required`.
+
+### Request security
+
+- **CSRF.** `security.py` keeps one random token per session and a
+  `before_request` hook refuses (400) any non-GET request without it, from
+  the `csrf_token` form field or the `X-CSRF-Token` header. Templates add the
+  field with `csrf_token()`. State never changes on a GET.
+- **First passwords.** Set only by the Sysadmin (`manage.py set-password`);
+  a user with no password cannot sign in. `/set-password` changes a signed-in
+  user's own password and needs the current one.
+- **Login throttle.** In-process: 5 failures per (normalised name, address)
+  in 15 minutes locks that pair. Names normalise exactly as the users lookup
+  matches them. One process only; a multi-worker server would need shared
+  state.
+- **Separation of duties.** No one approves an invoice they raised.
+- **Tax.** Rates live in `tax.py`. Submitted and approved invoices keep the
+  levy and VAT stored at submission; drafts recompute from the price list.
+
 ## Metrics
 
 <!-- What is measured, how it is computed, and what a number means. -->

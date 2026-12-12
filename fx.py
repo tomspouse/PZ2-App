@@ -8,28 +8,43 @@ source refreshes it. rate_for() returns units-of-currency per 1 KES
 
 import datetime as dt
 import json
+import os
 import urllib.request
 
 from db import get_db
 
 LIVE_URL = "https://open.er-api.com/v6/latest/KES"
-_cache = {"day": None, "rates": None}
+RETRY_AFTER_FAILURE = dt.timedelta(minutes=30)
+_cache = {"day": None, "rates": None, "failed_at": None}
+
+
+def live_enabled() -> bool:
+    """PZ2_FX_LIVE=0 switches live fetching off (tests, offline demos)."""
+    return os.environ.get("PZ2_FX_LIVE", "1") != "0"
 
 
 def _live_rates():
-    today = dt.date.today().isoformat()
-    if _cache["day"] == today:
+    """Today's live rates, or None. A success is kept for the day; a
+    failure is retried after RETRY_AFTER_FAILURE rather than giving up
+    on live rates for the rest of the day."""
+    if not live_enabled():
+        return None
+    now = dt.datetime.now()
+    today = now.date().isoformat()
+    if _cache["day"] == today and _cache["rates"]:
         return _cache["rates"]
+    if _cache["failed_at"] and now - _cache["failed_at"] < RETRY_AFTER_FAILURE:
+        return None
     try:
         with urllib.request.urlopen(LIVE_URL, timeout=6) as r:
             data = json.load(r)
         rates = data.get("rates") or {}
         if data.get("result") == "success" and rates:
-            _cache.update(day=today, rates=rates)
+            _cache.update(day=today, rates=rates, failed_at=None)
             return rates
     except Exception:
         pass
-    _cache.update(day=today, rates=None)
+    _cache.update(failed_at=now)
     return None
 
 

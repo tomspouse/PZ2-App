@@ -12,7 +12,7 @@
         target="_blank">open the pro-forma PDF</a></p>
   <form method="post" enctype="multipart/form-data"
         action="{{ url_for('invoices.approve', invoice_id=r['id']) }}"
-        class="approval-form">
+        class="approval-form"><input type="hidden" name="csrf_token" value="{{ csrf_token() }}">
     <div>
       <label for="number-{{ r['id'] }}">eTIMS invoice number</label>
       <input id="number-{{ r['id'] }}" name="number" inputmode="numeric" class="short" required>

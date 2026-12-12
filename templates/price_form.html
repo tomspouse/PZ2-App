@@ -9,7 +9,7 @@
       data-menuref-exclude="{{ item_id or '' }}"
       data-uom-map='{{ uom_map | tojson }}'
       data-levy-map='{{ levy_map | tojson }}'
-      data-rate-map='{{ rate_map | tojson }}'>
+      data-rate-map='{{ rate_map | tojson }}'><input type="hidden" name="csrf_token" value="{{ csrf_token() }}">
   <div class="col">
     {% if item_id %}
     <label>Id</label>
@@ -85,7 +85,7 @@
 </form>
 {% if item_id %}
 <form method="post" action="{{ url_for('pricelist.duplicate', item_id=item_id) }}"
-      class="card dup-card">
+      class="card dup-card"><input type="hidden" name="csrf_token" value="{{ csrf_token() }}">
   <b>Duplicate</b> this item into another currency:
   <select name="currency">
     {% for c in currencies %}{% if c['code'] != v['currency'] %}

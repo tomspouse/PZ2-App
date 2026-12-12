@@ -4,7 +4,7 @@
 {% block content %}
 <h1>Invoice Lines Entry</h1>
 
-<form method="post" class="card lines-add">
+<form method="post" class="card lines-add"><input type="hidden" name="csrf_token" value="{{ csrf_token() }}">
   <div>
     <label for="menuref">Menuref</label>
     <input id="menuref" name="menuref" maxlength="10" class="short"
@@ -37,7 +37,7 @@
       <td class="num">{{ money(inv['currency'], l.line_total) }}</td>
       <td>
         <form method="post"
-              action="{{ url_for('invoices.delete_line', invoice_id=inv['id'], line_id=l.id) }}">
+              action="{{ url_for('invoices.delete_line', invoice_id=inv['id'], line_id=l.id) }}"><input type="hidden" name="csrf_token" value="{{ csrf_token() }}">
           <button type="submit" class="btn-select btn-danger">remove</button>
         </form>
       </td>

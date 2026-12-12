@@ -1,0 +1,53 @@
+# PZ2 IMS - Tom's fork
+
+The invoicing app for Pumzika-Tu (a 4-room guest house in Shimba Hills,
+Kenya): guests, a multi-currency price list, invoices approved by the Duty
+Director, and a read-only database browser. This fork runs on made-up demo
+data only.
+
+## Run it on your Mac
+
+```bash
+python3 -m venv .venv && source .venv/bin/activate
+pip install -r requirements.txt
+python3 seed_demo.py
+PZ2_DB=data/pz2_demo.sqlite3 python3 app.py
+```
+
+Then open http://127.0.0.1:5001. The demo logins (one per role) are in
+`instance/demo_credentials.txt`. Rebuild the demo data any time with
+`python3 seed_demo.py --force`.
+
+## Settings (environment variables)
+
+| Variable | Default | What it does |
+|---|---|---|
+| `PZ2_DB` | `data/pz2_ims.sqlite3` | Database file |
+| `PZ2_SECRET_KEY` | key file in `instance/` | Signs login sessions - set it on any server |
+| `PZ2_HOST` / `PZ2_PORT` | `127.0.0.1` / `5001` | Where the dev server listens |
+| `PZ2_SECURE_COOKIES` | off | Set `1` when served over HTTPS |
+| `PZ2_FX_LIVE` | on | Set `0` to skip live exchange rates (stored rates are used) |
+
+On a server, run it with gunicorn: `gunicorn wsgi:app`.
+
+## Users and passwords
+
+Nobody can set their own first password from the login screen. The
+Sysadmin sets it from Terminal:
+
+```bash
+PZ2_DB=data/pz2_demo.sqlite3 python3 manage.py set-password <name>
+```
+
+Signed-in users change their own password from the Password link.
+
+## Tests
+
+All four suites run offline:
+
+```bash
+python3 test_phase2_regression.py
+python3 test_phase3.py
+python3 test_dbbrowser.py
+python3 test_security.py
+```

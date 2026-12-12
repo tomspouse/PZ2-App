@@ -171,7 +171,9 @@ conn.execute("""INSERT INTO price_list (id, menuref, category_id, description,
 conn.commit()
 conn.close()
 
+import testkit  # noqa: E402  (before the app: no live FX)
 from app import app  # noqa: E402
+testkit.install(app)
 
 passed = 0
 
@@ -182,10 +184,7 @@ def check(label, cond):
     print(f"  ok — {label}")
 
 def login(client, name):
-    client.post("/login", data={"name": name, "password": ""})
-    client.post("/set-password",
-                data={"password": "testing-123", "password_again": "testing-123"},
-                follow_redirects=True)
+    testkit.login(client, name)
 
 PNG = (b"\x89PNG\r\n\x1a\n" + b"\x00" * 32)
 

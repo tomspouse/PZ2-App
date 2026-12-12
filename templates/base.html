@@ -15,6 +15,7 @@
     {% if session.get('user_id') %}
     <nav class="masthead-nav">
       {% if request.endpoint != 'home' %}<a href="{{ url_for('home') }}">Home</a>{% endif %}
+      <a href="{{ url_for('set_password') }}">Password</a>
       <a href="{{ url_for('logout') }}">Sign out</a>
     </nav>
     {% endif %}

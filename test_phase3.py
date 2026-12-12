@@ -35,7 +35,9 @@ conn.execute("INSERT INTO price_list (id, menuref, name, category_id, descriptio
              f"VALUES (2,'KDISC01','Discount',{cat_dis},'Courtesy discount',500,500,'KES','N','no_vat','C62')")
 conn.commit(); conn.close()
 
+import testkit  # noqa: E402  (before the app: no live FX)
 from app import app  # noqa: E402
+testkit.install(app)
 passed = 0
 def check(label, cond):
     global passed
@@ -44,8 +46,7 @@ def check(label, cond):
     print(f"  ok — {label}")
 
 def login(c, name):
-    c.post("/login", data={"name": name, "password": ""})
-    c.post("/set-password", data={"password":"testing-123","password_again":"testing-123"})
+    testkit.login(c, name)
 
 c = app.test_client()
 print("Said (Invoice Clerk):")

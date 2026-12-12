@@ -6,6 +6,7 @@ from flask import (
 
 from auth import roles_required
 from db import get_db
+from invoices import invoice_total
 
 bp = Blueprint("guests", __name__, url_prefix="/guests")
 
@@ -191,17 +192,15 @@ def invoices(guest_id):
     if guest is None:
         flash("That guest no longer exists.")
         return redirect(url_for("guests.search"))
-    rows = db.execute(
-        """SELECT i.number, i.invoice_date, i.currency,
-                  COALESCE(SUM(l.qty * l.currency_price - l.discount_amount), 0)
-                      AS total
-           FROM invoice i
-           LEFT JOIN invoice_lines l ON l.invoice_id = i.id
-           WHERE i.guest_id = ?
-           GROUP BY i.id
-           ORDER BY i.invoice_date DESC, i.id DESC""",
+    found = db.execute(
+        """SELECT * FROM invoice WHERE guest_id = ?
+           ORDER BY invoice_date DESC, id DESC""",
         (guest_id,),
     ).fetchall()
+    # Same grand total as the invoice itself, levy and VAT included.
+    rows = [{"number": i["number"], "invoice_date": i["invoice_date"],
+             "currency": i["currency"], "total": invoice_total(i)}
+            for i in found]
     return render_template("guest_related.html", guest=guest, kind="invoices",
                            rows=rows)
 

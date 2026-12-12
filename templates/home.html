@@ -39,7 +39,7 @@
       {% if t.auto and t.link %}
         <a class="btn-task" href="{{ t.link }}">{{ t.button }}</a>
       {% elif not t.auto %}
-        <form method="post" action="{{ url_for('todos.done', todo_id=t.id) }}">
+        <form method="post" action="{{ url_for('todos.done', todo_id=t.id) }}"><input type="hidden" name="csrf_token" value="{{ csrf_token() }}">
           <button type="submit" class="btn-task btn-done">Done</button>
         </form>
       {% endif %}
@@ -54,7 +54,7 @@
 {% if todo_ready %}
 <details class="card task-add" {% if not tasks %}open{% endif %}>
   <summary>+ Add a task</summary>
-  <form method="post" action="{{ url_for('todos.add') }}">
+  <form method="post" action="{{ url_for('todos.add') }}"><input type="hidden" name="csrf_token" value="{{ csrf_token() }}">
     <label for="title">What needs doing</label>
     <input id="title" name="title" maxlength="200" required>
     <div class="task-add-row">
@@ -90,7 +90,7 @@
   <li>
     <s>{{ d['title'] }}</s>
     <span class="task-meta">by {{ d['done_by_name'] or '?' }}</span>
-    <form method="post" action="{{ url_for('todos.undo', todo_id=d['id']) }}">
+    <form method="post" action="{{ url_for('todos.undo', todo_id=d['id']) }}"><input type="hidden" name="csrf_token" value="{{ csrf_token() }}">
       <button type="submit" class="btn-undo">Undo</button>
     </form>
   </li>

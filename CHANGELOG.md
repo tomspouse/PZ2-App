@@ -1,5 +1,35 @@
 # PZ2 IMS — Changelog
 
+## 2026-12-12 — Claude Code (for Tom, fork) — security patch and local demo
+
+- Forged-form protection: every POST needs the session's CSRF token
+  (`security.py`); all 17 forms carry it. The after-new-guest link no longer
+  creates an invoice on a GET.
+- Login: a user with no password can no longer claim the account by typing
+  the name; the Sysadmin sets first passwords with
+  `python3 manage.py set-password <name>`. `/set-password` is now "change my
+  password" and needs the current one. Five failed logins in 15 minutes per
+  name and address lock that pair out; the message no longer says whether the
+  name exists.
+- Serving: secret key from `PZ2_SECRET_KEY` (else the instance key file),
+  HttpOnly + SameSite=Lax cookies, `PZ2_SECURE_COOKIES=1` for HTTPS, dev
+  server binds `PZ2_HOST`/`PZ2_PORT` (default 127.0.0.1:5001, was 0.0.0.0),
+  `wsgi.py` for gunicorn. Requirements pinned.
+- Access: clerks open only their own invoice PDFs; a to-do is reopened only
+  by whoever completed or created it, or a Director/Sysadmin; nobody approves
+  an invoice they raised.
+- Totals: levy and VAT rates live in `tax.py`. The guest Invs window shows
+  the full total (levy and VAT included); submitted and approved invoices keep
+  their submission-time tax, so later price-list edits can't change them.
+- Exchange rates: a failed live fetch is retried after 30 minutes instead of
+  being skipped for the day; `PZ2_FX_LIVE=0` turns live rates off.
+- Tests: shared `testkit.py` (no network, CSRF-aware client, direct
+  password setup); new `test_security.py`. Four suites now.
+- Demo: `seed_demo.py` builds `data/pz2_demo.sqlite3` from made-up data
+  (`schema_demo_rms.sql` supplies the booking/message tables), with random
+  demo passwords in `instance/demo_credentials.txt`. See README.md.
+- No schema change.
+
 ## 2026-11-18 — Claude Code (for John) — Database Browser tests
 
 - New suite `test_dbbrowser.py` (92 checks, throwaway DB): role gate

@@ -22,7 +22,7 @@
   {% if ask_status %}
   <div class="notices"><p class="notice">{{ ask_status }}</p></div>
   {% endif %}
-  <form method="post" action="{{ url_for('dbbrowser.free_sql') }}">
+  <form method="post" action="{{ url_for('dbbrowser.free_sql') }}"><input type="hidden" name="csrf_token" value="{{ csrf_token() }}">
     <input type="hidden" name="action" value="translate">
     <label for="question">Your question</label>
     <textarea id="question" name="question" rows="3" maxlength="2000"
@@ -56,7 +56,7 @@
     {% endfor %}
   </p>
 
-  <form method="post" action="{{ url_for('dbbrowser.free_sql') }}" class="db-sql-form">
+  <form method="post" action="{{ url_for('dbbrowser.free_sql') }}" class="db-sql-form"><input type="hidden" name="csrf_token" value="{{ csrf_token() }}">
     <input type="hidden" name="action" value="run">
     <input type="hidden" name="question" value="{{ question }}">
     <label for="sql">SQL</label>

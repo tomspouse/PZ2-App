@@ -4,7 +4,7 @@ urgent first."""
 
 from datetime import date, timedelta
 
-from flask import Blueprint, flash, redirect, request, url_for
+from flask import Blueprint, abort, flash, redirect, request, url_for
 
 import invoices
 from auth import current_user, login_required
@@ -190,10 +190,24 @@ def done(todo_id):
     return redirect(url_for("home"))
 
 
+UNDO_ANY_ROLES = {"Director", "Sysadmin"}
+
+
 @bp.route("/<int:todo_id>/undo", methods=["POST"])
 @login_required
 def undo(todo_id):
+    """Reopen a done task: allowed for whoever completed it, whoever
+    created it, or a Director / Sysadmin."""
+    from auth import roles_for
+    user = current_user()
     conn = get_db()
+    row = conn.execute("SELECT created_by, done_by FROM todo WHERE id = ?",
+                       (todo_id,)).fetchone()
+    if row is None:
+        abort(404)
+    if (user["id"] not in (row["created_by"], row["done_by"])
+            and not set(roles_for(user["id"])) & UNDO_ANY_ROLES):
+        abort(403)
     conn.execute("UPDATE todo SET done_at = NULL, done_by = NULL "
                  "WHERE id = ?", (todo_id,))
     conn.commit()
