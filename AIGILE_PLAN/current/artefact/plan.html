@@ -405,14 +405,14 @@
   </section>
 
   <!-- TLDR:BEGIN -->
-  <section id="tldr" data-phase="Steer" class="tldr">
+  <section id="tldr" data-phase="Ship" class="tldr">
     <h2>TL;DR</h2>
-    <p class="eyebrow">As of: Steer &middot; 2026-12-12</p>
+    <p class="eyebrow">As of: Ship &middot; 2026-12-12</p>
     <ul class="tldr-lines">
-      <li>All 12 security holes in the guest-house invoicing app are closed, and it runs on Tom's Mac with made-up data at localhost:5001.</li>
-      <li>Every check passed: all four test suites (60 security checks) green offline, each changed screen checked signed in, and the independent review ended clean after its findings were fixed.</li>
-      <li>The independent reviewer found 5 more problems that a single-model build would have shipped, mostly in the demo-data script; all fixed.</li>
-      <li>Waiting on Tom: ship this to the GitHub repo (needs a remote set up first), then Railway once the account exists.</li>
+      <li>Shipped: all 12 security holes in the guest-house invoicing app are closed, and it runs on Tom's Mac with made-up data.</li>
+      <li>On GitHub at tomspouse/PZ2-App: main holds the original code, dev holds the fixed version (0.1).</li>
+      <li>Verified: four test suites green offline, screens checked signed in, independent review clean after 5 findings were fixed.</li>
+      <li>Next: merge dev into main by pull request when ready, then deploy to Railway once the account exists.</li>
     </ul>
   </section>
   <!-- TLDR:END -->
@@ -489,7 +489,7 @@
   <section>
     <h2>Outcome</h2>
     <div class="value-hero"><span class="overline">Result</span><span class="claim">Forged forms, password guessing, first-login takeover, other clerks' invoices and self-approval are all refused now, and the app runs locally on made-up data.</span></div>
-    <p>Probe: PASS. Steer: awaiting Tom. Ship: not yet.</p>
+    <p>Probe: PASS. Steer: Ship (Tom). Ship: pushed to dev on GitHub, 2026-12-12.</p>
     <!-- RENDER:BEGIN test-history -->
     <figure class="run-history">
       <style>
@@ -545,7 +545,7 @@ figure.run-history { display: block; margin: 0; padding: 18px 18px 12px; backgro
         <tr data-state="pass"><td>Tests</td><td>4 passed / 0 failed at 888bc524</td><td>.aigile/test-runs.jsonl</td><td>none</td></tr>
         <tr data-state="pass"><td>Reviewer</td><td>Round 1: 3 findings, REQUEST_CHANGES — address the destructive demo target and persistent throttle-memory leak.; round 2: 1 finding, REQUEST_CHANGES New custom credentials output can overwrite existing files or expose passwords.; round 3: 1 finding, REQUEST_CHANGES Removed-option calls can unexpectedly overwrite the default demo outputs.; round 4: 0 findings, PASS_CLEAN Argument validation and rejection tests satisfy the requested check.</td><td>build_round_1/reviewer.md, build_round_2/reviewer.md, build_round_3/reviewer.md, build_round_4/reviewer.md</td><td>none</td></tr>
         <tr data-state="pass"><td>Steer</td><td>Piloting entered 2026-12-12T19:39:15Z</td><td>manifest phases</td><td>none</td></tr>
-        <tr data-state="pending"><td>Ship-review</td><td>Not yet run</td><td>n/a</td><td>runs on the PR to main</td></tr>
+        <tr data-state="warn"><td>Ship-review</td><td>SKIP</td><td>manifest reviews</td><td>none</td></tr>
       </table></div>
     <!-- RENDER:END gate-ledger -->
   </section>
