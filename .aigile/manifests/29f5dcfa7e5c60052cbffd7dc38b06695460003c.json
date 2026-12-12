@@ -28,9 +28,9 @@
     "name": "Tom Spouse",
     "email": "tom.spouse@prospect33.com"
   },
-  "status": "in-flight",
+  "status": "finalised",
   "started_at": "2026-12-12T19:13:10Z",
-  "finalised_at": null,
+  "finalised_at": "2026-12-12T19:55:01Z",
   "primary_usage": null,
   "phases": [
     {
@@ -80,6 +80,18 @@
       },
       "managed_block_sha256": "f4752755f57151aa978899397aec53c2cce805a5086d11a3c059ea4bdfe8e0ef",
       "managed_block_state": "present"
+    },
+    {
+      "name": "Idle",
+      "entered_at": "2026-12-12T19:55:04Z",
+      "canonical_install": {
+        "mode": "develop",
+        "version": "16.24",
+        "source_commit": "d5ed47fa9ffe7d11c481ad61b0ffdac23e7ccd4f",
+        "dirty": 1
+      },
+      "managed_block_sha256": "f4752755f57151aa978899397aec53c2cce805a5086d11a3c059ea4bdfe8e0ef",
+      "managed_block_state": "present"
     }
   ],
   "streams": [
@@ -88,7 +100,7 @@
       "status": "done",
       "builder": "claude_native",
       "builder_family": "anthropic",
-      "builder_model": "claude-sonnet-5-5",
+      "builder_model": "opus",
       "executor": "builder",
       "executor_rationale": "Work class: fix-known (builder)",
       "work_class": "fix-known",
@@ -2033,5 +2045,17 @@
       "stage": "build",
       "recorded_at": "2026-12-12T19:38:55Z"
     }
-  ]
+  ],
+  "stream_reconciliation": {
+    "recorded_at": "2026-12-12T19:55:01Z",
+    "plan_source": "AIGILE_PLAN/closed/2026-12-12-security-patch-29f5dcf/round_1/plan.md",
+    "plan_unavailable_reason": null,
+    "plan_streams": [
+      "main"
+    ],
+    "manifest_streams": [
+      "main"
+    ],
+    "differences": []
+  }
 }
