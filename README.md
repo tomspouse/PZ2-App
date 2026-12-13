@@ -62,8 +62,8 @@ header must name a trusted authserv-id (default `mx.google.com`; set
 airbnb.com or a subdomain. Do not point intake at a server that does not
 prepend its own result. Anything else is skipped and counted
 as "skipped", never stored. A folder given to `import` is operator-supplied and
-is not checked this way. Run `python3 manage.py migrate` after updating (0003
-dates migrated cancellations and flags them as a durable baseline, so an old
+is not checked this way. Run `python3 manage.py migrate` after updating (0003 and 0004
+date migrated cancellations and flag them as a durable baseline, so an old
 confirmation cannot reinstate them).
 
 ## Users and passwords

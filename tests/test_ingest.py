@@ -317,21 +317,36 @@ def legacy_cancelled(c, date="2026-12-15"):
     c.execute("INSERT INTO message (date, direction, orig_txt, t_notification_id) "
               "VALUES (?, 'IN', 'Canceled HMTEST0001', ?)", (date, nid))
     c.commit()
-    c.execute("DELETE FROM schema_migrations WHERE name LIKE '0003%'")
+    # Replay 0003 and 0004 as an existing database would meet them.
+    c.execute("DELETE FROM schema_migrations WHERE name LIKE '0003%' OR name LIKE '0004%'")
     c.execute("ALTER TABLE bookings DROP COLUMN state_baseline")
     c.commit()
     migrate.apply(c)
-    check("0003 is recorded once and never re-applied", migrate.apply(c) == [])
+    check("0003 and 0004 are recorded once and never re-applied", migrate.apply(c) == [])
 c = new_db()
 legacy_cancelled(c)
-check("migration 0003: a date-only cancellation becomes end of that day, flagged as baseline",
+check("migration 0004: a date-only cancellation becomes end of that day, flagged as baseline",
       c.execute("SELECT state_at, state_baseline FROM bookings").fetchone()
       == ("2026-12-15 23:59:59", 1))
 c2 = new_db()
 legacy_cancelled(c2, "2026-12-15T07:08:09+00:00")
-check("migration 0003 normalises a full time to YYYY-MM-DD HH:MM:SS",
+check("migration 0004 normalises a full time to YYYY-MM-DD HH:MM:SS",
       c2.execute("SELECT state_at, state_baseline FROM bookings").fetchone()
       == ("2026-12-15 07:08:09", 1))
+c3 = new_db()
+legacy_cancelled(c3, "2026-12-15T06:00:00-03:00")
+check("migration 0004 converts an offset time to UTC",
+      c3.execute("SELECT state_at FROM bookings").fetchone()[0] == "2026-12-15 09:00:00")
+c4 = new_db()
+legacy_cancelled(c4)
+c4.execute("DELETE FROM schema_migrations WHERE name LIKE '0004%'")
+c4.execute("ALTER TABLE bookings DROP COLUMN state_baseline")
+c4.execute("UPDATE bookings SET state_at = '2026-12-15'")  # as the earlier 0003 left it
+c4.commit()
+migrate.apply(c4)
+check("a database that already ran 0003 gets the baseline column and flag from 0004",
+      c4.execute("SELECT state_at, state_baseline FROM bookings").fetchone()
+      == ("2026-12-15 23:59:59", 1))
 ingest(c, fxs("01"))
 b = booking(c, "HMTEST0001")
 check("older confirmation does not reinstate a migrated cancellation", b[0] == "cancelled" and b[6] == "2026-12-15 23:59:59")
