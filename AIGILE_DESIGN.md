@@ -94,3 +94,13 @@ through `auth.roles_required`.
 Content, all from `bookings` with `status = 'confirmed'` (cancelled never shown): arrivals (check_in = today), departures (check_out = today), every active room with the guest(s) whose unit covers it (`unit_room`, check_in <= today < check_out, so a pair unit holds both rooms), an Unassigned panel (confirmed, `unit_id` NULL, staying or arriving within 7 days), arrivals in the next 7 days. Stale warning: shown when no `ingest_run` row has `finished_at` set and `error` NULL within the last 30 minutes ("Mail not checked since <local time>", or "Mail not checked yet" with no clean run). `ingest_run` timestamps without a zone are read as UTC.
 
 `/mail-import` (mail_import.py; Director, Sysadmin) lists the last 20 runs, totals, and messages whose `parse_state` is unrecognised or unresolved (date and subject only, never `raw_source`). `POST /mail-import/fetch` (CSRF) calls `ingest.default_source()` and `ingest.run_once(conn, source)`, imported lazily; with no source it flashes that mail settings are not configured.
+
+### Intake routes (2026-12-13)
+
+The dedicated mailbox may never be set up, so intake does not depend on it. Routes, best first:
+A. a dedicated Gmail account John creates, with a forwarding filter from his inbox;
+B. Tom creates the account and John only adds the forwarding filter (preferred ask);
+C. read one label of John's own inbox (`PZ2_MAIL_FOLDER=<label>`, app password on his account; less private);
+D. John's Claude saves Airbnb emails as .eml files to a shared folder, imported with `python -m ingest import <dir>` (scheduled sync not built);
+E. Airbnb's iCal link for dates only (not built; calendar and wallboard safety net, no names or amounts).
+A to C use `MailboxSource` and the DKIM check; D uses `EmlDirSource`, which is operator-supplied and exempt from it.
