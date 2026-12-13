@@ -55,12 +55,16 @@ Use `PZ2_DB` to pick the database; run `python3 manage.py migrate` first.
 `fetch` exits 2 when mail settings are unset and 1 when the run recorded an
 error. The tests use only synthetic mail in `tests/fixtures/airbnb/`.
 
-Mail read from the mailbox is trusted only when the receiving server (Gmail)
-vouches for it: the topmost `Authentication-Results` header must show
-`dkim=pass` for airbnb.com or a subdomain. Anything else is skipped and counted
+Mail read from the mailbox is trusted only when the receiving server vouches
+for it. Gmail is the supported receiver: the topmost `Authentication-Results`
+header must name a trusted authserv-id (default `mx.google.com`; set
+`PZ2_MAIL_AUTHSERV`, comma-separated, to change it) and show `dkim=pass` for
+airbnb.com or a subdomain. Do not point intake at a server that does not
+prepend its own result. Anything else is skipped and counted
 as "skipped", never stored. A folder given to `import` is operator-supplied and
 is not checked this way. Run `python3 manage.py migrate` after updating (0003
-dates migrated cancellations so an old confirmation cannot reinstate them).
+dates migrated cancellations and flags them as a durable baseline, so an old
+confirmation cannot reinstate them).
 
 ## Users and passwords
 

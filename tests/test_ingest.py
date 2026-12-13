@@ -11,6 +11,7 @@ import migrate
 from ingest import (EmlDirSource, FakeEventSource, FakeMailbox, MailboxSource, ReservationEvent,
                     airbnb, default_source, run_once, store)
 from ingest.__main__ import main
+from ingest.airbnb import authenticated
 
 HERE = os.path.dirname(os.path.abspath(__file__))
 FX = os.path.join(HERE, "fixtures", "airbnb")
@@ -264,6 +265,12 @@ r = ingest(c, [forged, fx("01")])
 check("forged Airbnb sender (dkim=fail on top, a pass below): skipped from the mailbox",
       r.skipped == 1 and booking(c, "HMTEST0098") is None and n(c, "SELECT COUNT(*) FROM message") == 1)
 for label, auth in [("no Authentication-Results", None),
+                    ("topmost header from another authserv-id",
+                     "Authentication-Results: mx.attacker.invalid; dkim=pass header.i=@airbnb.com"),
+                    ("topmost header with no authserv-id",
+                     "Authentication-Results: dkim=pass header.i=@airbnb.com"),
+                    ("authserv-id that merely contains the trusted one",
+                     "Authentication-Results: mx.google.com.evil.example; dkim=pass header.i=@airbnb.com"),
                     ("dkim pass for another domain",
                      "Authentication-Results: mx.google.com; dkim=pass header.i=@evil.example"),
                     ("dkim pass for a lookalike domain",
@@ -289,26 +296,45 @@ mbx = MailboxSource("imap.invalid", "u", "p")
 check("MailboxSource and FakeMailbox both require authentication",
       mbx.require_auth and FakeMailbox().require_auth and not EmlDirSource(FX).require_auth)
 
+print("M1b trusted authserv-id:")
+check("authenticated: the default trusted authserv-id mx.google.com passes",
+      authenticated(eml("s", "b")))
+other = eml("s", "b", auth="Authentication-Results: mx.example.test; dkim=pass header.i=@airbnb.com")
+check("authenticated: another authserv-id is rejected by default", not authenticated(other))
+os.environ["PZ2_MAIL_AUTHSERV"] = "mx.example.test, mx2.example.test"
+try:
+    check("PZ2_MAIL_AUTHSERV adds a trusted authserv-id", authenticated(other))
+    check("...and replaces the default", not authenticated(eml("s", "b")))
+finally:
+    del os.environ["PZ2_MAIL_AUTHSERV"]
+
 print("M2 legacy cancellation baseline:")
-def legacy_cancelled(c):
+def legacy_cancelled(c, date="2026-12-15"):
     gid = c.execute("INSERT INTO guest (fullname) VALUES ('Legacy Guest')").lastrowid
     c.execute("INSERT INTO bookings (guest_id, confirmation_code, status, source) "
               "VALUES (?, 'HMTEST0001', 'cancelled', 'manual')", (gid,))
     nid = c.execute("INSERT INTO t_notifications (notification_type) VALUES ('Cancellation')").lastrowid
     c.execute("INSERT INTO message (date, direction, orig_txt, t_notification_id) "
-              "VALUES ('2026-12-15', 'IN', 'Canceled HMTEST0001', ?)", (nid,))
+              "VALUES (?, 'IN', 'Canceled HMTEST0001', ?)", (date, nid))
     c.commit()
-    mig = open(os.path.join(HERE, "..", "migrations", "0003_booking_state_baseline.sql")).read()
-    c.executescript(mig)
-    c.executescript(mig)
+    c.execute("DELETE FROM schema_migrations WHERE name LIKE '0003%'")
+    c.execute("ALTER TABLE bookings DROP COLUMN state_baseline")
     c.commit()
+    migrate.apply(c)
+    check("0003 is recorded once and never re-applied", migrate.apply(c) == [])
 c = new_db()
 legacy_cancelled(c)
-check("migration 0003 sets state_at from the latest cancellation message (idempotent)",
-      n(c, "SELECT state_at FROM bookings") == "2026-12-15")
+check("migration 0003: a date-only cancellation becomes end of that day, flagged as baseline",
+      c.execute("SELECT state_at, state_baseline FROM bookings").fetchone()
+      == ("2026-12-15 23:59:59", 1))
+c2 = new_db()
+legacy_cancelled(c2, "2026-12-15T07:08:09+00:00")
+check("migration 0003 normalises a full time to YYYY-MM-DD HH:MM:SS",
+      c2.execute("SELECT state_at, state_baseline FROM bookings").fetchone()
+      == ("2026-12-15 07:08:09", 1))
 ingest(c, fxs("01"))
 b = booking(c, "HMTEST0001")
-check("older confirmation does not reinstate a migrated cancellation", b[0] == "cancelled" and b[6] == "2026-12-15")
+check("older confirmation does not reinstate a migrated cancellation", b[0] == "cancelled" and b[6] == "2026-12-15 23:59:59")
 check("...but its details and message are still applied",
       b[1] == "2027-01-10" and n(c, "SELECT COUNT(*) FROM message WHERE parse_state = 'linked'") == 1)
 ingest(c, fxs("01"))
@@ -318,9 +344,38 @@ ingest(c, [eml("Reservation confirmed - Legacy Guest arrives Jan 10",
                date="Sat, 19 Dec 2026 09:00:00 +0300", mid="newer")])
 b = booking(c, "HMTEST0001")
 check("a newer confirmation does reinstate it", b[0] == "confirmed" and b[6] == "2026-12-19 06:00:00")
+check("...and the baseline flag is cleared",
+      n(c, "SELECT state_baseline FROM bookings") == 0)
+ingest(c, [eml("Canceled: Reservation HMTEST0001 for " + NDOVU, "x",
+               date="Sun, 20 Dec 2026 09:00:00 +0300", mid="after")])
+ingest(c, [eml("Reservation confirmed - Legacy Guest arrives Jan 10",
+               res_body("HMTEST0001", "Legacy Guest", NDOVU, "Jan 10, 2027", "Jan 14, 2027"),
+               date="Sat, 19 Dec 2026 09:00:00 +0300", mid="newer")])
+check("after an override, later imports are ordinary events (latest event wins)",
+      booking(c, "HMTEST0001")[0] == "cancelled")
+# M2: same-day confirmation vs date-only legacy cancellation (conf at 06:00 UTC on 12-15)
 c = new_db()
 legacy_cancelled(c)
-c.execute("UPDATE bookings SET state_at = NULL")
+ingest(c, [eml("Reservation confirmed - Legacy Guest arrives Jan 10",
+               res_body("HMTEST0001", "Legacy Guest", NDOVU, "Jan 10, 2027", "Jan 14, 2027"),
+               date="Tue, 15 Dec 2026 09:00:00 +0300", mid="sameday")])
+check("a same-day confirmation does not reinstate a date-only legacy cancellation",
+      booking(c, "HMTEST0001")[0] == "cancelled")
+ingest(c, [eml("Reservation confirmed - Legacy Guest arrives Jan 10",
+               res_body("HMTEST0001", "Legacy Guest", NDOVU, "Jan 10, 2027", "Jan 14, 2027"),
+               date="Wed, 16 Dec 2026 09:00:00 +0300", mid="nextday")])
+check("a next-day confirmation does", booking(c, "HMTEST0001")[0] == "confirmed")
+# M3: exact-equal timestamp must not beat the baseline
+c = new_db()
+legacy_cancelled(c, "2026-12-15T06:00:00+00:00")
+ingest(c, [eml("Reservation confirmed - Legacy Guest arrives Jan 10",
+               res_body("HMTEST0001", "Legacy Guest", NDOVU, "Jan 10, 2027", "Jan 14, 2027"),
+               date="Tue, 15 Dec 2026 09:00:00 +0300", mid="equal")])
+check("a confirmation with exactly the baseline timestamp does not reinstate",
+      booking(c, "HMTEST0001")[0] == "cancelled" and n(c, "SELECT state_baseline FROM bookings") == 1)
+c = new_db()
+legacy_cancelled(c)
+c.execute("UPDATE bookings SET state_at = NULL, state_baseline = 0")
 c.commit()
 ingest(c, fxs("01"))
 check("a NULL baseline is older than every event", booking(c, "HMTEST0001")[0] == "confirmed")

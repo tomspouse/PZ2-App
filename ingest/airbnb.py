@@ -12,6 +12,7 @@ import email
 import email.policy
 import email.utils
 import hashlib
+import os
 import re
 from datetime import datetime, timezone
 
@@ -128,13 +129,26 @@ _AUTH_COMMENT = re.compile(r"\([^)]*\)")
 _AUTH_DOMAIN = re.compile(r"""\bheader\.[id]\s*=\s*["']?([^\s";']+)""", re.I)
 
 
-def authenticated(raw: bytes) -> bool:
-    """True when the TOPMOST Authentication-Results header shows dkim=pass
-    for airbnb.com or a subdomain (header.i or header.d). Never raises.
+DEFAULT_AUTHSERV = ("mx.google.com",)
 
-    The receiving server (Gmail's mx.google.com) prepends its own result, so
-    the topmost header is the only one a sender cannot forge; lower ones are
-    ignored.
+
+def trusted_authservs() -> set[str]:
+    """Authserv-ids whose Authentication-Results we believe: env
+    PZ2_MAIL_AUTHSERV (comma-separated) or the Gmail default."""
+    raw = os.environ.get("PZ2_MAIL_AUTHSERV", "")
+    ids = {x.strip().lower() for x in raw.split(",") if x.strip()}
+    return ids or set(DEFAULT_AUTHSERV)
+
+
+def authenticated(raw: bytes) -> bool:
+    """True when the TOPMOST Authentication-Results header was added by a
+    trusted receiver (its authserv-id, the first segment, is in
+    trusted_authservs()) and shows dkim=pass for airbnb.com or a subdomain
+    (header.i or header.d). Never raises.
+
+    Gmail is the supported receiver: it prepends its own result, so the
+    topmost header is the only one a sender cannot forge. Header position
+    alone proves nothing, hence the authserv-id check.
     """
     try:
         msg = email.message_from_bytes(raw)
@@ -142,7 +156,11 @@ def authenticated(raw: bytes) -> bool:
         if not values:
             return False
         value = _AUTH_COMMENT.sub(" ", " ".join(str(values[0]).split()))
-        for seg in value.split(";")[1:]:  # first segment is the authserv-id
+        parts = value.split(";")
+        authserv = parts[0].split()[0].lower() if parts[0].split() else ""
+        if authserv not in trusted_authservs():
+            return False
+        for seg in parts[1:]:
             if not re.match(r"\s*dkim\s*=\s*pass\b", seg, re.I):
                 continue
             for dom in _AUTH_DOMAIN.findall(seg):

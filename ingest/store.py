@@ -107,7 +107,8 @@ def _reconcile_code(conn: sqlite3.Connection, code: str) -> None:
     statuses = [e for e, _ in evs if e.kind in ("confirmed", "cancelled")]
 
     row = conn.execute(
-        "SELECT id, guest_id, status, state_at, source, booking_date FROM bookings "
+        "SELECT id, guest_id, status, state_at, source, booking_date, state_baseline "
+        "FROM bookings "
         "WHERE confirmation_code = ?", (code,)).fetchone()
     booking_id, guest_id = (row[0], row[1]) if row else (None, None)
     src = row[4] if row else "airbnb_email"
@@ -119,16 +120,21 @@ def _reconcile_code(conn: sqlite3.Connection, code: str) -> None:
     state_at = max([e.occurred_at for e in (details[-1:] + statuses[-1:])] or [None],
                    key=lambda v: v or "")
 
-    # The booking's stored (status, state_at) is a baseline event when its
-    # state_at is not the time of any stored event (a migrated legacy
-    # cancellation); a NULL baseline is older than every event.
+    # When bookings.state_baseline = 1 the booking's stored (status, state_at)
+    # is a baseline event (a migrated legacy cancellation). It is overridden
+    # only by a status event strictly newer than state_at; the flag is then
+    # cleared and later imports see ordinary events only.
     base_at = row[3] if row else None
-    baseline = bool(base_at) and base_at not in {e.occurred_at for e, _ in evs}
+    baseline = bool(row and row[6] and base_at)
     status = None
     if statuses:
         status = "cancelled" if statuses[-1].kind == "cancelled" else "confirmed"
-    if baseline and (not statuses or statuses[-1].occurred_at <= base_at):
-        status, state_at = None, base_at  # the baseline stands
+    clear_baseline = False
+    if baseline:
+        if statuses and statuses[-1].occurred_at > base_at:
+            clear_baseline = True
+        else:
+            status, state_at = None, base_at  # the baseline stands
 
     if details:
         unit = None
@@ -181,6 +187,9 @@ def _reconcile_code(conn: sqlite3.Connection, code: str) -> None:
     if booking_id is not None and state_at:
         conn.execute("UPDATE bookings SET state_at = ? WHERE id = ?",
                      (state_at, booking_id))
+    if booking_id is not None and clear_baseline:
+        conn.execute("UPDATE bookings SET state_baseline = 0 WHERE id = ?",
+                     (booking_id,))
 
     for _, mid in evs:
         if booking_id is None:
