@@ -23,7 +23,7 @@
   },
   "burst_sha": "f02147d74b2ef140713f9e79cfde7f20f1702961",
   "project_slug": "PZ2IMS(Pumzika-Tu)-Tomsfork",
-  "burst_label": null,
+  "burst_label": "email-ingestion",
   "orchestrator": {
     "name": "Tom Spouse",
     "email": "tom.spouse@prospect33.com"
@@ -379,7 +379,10 @@
     }
   ],
   "ship_fallback_authorizations": [],
-  "archive_locator": null,
+  "archive_locator": {
+    "path": "AIGILE_PLAN/closed/2026-12-13-email-ingestion-f02147d",
+    "recorded_at": "2026-12-13T10:21:26Z"
+  },
   "archive_receipts": [],
   "refreezes": [],
   "reviews": {
