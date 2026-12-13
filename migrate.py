@@ -5,9 +5,17 @@ file is executed as ONE script, ``BEGIN; <file>; INSERT INTO
 schema_migrations ...; COMMIT;``, so the schema change and its ledger row
 commit together or not at all. A migration file must therefore not carry
 its own BEGIN or COMMIT. A recorded migration never runs again.
+
+SQLite has no ``ALTER TABLE ... ADD COLUMN IF NOT EXISTS``; the runner
+provides it. Before a file runs, each such statement is dropped when the
+column already exists and otherwise rewritten to a plain ADD COLUMN. The
+check reads the schema as it stands before the file runs, so a file must not
+both create a table and add a column to it this way. A plain ADD COLUMN of
+an existing column still fails, as SQLite intends.
 """
 
 import os
+import re
 import sqlite3
 
 APP_DIR = os.path.dirname(os.path.abspath(__file__))
@@ -17,6 +25,28 @@ LEDGER_DDL = """CREATE TABLE IF NOT EXISTS schema_migrations (
   name TEXT PRIMARY KEY,
   applied_at TEXT NOT NULL DEFAULT (datetime('now'))
 )"""
+
+
+ADD_COLUMN_IF_NOT_EXISTS = re.compile(
+    r"^[ \t]*ALTER[ \t]+TABLE[ \t]+(\w+)[ \t]+ADD[ \t]+COLUMN[ \t]+"
+    r"IF[ \t]+NOT[ \t]+EXISTS[ \t]+(\w+)([^;]*);",
+    re.IGNORECASE | re.MULTILINE)
+
+
+def resolve_add_column(conn: sqlite3.Connection, body: str) -> str:
+    """Apply ADD COLUMN IF NOT EXISTS against the current schema.
+
+    Only statements that start a line are touched, so a comment that quotes
+    the syntax is left alone.
+    """
+    def replace(m: re.Match) -> str:
+        table, column, rest = m.group(1), m.group(2), m.group(3)
+        existing = {r[1].lower() for r in conn.execute(
+            "SELECT * FROM pragma_table_info(?)", (table,))}
+        if column.lower() in existing:
+            return f"-- skipped: {table}.{column} already exists"
+        return f"ALTER TABLE {table} ADD COLUMN {column}{rest};"
+    return ADD_COLUMN_IF_NOT_EXISTS.sub(replace, body)
 
 
 def pending(conn: sqlite3.Connection, directory: str = MIGRATIONS_DIR) -> list[str]:
@@ -37,7 +67,7 @@ def apply(conn: sqlite3.Connection, directory: str = MIGRATIONS_DIR) -> list[str
     applied: list[str] = []
     for name in pending(conn, directory):
         with open(os.path.join(directory, name), encoding="utf-8") as f:
-            body = f.read()
+            body = resolve_add_column(conn, f.read())
         escaped = name.replace("'", "''")
         script = (f"BEGIN;\n{body}\n;"
                   f"INSERT INTO schema_migrations (name) VALUES ('{escaped}');\n"

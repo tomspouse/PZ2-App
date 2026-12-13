@@ -347,6 +347,17 @@ migrate.apply(c4)
 check("a database that already ran 0003 gets the baseline column and flag from 0004",
       c4.execute("SELECT state_at, state_baseline FROM bookings").fetchone()
       == ("2026-12-15 23:59:59", 1))
+c5 = new_db()
+legacy_cancelled(c5)
+# The state a database left by the short-lived 0003 that added the column
+# itself: 0003 recorded, state_baseline present and set, 0004 not yet run.
+c5.execute("DELETE FROM schema_migrations WHERE name LIKE '0004%'")
+c5.execute("UPDATE bookings SET state_at = '2026-12-15 23:59:59', state_baseline = 1")
+c5.commit()
+check("a database that already has state_baseline still upgrades through 0004",
+      migrate.apply(c5) == ["0004_booking_state_baseline_flag.sql"]
+      and c5.execute("SELECT state_at, state_baseline FROM bookings").fetchone()
+      == ("2026-12-15 23:59:59", 1))
 ingest(c, fxs("01"))
 b = booking(c, "HMTEST0001")
 check("older confirmation does not reinstate a migrated cancellation", b[0] == "cancelled" and b[6] == "2026-12-15 23:59:59")

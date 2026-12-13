@@ -7,10 +7,11 @@
 -- 'YYYY-MM-DD 23:59:59' (a same-day confirmation never reinstates it); any
 -- other value is converted to UTC 'YYYY-MM-DD HH:MM:SS' (datetime() applies
 -- a +hh:mm / -hh:mm offset).
--- Run by migrate.py inside a transaction (no BEGIN/COMMIT here); the runner
--- records it once, which is why ADD COLUMN needs no IF NOT EXISTS.
+-- Run by migrate.py inside a transaction (no BEGIN/COMMIT here). IF NOT EXISTS
+-- (provided by migrate.py) covers a database that got the column from the
+-- short-lived version of 0003 that added it.
 
-ALTER TABLE bookings ADD COLUMN state_baseline INTEGER NOT NULL DEFAULT 0;
+ALTER TABLE bookings ADD COLUMN IF NOT EXISTS state_baseline INTEGER NOT NULL DEFAULT 0;
 
 UPDATE bookings SET
   state_at = (

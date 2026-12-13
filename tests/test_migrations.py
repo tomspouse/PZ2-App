@@ -58,6 +58,33 @@ check("...and no ledger row", c.execute("SELECT COUNT(*) FROM schema_migrations"
 open(bad, "w").write("CREATE TABLE ok_table (x INTEGER);")
 check("fixed retry succeeds", migrate.apply(c, d2) == ["0001_bad.sql"] and "ok_table" in tables(c))
 
+print("ADD COLUMN IF NOT EXISTS (SQLite lacks it; the runner provides it):")
+d3 = tempfile.mkdtemp()
+open(os.path.join(d3, "0001_t.sql"), "w").write("CREATE TABLE t (x INTEGER);")
+open(os.path.join(d3, "0002_col.sql"), "w").write(
+    "-- comment naming ALTER TABLE t ADD COLUMN IF NOT EXISTS y is ignored\n"
+    "alter table t add column if not exists y INTEGER NOT NULL DEFAULT 7;\n"
+    "UPDATE t SET x = 1;")
+c = fresh()
+check("absent column is added with its definition",
+      migrate.apply(c, d3) == ["0001_t.sql", "0002_col.sql"] and "y" in cols(c, "t")
+      and c.execute("SELECT dflt_value FROM pragma_table_info('t') WHERE name = 'y'").fetchone()[0] == "7")
+c = fresh()
+c.execute("CREATE TABLE t (x INTEGER, y INTEGER)")
+open(os.path.join(d3, "0001_t.sql"), "w").write("CREATE TABLE IF NOT EXISTS t (x INTEGER);")
+check("existing column is skipped and the rest of the file still runs",
+      migrate.apply(c, d3) == ["0001_t.sql", "0002_col.sql"])
+d4 = tempfile.mkdtemp()
+open(os.path.join(d4, "0001_plain.sql"), "w").write(
+    "CREATE TABLE p (x INTEGER, y INTEGER);\nALTER TABLE p ADD COLUMN y INTEGER;")
+c = fresh()
+try:
+    migrate.apply(c, d4)
+    plain_raised = False
+except sqlite3.Error:
+    plain_raised = True
+check("a plain ADD COLUMN of an existing column still fails (no silent skip)", plain_raised)
+
 print("Migration 0001 on a fresh DB:")
 c = fresh()
 names = migrate.apply(c)
