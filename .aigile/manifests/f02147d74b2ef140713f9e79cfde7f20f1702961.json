@@ -184,6 +184,30 @@
       "critique_sha256": "cf4b5190a21395c2ebf06eb68609123159e1825e3073c82649d6840bab0e0346",
       "critique_bytes": 4041,
       "family_source": "detected"
+    },
+    {
+      "sequence": 5,
+      "recorded_at": "2026-12-13T03:07:25Z",
+      "attempt": 3,
+      "outcome": "success",
+      "required_at_dispatch": true,
+      "burst_sha": "f02147d74b2ef140713f9e79cfde7f20f1702961",
+      "profile_id": "claude-codex-opencode",
+      "profile_digest": "d6e581953d4230e7b0619eb2eba43ad9bd3c71ecaa96690e8504449de4fd0c12",
+      "route_token": "03c4ff2e167bf74ccf7ac9c39301fcbf6db94b5c0d5a8e25eb279af67145030a",
+      "route_token_digest": "b0f8482fa187bc3fd0ceeca7d996888f7313778da237b5029fe0b9731f4350e9",
+      "seat": "reviewer",
+      "model_record_id": "codex_native",
+      "family": "openai",
+      "access_method": "codex-cli",
+      "model": "gpt-6.1-sol",
+      "provider_id": "codex",
+      "authority_class": "builder",
+      "stage": "build",
+      "critique_path": "AIGILE_PLAN/current/build_round_3/reviewer.md",
+      "critique_sha256": "403128fa446aab572dfce59fe2290178c0f00c1eee4f06b90b67c2bd3e35c67a",
+      "critique_bytes": 3215,
+      "family_source": "detected"
     }
   ],
   "ship_fallback_authorizations": [],
@@ -225,6 +249,23 @@
         "critique_sha256": "cf4b5190a21395c2ebf06eb68609123159e1825e3073c82649d6840bab0e0346",
         "critique_bytes": 4041,
         "round": 2
+      },
+      {
+        "recorded_at": "2026-12-13T03:07:25Z",
+        "stage": "build",
+        "summary": "build review round 3",
+        "reviewed_head": "25953344714e841654b859fe1e134abd55d5bbfe",
+        "findings_count": 2,
+        "reviewer_family": "openai",
+        "reviewer_model": "gpt-6.1-sol",
+        "reviewer_family_source": "resolver",
+        "governance_sequence": 5,
+        "governance_route_token_digest": "b0f8482fa187bc3fd0ceeca7d996888f7313778da237b5029fe0b9731f4350e9",
+        "burst_sha": "f02147d74b2ef140713f9e79cfde7f20f1702961",
+        "critique_path": "AIGILE_PLAN/current/build_round_3/reviewer.md",
+        "critique_sha256": "403128fa446aab572dfce59fe2290178c0f00c1eee4f06b90b67c2bd3e35c67a",
+        "critique_bytes": 3215,
+        "round": 3
       }
     ]
   },
@@ -411,6 +452,172 @@
           }
         }
       ]
+    },
+    {
+      "seat": "Reviewer",
+      "provider": "openai",
+      "model": "gpt-6.1-sol@high",
+      "session_id": "01a26d5b-bf35-7202-9e0a-a92e02ceaef0",
+      "turn_id": "1",
+      "tokens": {
+        "input": 68572,
+        "output": 3967,
+        "cache_read": 757248,
+        "cache_write": 0
+      },
+      "cost": null,
+      "coverage": "observed",
+      "unavailable_cause": null,
+      "recorded_at": "2026-12-13T03:06:25Z",
+      "dispatch_id": "d033a9fe-0092-411d-b522-2ee43b89ddf9",
+      "recorder": "a4e23b57df244846b4bfa48c01ad3ed1",
+      "stream": "unattributed",
+      "caps": {
+        "tool_calls": 20,
+        "turns": 2
+      },
+      "observed": {
+        "tool_calls": 14,
+        "turns": 1
+      },
+      "capped": false,
+      "requests": [
+        {
+          "context": 42212,
+          "tokens": {
+            "input": 35044,
+            "output": 150,
+            "cache_read": 7168,
+            "cache_write": 0
+          }
+        },
+        {
+          "context": 43307,
+          "tokens": {
+            "input": 1067,
+            "output": 196,
+            "cache_read": 42240,
+            "cache_write": 0
+          }
+        },
+        {
+          "context": 44212,
+          "tokens": {
+            "input": 948,
+            "output": 66,
+            "cache_read": 43264,
+            "cache_write": 0
+          }
+        },
+        {
+          "context": 44472,
+          "tokens": {
+            "input": 312,
+            "output": 382,
+            "cache_read": 44160,
+            "cache_write": 0
+          }
+        },
+        {
+          "context": 48454,
+          "tokens": {
+            "input": 3782,
+            "output": 211,
+            "cache_read": 44672,
+            "cache_write": 0
+          }
+        },
+        {
+          "context": 54916,
+          "tokens": {
+            "input": 6404,
+            "output": 184,
+            "cache_read": 48512,
+            "cache_write": 0
+          }
+        },
+        {
+          "context": 55837,
+          "tokens": {
+            "input": 925,
+            "output": 32,
+            "cache_read": 54912,
+            "cache_write": 0
+          }
+        },
+        {
+          "context": 56090,
+          "tokens": {
+            "input": 410,
+            "output": 55,
+            "cache_read": 55680,
+            "cache_write": 0
+          }
+        },
+        {
+          "context": 56542,
+          "tokens": {
+            "input": 606,
+            "output": 115,
+            "cache_read": 55936,
+            "cache_write": 0
+          }
+        },
+        {
+          "context": 57079,
+          "tokens": {
+            "input": 631,
+            "output": 50,
+            "cache_read": 56448,
+            "cache_write": 0
+          }
+        },
+        {
+          "context": 58553,
+          "tokens": {
+            "input": 1593,
+            "output": 39,
+            "cache_read": 56960,
+            "cache_write": 0
+          }
+        },
+        {
+          "context": 59765,
+          "tokens": {
+            "input": 1397,
+            "output": 230,
+            "cache_read": 58368,
+            "cache_write": 0
+          }
+        },
+        {
+          "context": 63731,
+          "tokens": {
+            "input": 3955,
+            "output": 724,
+            "cache_read": 59776,
+            "cache_write": 0
+          }
+        },
+        {
+          "context": 65027,
+          "tokens": {
+            "input": 771,
+            "output": 35,
+            "cache_read": 64256,
+            "cache_write": 0
+          }
+        },
+        {
+          "context": 75623,
+          "tokens": {
+            "input": 10727,
+            "output": 1498,
+            "cache_read": 64896,
+            "cache_write": 0
+          }
+        }
+      ]
     }
   ],
   "reviewer_family": "openai",
@@ -568,6 +775,34 @@
       "family": "openai",
       "stage": "build",
       "recorded_at": "2026-12-13T03:04:02Z"
+    },
+    {
+      "finding": "M1",
+      "round": 3,
+      "severity": "Material",
+      "disposition": "act",
+      "scorer": "reviewer",
+      "evidence": "ad6f433",
+      "trigger": null,
+      "backlog": null,
+      "reason": null,
+      "family": "openai",
+      "stage": "build",
+      "recorded_at": "2026-12-13T03:07:25Z"
+    },
+    {
+      "finding": "M2",
+      "round": 3,
+      "severity": "Material",
+      "disposition": "act",
+      "scorer": "reviewer",
+      "evidence": "ad6f433",
+      "trigger": null,
+      "backlog": null,
+      "reason": null,
+      "family": "openai",
+      "stage": "build",
+      "recorded_at": "2026-12-13T03:07:25Z"
     }
   ]
 }
