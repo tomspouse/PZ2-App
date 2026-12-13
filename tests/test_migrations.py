@@ -83,6 +83,15 @@ c.execute("INSERT INTO t (x) VALUES (0)")
 migrate.apply(c, d5)
 check("a skipped column does not swallow a statement on the same line",
       c.execute("SELECT x FROM t").fetchone()[0] == 5)
+d6 = tempfile.mkdtemp()
+open(os.path.join(d6, "0001_in_comment.sql"), "w").write(
+    "/* example:\nALTER TABLE t ADD COLUMN IF NOT EXISTS y INTEGER;\n*/\nUPDATE t SET x = 6;")
+c = fresh()
+c.execute("CREATE TABLE t (x INTEGER, y INTEGER)")
+c.execute("INSERT INTO t (x) VALUES (0)")
+migrate.apply(c, d6)
+check("a skip inside a block comment leaves the comment intact",
+      c.execute("SELECT x FROM t").fetchone()[0] == 6)
 d4 = tempfile.mkdtemp()
 open(os.path.join(d4, "0001_plain.sql"), "w").write(
     "CREATE TABLE p (x INTEGER, y INTEGER);\nALTER TABLE p ADD COLUMN y INTEGER;")
