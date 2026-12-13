@@ -19,6 +19,8 @@ import sys
 
 from werkzeug.security import generate_password_hash
 
+import migrate
+
 APP_DIR = os.path.dirname(os.path.abspath(__file__))
 DEFAULT_DB = os.path.join(APP_DIR, "data", "pz2_demo.sqlite3")
 CREDENTIALS = os.path.join(APP_DIR, "instance", "demo_credentials.txt")
@@ -26,7 +28,7 @@ CREDENTIALS = os.path.join(APP_DIR, "instance", "demo_credentials.txt")
 SCHEMA_FILES = ["schema_for_tests.sql", "migration_phase2.sql",
                 "migration_phase2b.sql"]
 AFTER_ROLES = ["migration_phase3.sql", "migration_phase3b.sql",
-               "migration_phase4_todo.sql", "schema_demo_rms.sql"]
+               "migration_phase4_todo.sql"]
 
 ROLES = ["Sysadmin", "Director", "Invoice Clerk", "Chef", "Manager"]
 # (name, full name, roles). Duty Director comes from migration_phase3.
@@ -72,7 +74,18 @@ BOOKINGS = [
     (3, 6, 2, "Klipspringer", 2, "HMDEMO0005", 230, 195),
     (5, -40, 3, "Ndovu", 2, "HMDEMO0006", 400, 340),
     (6, -15, 4, "Tembo", 3, "HMDEMO0007", 560, 476),
+    (7, 8, 2, "Tembo", 2, "HMDEMO0099", 300, 255),   # cancelled (has a cancellation message)
 ]
+CANCELLED_CODES = {"HMDEMO0099"}
+
+# Rooms named after the suites; one single unit per room (with the listing
+# name Airbnb shows) and one pair unit that lets two rooms together.
+ROOMS = [("Ndovu", 2, 2), ("Klipspringer", 1, 2), ("Tembo", 3, 4)]
+UNITS = [("Ndovu", "Pumzika-Tu - Ndovu suite", ["Ndovu"]),
+         ("Klipspringer", "Pumzika-Tu - Klipspringer suite", ["Klipspringer"]),
+         ("Tembo", "Pumzika-Tu - Tembo family suite", ["Tembo"]),
+         ("Ndovu + Klipspringer", "Pumzika-Tu - Ndovu and Klipspringer",
+          ["Ndovu", "Klipspringer"])]
 
 
 def build(db_path: str) -> dict[str, str]:
@@ -92,6 +105,16 @@ def build(db_path: str) -> dict[str, str]:
                      "VALUES (?, ?, ?)", (name, full, generate_password_hash(pw)))
     for f in AFTER_ROLES:
         conn.executescript(open(os.path.join(APP_DIR, f)).read())
+    migrate.apply(conn)
+    for name, beds, max_guests in ROOMS:
+        conn.execute("INSERT INTO room (name, beds, max_guests) VALUES (?, ?, ?)",
+                     (name, beds, max_guests))
+    for name, listing, rooms in UNITS:
+        cur = conn.execute("INSERT INTO unit (name, airbnb_listing_name) VALUES (?, ?)",
+                           (name, listing))
+        for r in rooms:
+            conn.execute("INSERT INTO unit_room (unit_id, room_id) "
+                         "SELECT ?, id FROM room WHERE name = ?", (cur.lastrowid, r))
     for name, _, roles in USERS:
         for role in roles:
             conn.execute(
@@ -119,10 +142,12 @@ def build(db_path: str) -> dict[str, str]:
         conn.execute(
             "INSERT INTO bookings (guest_id, booking_date, check_in, check_out, "
             "suite, num_coming, confirmation_code, guest_paid, host_payout, "
-            "currency_id) VALUES (?, date('now', '-30 days'), date('now', ?), "
-            "date('now', ?), ?, ?, ?, ?, ?, ?)",
+            "currency_id, status, unit_id) VALUES (?, date('now', '-30 days'), "
+            "date('now', ?), date('now', ?), ?, ?, ?, ?, ?, ?, ?, "
+            "(SELECT id FROM unit WHERE name = ?))",
             (guest_ids[gi], f"{start:+d} days", f"{start + nights:+d} days",
-             suite, party, code, paid, payout, usd))
+             suite, party, code, paid, payout, usd,
+             "cancelled" if code in CANCELLED_CODES else "confirmed", suite))
 
     conn.executemany("INSERT INTO t_notifications (id, notification_type) VALUES (?, ?)",
                      [(1, "Guest message in a booking thread"),

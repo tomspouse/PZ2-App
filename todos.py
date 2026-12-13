@@ -20,22 +20,15 @@ CHECKIN_ROLES = {"Director", "Duty Director", "Manager", "Duty Manager",
 MESSAGE_ROLES = {"Director", "Sysadmin"}
 CHECKIN_DAYS = 7
 
-# The bookings table has no "cancelled" flag. Airbnb's cancellation email
-# ("Canceled: Reservation HMxxxx for ...") is in message, usually NOT linked
-# to the booking, so match the confirmation code inside its text.
-# Use with the bookings table aliased as b.
-BOOKING_CANCELLED = """EXISTS (
-    SELECT 1 FROM message cm
-    JOIN t_notifications cn ON cn.id = cm.t_notification_id
-    WHERE cn.notification_type = 'Cancellation'
-      AND b.confirmation_code IS NOT NULL
-      AND cm.orig_txt LIKE '%' || b.confirmation_code || '%')"""
-
-
 def _has_table(name):
     return get_db().execute(
         "SELECT 1 FROM sqlite_master WHERE type='table' AND name=?",
         (name,)).fetchone() is not None
+
+
+def _has_column(table, column):
+    return any(r["name"] == column for r in
+               get_db().execute(f"PRAGMA table_info({table})"))
 
 
 def _plural(n, word):
@@ -68,8 +61,8 @@ def auto_tasks(user, roles):
 
     if roles & CHECKIN_ROLES and _has_table("bookings"):
         until = today + timedelta(days=CHECKIN_DAYS)
-        not_cancelled = (f"AND NOT {BOOKING_CANCELLED}"
-                         if _has_table("t_notifications") else "")
+        not_cancelled = ("AND b.status <> 'cancelled'"
+                         if _has_column("bookings", "status") else "")
         rows = conn.execute(
             f"""SELECT b.check_in, b.check_out, b.suite, b.num_coming,
                       g.fullname

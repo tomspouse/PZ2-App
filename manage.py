@@ -1,8 +1,12 @@
 """Admin commands for PZ2, run from Terminal.
 
     python3 manage.py set-password <name>
+    python3 manage.py migrate
 
-Sets (or resets) a user's password. This is how a new user gets their
+migrate applies pending migrations/NNNN_*.sql to the database named by
+PZ2_DB, printing each, or "nothing to apply".
+
+set-password sets (or resets) a user's password. This is how a new user gets their
 first password: the login screen no longer lets anyone claim an account
 that has none.
 """
@@ -15,6 +19,7 @@ import sys
 from werkzeug.security import generate_password_hash
 
 import db
+import migrate
 
 MIN_PASSWORD_LENGTH = 8
 
@@ -38,7 +43,30 @@ def set_password(name: str, password: str, db_path: str = db.DB_PATH) -> None:
         conn.close()
 
 
+def run_migrate(db_path: str = db.DB_PATH) -> int:
+    """Apply pending migrations to db_path, printing each name."""
+    if not os.path.exists(db_path):
+        print(f"Database not found at {db_path}")
+        return 1
+    conn = sqlite3.connect(db_path)
+    conn.execute("PRAGMA foreign_keys = ON")
+    try:
+        names = migrate.apply(conn)
+    except sqlite3.Error as exc:
+        print(f"Migration failed, nothing recorded: {exc}")
+        return 1
+    finally:
+        conn.close()
+    for n in names:
+        print(f"applied {n}")
+    if not names:
+        print("nothing to apply")
+    return 0
+
+
 def main(argv: list[str]) -> int:
+    if len(argv) == 2 and argv[1] == "migrate":
+        return run_migrate()
     if len(argv) != 3 or argv[1] != "set-password":
         print(__doc__.strip())
         return 2

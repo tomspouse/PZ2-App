@@ -98,11 +98,8 @@ SELECT * on the users table.
 - SQLite dialect. Dates are text 'YYYY-MM-DD'; use date('now') for today.
 - This SQLite rejects outer-column references inside a subquery's ORDER BY; \
 use window functions (ROW_NUMBER() OVER ...) instead.
-- A booking is cancelled when an Airbnb message of notification_type \
-'Cancellation' contains its confirmation code: EXISTS (SELECT 1 FROM message \
-cm JOIN t_notifications cn ON cn.id = cm.t_notification_id WHERE \
-cn.notification_type = 'Cancellation' AND cm.orig_txt LIKE '%' || \
-b.confirmation_code || '%'). Leave cancelled bookings out unless asked.
+- A booking is cancelled when bookings.status = 'cancelled' (the other value \
+is 'confirmed'). Leave cancelled bookings out unless asked.
 - If asked to change data (delete, update, add), say plainly that this \
 screen can only look at data, and write a SELECT that shows the rows \
 concerned. Don't point to other screens or tools — you don't know what the \

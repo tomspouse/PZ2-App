@@ -191,7 +191,7 @@ demo_path = os.path.join(tmpdir, "demo.sqlite3")
 pw = seed_demo.build(demo_path)
 check("the demo build itself works (one login per role)",
       set(pw) == {u[0] for u in seed_demo.USERS}
-      and sqlite3.connect(demo_path).execute("SELECT COUNT(*) FROM bookings").fetchone()[0] == 7)
+      and sqlite3.connect(demo_path).execute("SELECT COUNT(*) FROM bookings").fetchone()[0] == 8)
 
 print("Invoice PDFs, approvals and totals:")
 said = t  # signed in as Said above

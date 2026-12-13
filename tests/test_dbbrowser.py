@@ -26,24 +26,9 @@ conn.executescript(open("migration_phase3.sql").read())
 conn.executescript(open("migration_phase3b.sql").read())
 
 # The RMS tables live in the real DB but not in schema_for_tests.sql;
-# minimal copies of their real shape, enough for the browser and reports.
-conn.executescript("""
-CREATE TABLE IF NOT EXISTS t_notifications (id INTEGER PRIMARY KEY,
-  notification_type TEXT NOT NULL UNIQUE, example_subject TEXT, current_msg_cat TEXT);
-CREATE TABLE IF NOT EXISTS msg_cat (id INTEGER PRIMARY KEY AUTOINCREMENT,
-  name TEXT NOT NULL UNIQUE, description TEXT NOT NULL);
-CREATE TABLE IF NOT EXISTS bookings (id INTEGER PRIMARY KEY AUTOINCREMENT,
-  guest_id INTEGER REFERENCES guest(id), booking_date TEXT, num_coming INTEGER,
-  check_in TEXT, check_out TEXT, suite TEXT, airbnb_booking_ref TEXT,
-  guest_paid INTEGER, earnings TEXT, host_payout INTEGER, date_pmt_sent TEXT,
-  currency_id INTEGER REFERENCES currency(id), confirmation_code TEXT, date_pmt_rx TEXT);
-CREATE TABLE IF NOT EXISTS message (id INTEGER PRIMARY KEY AUTOINCREMENT,
-  date TEXT NOT NULL DEFAULT (date('now')), guest_id INTEGER REFERENCES guest(id),
-  direction TEXT NOT NULL CHECK (direction IN ('IN','OUT')),
-  booking_id INTEGER REFERENCES bookings(id), msg_cat_id INTEGER REFERENCES msg_cat(id),
-  orig_txt TEXT, eng_txt TEXT, gmail_thread_id TEXT,
-  t_notification_id INTEGER REFERENCES t_notifications(id));
-""")
+# migration 0001 creates them (and bookings.status) here.
+import migrate  # noqa: E402
+migrate.apply(conn)
 conn.executemany("INSERT INTO t_notifications (id, notification_type) VALUES (?, ?)",
                  [(1, "Guest message in a booking thread"), (11, "Cancellation")])
 conn.execute("INSERT INTO msg_cat (id, name, description) VALUES (1, 'Action required', 'x')")
@@ -55,6 +40,7 @@ conn.executemany(
     [(1, 10, "+2 days", "+5 days", "Ndovu", 2, "HMKEEP0001", 400, 340),
      (2, 11, "+3 days", "+4 days", "Klipspringer", 1, "HMGONE0002", 100, 85),
      (3, 10, "-90 days", "-85 days", "Ndovu", 2, "HMPAST0003", 500, 425)])
+conn.execute("UPDATE bookings SET status='cancelled' WHERE confirmation_code='HMGONE0002'")
 LONG = "RE: Reservation for Pumzika-tu | " + "Habari! " * 40 + "THE-VERY-END"
 conn.execute("INSERT INTO message (guest_id, direction, booking_id, msg_cat_id, orig_txt, "
              "t_notification_id) VALUES (10, 'IN', 1, 1, ?, 1)", (LONG,))

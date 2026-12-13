@@ -19,7 +19,6 @@ from flask import (
 import db
 import nl2sql
 from auth import current_user, roles_for, roles_required
-from todos import BOOKING_CANCELLED
 
 bp = Blueprint("dbbrowser", __name__, url_prefix="/db")
 
@@ -250,7 +249,7 @@ QUERIES = {
             FROM bookings b
             LEFT JOIN guest g ON g.id = b.guest_id
             LEFT JOIN currency c ON c.id = b.currency_id
-            WHERE b.check_in >= date('now') AND NOT {BOOKING_CANCELLED}
+            WHERE b.check_in >= date('now') AND b.status <> 'cancelled'
             ORDER BY b.check_in, b.suite""",
         "numeric": {"Nights", "Party", "Guest paid", "Host payout"},
     },
@@ -281,7 +280,7 @@ QUERIES = {
                      || CAST(julianday(b.check_out) - julianday(b.check_in)
                              AS INTEGER) || ' nights to ' || b.check_out
                      || ', party of ' || COALESCE(b.num_coming, '?')
-                     || CASE WHEN {BOOKING_CANCELLED}
+                     || CASE WHEN b.status = 'cancelled'
                              THEN ' — CANCELLED' ELSE '' END AS "Details"
             FROM bookings b WHERE b.guest_id = :guest_id
             UNION ALL

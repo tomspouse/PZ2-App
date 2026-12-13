@@ -63,3 +63,10 @@ through `auth.roles_required`.
 ## Configuration reference
 
 <!-- Roles, profiles, and the files that hold them. -->
+
+## Data model
+
+- **Rooms and units.** `room` is a physical room. `unit` is what a guest books: one room, a pair let together, or the whole house. `unit_room(unit_id, room_id)` maps each unit to its rooms, so a pair unit and a single share a room and occupancy is computed per room, never per unit. `unit.airbnb_listing_name` is how an Airbnb email finds its unit; `bookings.unit_id` is NULL when none matches.
+- **One cancellation rule.** `bookings.status` ('confirmed' | 'cancelled') is the only cancellation rule; the home task list, the /db reports and the English-to-SQL prompt all read it. `bookings.state_at` is when the event that set the state occurred.
+- **Ingest columns.** `message.source_msg_id` (unique), `channel`, `raw_source`, `parse_state`; `bookings.source`; `ingest_run` records each import run.
+- **Migrations.** `migrations/NNNN_name.sql`, applied in name order by `migrate.apply` (`python3 manage.py migrate` for a real DB). Each file runs as one script `BEGIN; <file>; INSERT INTO schema_migrations ...; COMMIT;`, so the change and its ledger row commit together or not at all; files carry no BEGIN/COMMIT of their own and are never edited once applied. `migration_phase*.sql` are John's historical record and stay untouched. `schema_for_tests.sql` is the base schema; suites needing the RMS tables call `migrate.apply` after loading it.
