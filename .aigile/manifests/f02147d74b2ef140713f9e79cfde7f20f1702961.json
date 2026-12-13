@@ -1,0 +1,378 @@
+{
+  "schema_version": "1.16.0",
+  "aigile_version": "16.25",
+  "canonical_pin": "unpinned",
+  "canonical_install": {
+    "mode": "develop",
+    "version": "16.25",
+    "source_commit": "0481e9b570c151a04263be01f16d2ac489d2047d",
+    "dirty": 1
+  },
+  "managed_block_sha256": "ac1f0b9f38e0e7e7211b7bd409f11e9fd2abbb87c7b00634a3e7f35b0b7c1c69",
+  "managed_block_state": "present",
+  "model_config": {
+    "wanted": "claude-codex-opencode",
+    "wanted_source": "methodology",
+    "enforcement": null,
+    "ran": "claude-codex-opencode",
+    "status": "preferred",
+    "grade": "aligned",
+    "grade_reason": "",
+    "reason": "claude-codex-opencode runs as wanted",
+    "missing": []
+  },
+  "burst_sha": "f02147d74b2ef140713f9e79cfde7f20f1702961",
+  "project_slug": "PZ2IMS(Pumzika-Tu)-Tomsfork",
+  "burst_label": null,
+  "orchestrator": {
+    "name": "Tom Spouse",
+    "email": "tom.spouse@prospect33.com"
+  },
+  "status": "in-flight",
+  "started_at": "2026-12-13T00:19:36Z",
+  "finalised_at": null,
+  "primary_usage": null,
+  "phases": [
+    {
+      "name": "Producing",
+      "entered_at": "2026-12-13T02:36:12Z",
+      "canonical_install": {
+        "mode": "develop",
+        "version": "16.25",
+        "source_commit": "0481e9b570c151a04263be01f16d2ac489d2047d",
+        "dirty": 1
+      },
+      "managed_block_sha256": "ac1f0b9f38e0e7e7211b7bd409f11e9fd2abbb87c7b00634a3e7f35b0b7c1c69",
+      "managed_block_state": "present"
+    },
+    {
+      "name": "Probing",
+      "entered_at": "2026-12-13T02:48:48Z",
+      "canonical_install": {
+        "mode": "develop",
+        "version": "16.25",
+        "source_commit": "0481e9b570c151a04263be01f16d2ac489d2047d",
+        "dirty": 1
+      },
+      "managed_block_sha256": "ac1f0b9f38e0e7e7211b7bd409f11e9fd2abbb87c7b00634a3e7f35b0b7c1c69",
+      "managed_block_state": "present"
+    }
+  ],
+  "streams": [
+    {
+      "name": "schema",
+      "status": "done",
+      "builder": "claude_native",
+      "builder_family": "anthropic",
+      "builder_model": "claude-sonnet-5-5",
+      "executor": "builder",
+      "executor_rationale": "Work class: implement (builder)",
+      "work_class": "implement",
+      "rung": "builder"
+    },
+    {
+      "name": "ingest",
+      "status": "done",
+      "builder": "claude_native",
+      "builder_family": "anthropic",
+      "builder_model": "claude-sonnet-5-5",
+      "executor": "builder",
+      "executor_rationale": "Work class: implement (builder)",
+      "work_class": "implement",
+      "rung": "builder"
+    },
+    {
+      "name": "board",
+      "status": "done",
+      "builder": "claude_native",
+      "builder_family": "anthropic",
+      "builder_model": "claude-sonnet-5-5",
+      "executor": "builder",
+      "executor_rationale": "Work class: implement (builder)",
+      "work_class": "implement",
+      "rung": "builder"
+    }
+  ],
+  "stream_dependency_edges": [],
+  "builder_declarations": [
+    {
+      "declaration_id": "builder-000001",
+      "sequence": 1,
+      "recorded_at": "2026-12-13T02:36:19Z",
+      "burst_sha": "f02147d74b2ef140713f9e79cfde7f20f1702961",
+      "profile_id": "claude-codex-opencode",
+      "profile_digest": "d6e581953d4230e7b0619eb2eba43ad9bd3c71ecaa96690e8504449de4fd0c12",
+      "route_token": "a60e129b30b8979ff95e451f5c028b1b23a7915a06a1c98f7998e68e1961cf87",
+      "route_token_digest": "4d90b340001f1111b1771779786b2e18af16dde8be7b76d56941294e7ef0378b",
+      "seat": "builder",
+      "requested_capability": "build",
+      "model_record_id": "claude_native",
+      "family": "anthropic",
+      "access_method": "claude-cli",
+      "model": "opus",
+      "provider_id": "claude",
+      "authority_class": "builder",
+      "executor": "builder"
+    }
+  ],
+  "builder_terminal_invocations": [
+    {
+      "sequence": 2,
+      "recorded_at": "2026-12-13T02:53:43Z",
+      "declaration_id": "builder-000001",
+      "attempt": 1,
+      "outcome": "success",
+      "burst_sha": "f02147d74b2ef140713f9e79cfde7f20f1702961",
+      "profile_id": "claude-codex-opencode",
+      "profile_digest": "d6e581953d4230e7b0619eb2eba43ad9bd3c71ecaa96690e8504449de4fd0c12",
+      "route_token": "a60e129b30b8979ff95e451f5c028b1b23a7915a06a1c98f7998e68e1961cf87",
+      "route_token_digest": "4d90b340001f1111b1771779786b2e18af16dde8be7b76d56941294e7ef0378b",
+      "seat": "builder",
+      "model_record_id": "claude_native",
+      "family": "anthropic",
+      "access_method": "claude-cli",
+      "model": "opus",
+      "provider_id": "claude",
+      "authority_class": "builder"
+    }
+  ],
+  "governance_invocations": [
+    {
+      "sequence": 3,
+      "recorded_at": "2026-12-13T02:53:44Z",
+      "attempt": 1,
+      "outcome": "success",
+      "required_at_dispatch": true,
+      "burst_sha": "f02147d74b2ef140713f9e79cfde7f20f1702961",
+      "profile_id": "claude-codex-opencode",
+      "profile_digest": "d6e581953d4230e7b0619eb2eba43ad9bd3c71ecaa96690e8504449de4fd0c12",
+      "route_token": "03c4ff2e167bf74ccf7ac9c39301fcbf6db94b5c0d5a8e25eb279af67145030a",
+      "route_token_digest": "b0f8482fa187bc3fd0ceeca7d996888f7313778da237b5029fe0b9731f4350e9",
+      "seat": "reviewer",
+      "model_record_id": "codex_native",
+      "family": "openai",
+      "access_method": "codex-cli",
+      "model": "gpt-6.1-sol",
+      "provider_id": "codex",
+      "authority_class": "builder",
+      "stage": "build",
+      "critique_path": "AIGILE_PLAN/current/build_round_1/reviewer.md",
+      "critique_sha256": "3600056452fb8f6b98c23187f3e6736d30e21e8876b72a1e0f5ff6e4ceb0d5f2",
+      "critique_bytes": 8982,
+      "family_source": "detected"
+    }
+  ],
+  "ship_fallback_authorizations": [],
+  "archive_locator": null,
+  "archive_receipts": [],
+  "refreezes": [],
+  "reviews": {
+    "openai": [
+      {
+        "recorded_at": "2026-12-13T02:53:49Z",
+        "stage": "build",
+        "summary": "build review",
+        "reviewed_head": "462cce5a50274e7c82f1d0b5a0e57fb2ca04f70a",
+        "findings_count": 8,
+        "reviewer_family": "openai",
+        "reviewer_model": "gpt-6.1-sol",
+        "reviewer_family_source": "resolver",
+        "governance_sequence": 3,
+        "governance_route_token_digest": "b0f8482fa187bc3fd0ceeca7d996888f7313778da237b5029fe0b9731f4350e9",
+        "burst_sha": "f02147d74b2ef140713f9e79cfde7f20f1702961",
+        "critique_path": "AIGILE_PLAN/current/build_round_1/reviewer.md",
+        "critique_sha256": "3600056452fb8f6b98c23187f3e6736d30e21e8876b72a1e0f5ff6e4ceb0d5f2",
+        "critique_bytes": 8982,
+        "round": 1
+      }
+    ]
+  },
+  "contributors": [],
+  "diff_stat": null,
+  "token_economics": null,
+  "test_economics": null,
+  "seat_usage": [
+    {
+      "seat": "Reviewer",
+      "provider": "openai",
+      "model": "gpt-6.1-sol@high",
+      "session_id": "01a26d4d-989a-7302-9cfe-5045980d0968",
+      "turn_id": "1",
+      "tokens": {
+        "input": 69983,
+        "output": 8193,
+        "cache_read": 229888,
+        "cache_write": 0
+      },
+      "cost": null,
+      "coverage": "observed",
+      "unavailable_cause": null,
+      "recorded_at": "2026-12-13T02:52:08Z",
+      "dispatch_id": "2f6f2f2b-59c4-4c93-812e-0a88445aa0ad",
+      "recorder": "a4e23b57df244846b4bfa48c01ad3ed1",
+      "stream": "unattributed",
+      "caps": {
+        "tool_calls": 20,
+        "turns": 2
+      },
+      "observed": {
+        "tool_calls": 3,
+        "turns": 1
+      },
+      "capped": false,
+      "requests": [
+        {
+          "context": 70865,
+          "tokens": {
+            "input": 63697,
+            "output": 641,
+            "cache_read": 7168,
+            "cache_write": 0
+          }
+        },
+        {
+          "context": 73914,
+          "tokens": {
+            "input": 2618,
+            "output": 1360,
+            "cache_read": 71296,
+            "cache_write": 0
+          }
+        },
+        {
+          "context": 75539,
+          "tokens": {
+            "input": 403,
+            "output": 912,
+            "cache_read": 75136,
+            "cache_write": 0
+          }
+        },
+        {
+          "context": 79553,
+          "tokens": {
+            "input": 3265,
+            "output": 5280,
+            "cache_read": 76288,
+            "cache_write": 0
+          }
+        }
+      ]
+    }
+  ],
+  "reviewer_family": "openai",
+  "finding_dispositions": [
+    {
+      "finding": "M1",
+      "round": 1,
+      "severity": "Material",
+      "disposition": "act",
+      "scorer": "reviewer",
+      "evidence": "cf2d989",
+      "trigger": null,
+      "backlog": null,
+      "reason": null,
+      "family": "openai",
+      "stage": "build",
+      "recorded_at": "2026-12-13T02:59:09Z"
+    },
+    {
+      "finding": "M2",
+      "round": 1,
+      "severity": "Material",
+      "disposition": "act",
+      "scorer": "reviewer",
+      "evidence": "cf2d989",
+      "trigger": null,
+      "backlog": null,
+      "reason": null,
+      "family": "openai",
+      "stage": "build",
+      "recorded_at": "2026-12-13T02:59:09Z"
+    },
+    {
+      "finding": "M3",
+      "round": 1,
+      "severity": "Material",
+      "disposition": "act",
+      "scorer": "reviewer",
+      "evidence": "cf2d989",
+      "trigger": null,
+      "backlog": null,
+      "reason": null,
+      "family": "openai",
+      "stage": "build",
+      "recorded_at": "2026-12-13T02:59:09Z"
+    },
+    {
+      "finding": "M4",
+      "round": 1,
+      "severity": "Material",
+      "disposition": "act",
+      "scorer": "reviewer",
+      "evidence": "cf2d989",
+      "trigger": null,
+      "backlog": null,
+      "reason": null,
+      "family": "openai",
+      "stage": "build",
+      "recorded_at": "2026-12-13T02:59:10Z"
+    },
+    {
+      "finding": "M5",
+      "round": 1,
+      "severity": "Material",
+      "disposition": "act",
+      "scorer": "reviewer",
+      "evidence": "cf2d989",
+      "trigger": null,
+      "backlog": null,
+      "reason": null,
+      "family": "openai",
+      "stage": "build",
+      "recorded_at": "2026-12-13T02:59:10Z"
+    },
+    {
+      "finding": "M6",
+      "round": 1,
+      "severity": "Material",
+      "disposition": "act",
+      "scorer": "reviewer",
+      "evidence": "cf2d989",
+      "trigger": null,
+      "backlog": null,
+      "reason": null,
+      "family": "openai",
+      "stage": "build",
+      "recorded_at": "2026-12-13T02:59:10Z"
+    },
+    {
+      "finding": "M7",
+      "round": 1,
+      "severity": "Minor",
+      "disposition": "act",
+      "scorer": "reviewer",
+      "evidence": "cf2d989",
+      "trigger": null,
+      "backlog": null,
+      "reason": null,
+      "family": "openai",
+      "stage": "build",
+      "recorded_at": "2026-12-13T02:59:10Z"
+    },
+    {
+      "finding": "M8",
+      "round": 1,
+      "severity": "Minor",
+      "disposition": "act",
+      "scorer": "reviewer",
+      "evidence": "cf2d989",
+      "trigger": null,
+      "backlog": null,
+      "reason": null,
+      "family": "openai",
+      "stage": "build",
+      "recorded_at": "2026-12-13T02:59:10Z"
+    }
+  ]
+}

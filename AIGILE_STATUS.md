@@ -4,11 +4,11 @@ The "where are we right now" index. Thin by design. Plan content lives in `AIGIL
 
 ## Current state
 
-**Phase:** Planning
-**Active burst:** None
-**Burst base:** None
+**Phase:** Probing
+**Active burst:** email-ingestion
+**Burst base:** f02147d74b2ef140713f9e79cfde7f20f1702961
 **Plan reference:** AIGILE_PLAN/current/round_1/plan.md
-**Next action:** Planning in progress: /ag-plan
+**Next action:** Probing email-ingestion: tests, review, steer
 **Last updated:** 2026-12-12
 
 <!-- Next action is the forward pointer for resume-on-/clear. Every phase  -->
@@ -40,7 +40,6 @@ The "where are we right now" index. Thin by design. Plan content lives in `AIGIL
 <!-- when an in-session rescue thread may already exist. See AIGILE_RULES  -->
 <!-- ### Codex invocation for the full rule.                               -->
 
-**Burst base accepted dirty:** yes - uncommitted planning artefacts only; committed at Step 7.5
 **Planning started:** 2026-12-13T00:19:36Z
 ## Active streams
 
