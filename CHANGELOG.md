@@ -1,5 +1,23 @@
 # PZ2 IMS — Changelog
 
+## 2026-12-13 - Claude Code (for Tom, fork) - Airbnb mail intake, rooms, kitchen wallboard
+
+- Schema changes now ship as numbered migrations (`migrations/NNNN_name.sql`,
+  `python3 manage.py migrate`); each applies atomically with its ledger row.
+  0001 adds rooms, units (single room, pair, whole house), booking status,
+  source and unit, and message fields for intake; 0002 adds the Wallboard role.
+  `schema_demo_rms.sql` is gone (its tables are in 0001).
+- One cancellation rule: `bookings.status`. Home, /db and Ask in English read
+  it; 0001 backfills it from the old message-text match.
+- `python -m ingest` reads Airbnb emails from a Gmail mailbox (IMAP, app
+  password, read-only): fetch, watch, import, reprocess, calibrate. Bookings
+  reach the same state whatever order emails arrive in; only the confirmation
+  code identifies a booking.
+- `/board`: kitchen wallboard (Wallboard role, 90-day kiosk login): arrivals,
+  departures, room occupancy, unassigned bookings, stale-mail warning.
+- `/mail-import`: intake runs, unfiled emails, Fetch now. The guest Messages
+  window shows stored messages.
+
 ## 2026-12-12 — Claude Code (for Tom, fork) — security patch and local demo
 
 - Forged-form protection: every POST needs the session's CSRF token
