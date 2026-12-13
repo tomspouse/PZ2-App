@@ -1,0 +1,10 @@
+From: Airbnb <automated@airbnb.com>
+To: bookings@pumzika.example
+Subject: Payout sent: KES 44,200.00 for reservation HMTEST0001
+Date: Thu, 17 Dec 2026 06:00:00 +0300
+Message-ID: <fx-14@fixture.invalid>
+MIME-Version: 1.0
+Content-Type: text/plain; charset=utf-8
+
+We sent your payout for reservation HMTEST0001.
+Payout: KES 44,200.00

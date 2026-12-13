@@ -1,0 +1,16 @@
+From: Airbnb <automated@airbnb.com>
+To: bookings@pumzika.example
+Subject: Reservation confirmed - Amina Test arrives Jan 10
+Date: Mon, 14 Dec 2026 09:00:00 +0300
+Message-ID: <fx-01@fixture.invalid>
+MIME-Version: 1.0
+Content-Type: text/plain; charset=utf-8
+
+Confirmation code: HMTEST0001
+Guest: Amina Test
+Listing: Pumzika-Tu - Ndovu suite
+Check-in: Jan 10, 2027
+Check-out: Jan 14, 2027
+Number of guests: 2
+Total (guest paid): KES 52,000.00
+Host payout: KES 44,200.00

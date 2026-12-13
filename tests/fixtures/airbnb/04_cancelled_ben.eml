@@ -1,0 +1,10 @@
+From: Airbnb <automated@airbnb.com>
+To: bookings@pumzika.example
+Subject: Canceled: Reservation HMTEST0002 for Pumzika-Tu - Klipspringer suite, Feb 3 - 6, 2027
+Date: Fri, 18 Dec 2026 12:00:00 +0300
+Message-ID: <fx-04@fixture.invalid>
+MIME-Version: 1.0
+Content-Type: text/plain; charset=utf-8
+
+Guest: Ben Sample
+The reservation HMTEST0002 has been canceled.

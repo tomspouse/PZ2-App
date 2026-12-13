@@ -30,6 +30,31 @@ Then open http://127.0.0.1:5001. The demo logins (one per role) are in
 
 On a server, run it with gunicorn: `gunicorn wsgi:app`.
 
+## Mail intake
+
+Airbnb bookings, cancellations and guest messages are read from a dedicated
+Gmail mailbox (needs 2-Step Verification and a Gmail app password). The
+mailbox is read-only to us: nothing is flagged, moved or deleted.
+
+| Variable | Default | What it does |
+|---|---|---|
+| `PZ2_MAIL_USER` / `PZ2_MAIL_PASSWORD` | unset | Mailbox login (app password); unset means intake is off |
+| `PZ2_MAIL_HOST` | `imap.gmail.com` | IMAP server |
+| `PZ2_MAIL_FOLDER` | `INBOX` | Folder to read |
+| `PZ2_MAIL_EVERY` | `300` | Seconds between watcher polls |
+
+```bash
+python3 -m ingest fetch                    # read the mailbox once
+python3 -m ingest watch                    # poll forever (also a launch.json entry)
+python3 -m ingest import <dir> [--dry-run] # a folder of .eml files
+python3 -m ingest reprocess [--all]        # re-parse stored mail after a parser fix
+python3 -m ingest calibrate <dir>          # counts and masked subject shapes only
+```
+
+Use `PZ2_DB` to pick the database; run `python3 manage.py migrate` first.
+`fetch` exits 2 when mail settings are unset and 1 when the run recorded an
+error. The tests use only synthetic mail in `tests/fixtures/airbnb/`.
+
 ## Users and passwords
 
 Nobody can set their own first password from the login screen. The

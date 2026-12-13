@@ -1,0 +1,16 @@
+From: Airbnb <automated@airbnb.com>
+To: bookings@pumzika.example
+Subject: Reservation confirmed - Ben Sample arrives Feb 3
+Date: Sun, 20 Dec 2026 12:00:00 +0300
+Message-ID: <fx-05@fixture.invalid>
+MIME-Version: 1.0
+Content-Type: text/plain; charset=utf-8
+
+Confirmation code: HMTEST0002
+Guest: Ben Sample
+Listing: Pumzika-Tu - Klipspringer suite
+Check-in: Feb 3, 2027
+Check-out: Feb 6, 2027
+Number of guests: 1
+Total (guest paid): KES 33,000.00
+Host payout: KES 28,000.00

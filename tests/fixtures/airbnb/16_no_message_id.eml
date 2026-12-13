@@ -1,0 +1,15 @@
+From: Airbnb <automated@airbnb.com>
+To: bookings@pumzika.example
+Subject: Reservation confirmed - Fay Test arrives May 2
+Date: Thu, 17 Dec 2026 08:00:00 +0300
+MIME-Version: 1.0
+Content-Type: text/plain; charset=utf-8
+
+Confirmation code: HMTEST0006
+Guest: Fay Test
+Listing: Pumzika-Tu - Ndovu suite
+Check-in: May 2, 2027
+Check-out: May 5, 2027
+Number of guests: 2
+Total (guest paid): KES 39,000.00
+Host payout: KES 33,150.00

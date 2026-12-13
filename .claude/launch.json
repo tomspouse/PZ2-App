@@ -4,9 +4,25 @@
     {
       "name": "pz2-demo-5001",
       "runtimeExecutable": "/Users/toms/dev/PZ2/.venv/bin/python",
-      "runtimeArgs": ["app.py"],
-      "env": {"PZ2_DB": "data/pz2_demo.sqlite3"},
+      "runtimeArgs": [
+        "app.py"
+      ],
+      "env": {
+        "PZ2_DB": "data/pz2_demo.sqlite3"
+      },
       "port": 5001
+    },
+    {
+      "name": "pz2-mail-watch",
+      "runtimeExecutable": "/Users/toms/dev/PZ2/.venv/bin/python",
+      "runtimeArgs": [
+        "-m",
+        "ingest",
+        "watch"
+      ],
+      "env": {
+        "PZ2_DB": "data/pz2_demo.sqlite3"
+      }
     }
   ]
 }

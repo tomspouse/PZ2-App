@@ -1,0 +1,16 @@
+From: Not Airbnb <deals@example.com>
+To: bookings@pumzika.example
+Subject: Reservation confirmed - Spam Test arrives Jan 1
+Date: Thu, 17 Dec 2026 07:00:00 +0300
+Message-ID: <fx-15@fixture.invalid>
+MIME-Version: 1.0
+Content-Type: text/plain; charset=utf-8
+
+Confirmation code: HMTEST0099
+Guest: Spam Test
+Listing: Pumzika-Tu - Ndovu suite
+Check-in: Jan 1, 2027
+Check-out: Jan 2, 2027
+Number of guests: 1
+Total (guest paid): KES 1.00
+Host payout: KES 1.00
