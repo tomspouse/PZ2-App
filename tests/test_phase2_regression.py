@@ -75,6 +75,22 @@ CREATE TABLE guest (
   created_at TEXT NOT NULL DEFAULT (datetime('now')),
   kra_pin TEXT
 );
+CREATE TABLE message (
+  id INTEGER PRIMARY KEY AUTOINCREMENT,
+  date TEXT NOT NULL DEFAULT (date('now')),
+  guest_id INTEGER REFERENCES guest(id),
+  direction TEXT NOT NULL CHECK (direction IN ('IN','OUT')),
+  booking_id INTEGER,
+  msg_cat_id INTEGER,
+  orig_txt TEXT,
+  eng_txt TEXT,
+  gmail_thread_id TEXT,
+  t_notification_id INTEGER,
+  source_msg_id TEXT,
+  channel TEXT DEFAULT 'email' CHECK (channel IN ('email','chat','manual')),
+  raw_source BLOB,
+  parse_state TEXT CHECK (parse_state IN ('linked','unresolved','unrecognised'))
+);
 CREATE TABLE invoice (
   id INTEGER PRIMARY KEY AUTOINCREMENT,
   number INTEGER UNIQUE,
@@ -250,6 +266,14 @@ check("Invs window totals the invoice", b"13,000" in r.data)
 check("draft invoice shown as (draft)", b"(draft)" in r.data)
 r = client.get("/guests/10/messages")
 check("Msgs window explains no messages yet", b"No messages recorded" in r.data)
+conn = sqlite3.connect(db_path)
+conn.execute("INSERT INTO message (guest_id, direction, orig_txt) "
+             "VALUES (10, 'IN', 'Hello from Erika | Is breakfast included?')")
+conn.commit()
+conn.close()
+r = client.get("/guests/10/messages")
+check("Msgs window lists a stored message",
+      b"Hello from Erika" in r.data and b"No messages recorded" not in r.data)
 conn = sqlite3.connect(db_path)
 tom_id = conn.execute("SELECT id FROM guest WHERE email='tom@example.com'").fetchone()[0]
 conn.close()

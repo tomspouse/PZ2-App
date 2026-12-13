@@ -29,9 +29,25 @@
 
 {% elif kind == 'messages' %}
 <h1>Messages — {{ guest['fullname'] }}</h1>
+{% if rows %}
+<div class="tablewrap">
+<table class="table">
+  <thead><tr><th>Date</th><th>Direction</th><th>Channel</th><th>Message</th></tr></thead>
+  <tbody>
+    {% for r in rows %}
+    <tr>
+      <td>{{ r['date'] }}</td>
+      <td>{{ r['direction'] }}</td>
+      <td>{{ r['channel'] or '' }}</td>
+      <td class="prewrap">{{ r['orig_txt'] or '' }}</td>
+    </tr>
+    {% endfor %}
+  </tbody>
+</table>
+</div>
+{% else %}
 <p class="lede">No messages recorded for this guest.</p>
-<p class="hint">Email history will appear here once guest-linked messages
-   are added in a later phase.</p>
+{% endif %}
 
 {% else %}
 <h1>Notes — {{ guest['fullname'] }}</h1>

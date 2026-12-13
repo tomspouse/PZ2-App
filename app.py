@@ -8,6 +8,7 @@ Start with:   python3 app.py     then browse to http://localhost:5001
 
 import os
 import secrets
+from datetime import timedelta
 
 from flask import (
     Flask, flash, redirect, render_template, request, session, url_for
@@ -15,11 +16,13 @@ from flask import (
 from werkzeug.security import check_password_hash, generate_password_hash
 
 import auth
+import board
 import db
 import security
 import dbbrowser
 import guests
 import invoices
+import mail_import
 import pricelist
 import todos
 
@@ -28,6 +31,7 @@ INSTANCE_DIR = os.path.join(APP_DIR, "instance")
 SECRET_FILE = os.path.join(INSTANCE_DIR, "secret_key")
 
 MIN_PASSWORD_LENGTH = 8
+WALLBOARD_SESSION = timedelta(days=90)
 
 
 def _load_secret_key():
@@ -51,6 +55,8 @@ app.config.update(
     SESSION_COOKIE_HTTPONLY=True,
     SESSION_COOKIE_SAMESITE="Lax",
     SESSION_COOKIE_SECURE=os.environ.get("PZ2_SECURE_COOKIES") == "1",
+    # Only sessions marked permanent use this: the kitchen kiosk's (below).
+    PERMANENT_SESSION_LIFETIME=WALLBOARD_SESSION,
 )
 security.init_app(app)
 db.init_app(app)
@@ -59,6 +65,8 @@ app.register_blueprint(pricelist.bp)
 app.register_blueprint(invoices.bp)
 app.register_blueprint(dbbrowser.bp)
 app.register_blueprint(todos.bp)
+app.register_blueprint(board.bp)
+app.register_blueprint(mail_import.bp)
 
 # ---------------------------------------------------------------------------
 # App sections, shown as the menu bar on every page (base.html). Sections
@@ -109,6 +117,13 @@ SECTIONS = [
         "endpoint": "dbbrowser.overview",
     },
     {
+        "title": "Mail import",
+        "menu": "Mail import",
+        "blurb": "Airbnb emails read from the mailbox, and what could not be filed.",
+        "roles": {"Director", "Sysadmin"},
+        "endpoint": "mail_import.status",
+    },
+    {
         "title": "User admin",
         "blurb": "Manage users, roles and passwords.",
         "roles": {"Sysadmin", "Director"},
@@ -142,6 +157,10 @@ def login():
             security.login_throttle.clear(name, addr)
             session.clear()
             session["user_id"] = user["id"]
+            if set(auth.roles_for(user["id"])) == {"Wallboard"}:
+                # The kitchen screen signs in once and stays signed in.
+                session.permanent = True
+                return redirect(url_for("board.show"))
             return redirect(url_for("home"))
         else:
             security.login_throttle.record_failure(name, addr)

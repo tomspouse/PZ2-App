@@ -1,0 +1,98 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta http-equiv="refresh" content="60">
+  <title>Pumzika-Tu board</title>
+  <style>
+    html { font-size: 22px; }
+    body { margin: 0; padding: 1rem 1.5rem; background: #101418; color: #f2f2f2;
+           font-family: system-ui, sans-serif; }
+    header { display: flex; justify-content: space-between; align-items: baseline;
+             border-bottom: 2px solid #38424c; padding-bottom: .4rem; }
+    h1 { margin: 0; font-size: 2rem; }
+    h2 { margin: 0 0 .4rem; font-size: 1.1rem; text-transform: uppercase;
+         letter-spacing: .08em; color: #8fb8de; }
+    .stamp { color: #aab4be; font-size: 1rem; }
+    .warn { background: #7a1f1f; color: #fff; padding: .5rem .9rem; margin: .8rem 0;
+            border-radius: .3rem; font-weight: 700; }
+    .grid { display: grid; grid-template-columns: 1fr 1fr; gap: 1rem; margin-top: 1rem; }
+    section { background: #1a2027; border-radius: .4rem; padding: .7rem 1rem; }
+    .wide { grid-column: 1 / -1; }
+    ul { list-style: none; margin: 0; padding: 0; }
+    li { padding: .2rem 0; font-size: 1.3rem; }
+    .meta { color: #aab4be; font-size: .95rem; }
+    .none { color: #6f7a85; }
+    .rooms { display: grid; grid-template-columns: repeat(auto-fill, minmax(15rem, 1fr));
+             gap: .6rem; }
+    .room { background: #232b33; border-radius: .3rem; padding: .5rem .8rem; }
+    .room.occupied { border-left: .35rem solid #4cae6d; }
+    .room.empty { border-left: .35rem solid #4a535c; }
+    .room b { display: block; font-size: 1.2rem; }
+    .unassigned { background: #3b2a12; }
+  </style>
+</head>
+<body>
+  <header>
+    <h1>{{ weekday }} {{ today }}</h1>
+    <span class="stamp">Updated {{ rendered_at }}</span>
+  </header>
+
+  {% if stale %}
+  <div class="warn">{% if stale == 'never' %}Mail not checked yet{% else %}Mail not checked since {{ stale }}{% endif %}</div>
+  {% endif %}
+
+  <div class="grid">
+    <section>
+      <h2>Arrivals today</h2>
+      <ul>
+      {% for b in arrivals %}
+        <li>{{ b.fullname or 'Guest' }} <span class="meta">{{ b.unit_name or 'no room yet' }}{% if b.num_coming %} - {{ b.num_coming }} guest{{ '' if b.num_coming == 1 else 's' }}{% endif %}, to {{ b.check_out }}</span></li>
+      {% else %}<li class="none">None</li>{% endfor %}
+      </ul>
+    </section>
+    <section>
+      <h2>Departures today</h2>
+      <ul>
+      {% for b in departures %}
+        <li>{{ b.fullname or 'Guest' }} <span class="meta">{{ b.unit_name or 'no room' }}</span></li>
+      {% else %}<li class="none">None</li>{% endfor %}
+      </ul>
+    </section>
+
+    <section class="wide">
+      <h2>Rooms</h2>
+      <div class="rooms">
+      {% for r in rooms %}
+        <div class="room {{ 'occupied' if r.guests else 'empty' }}">
+          <b>{{ r.name }}</b>
+          {% for g in r.guests %}
+            <div>{{ g.fullname or 'Guest' }}</div>
+            <div class="meta">{{ g.check_in }} to {{ g.check_out }}</div>
+          {% else %}<div class="none">Free</div>{% endfor %}
+        </div>
+      {% endfor %}
+      </div>
+    </section>
+
+    <section class="wide{{ ' unassigned' if unassigned }}">
+      <h2>Unassigned - no room yet</h2>
+      <ul>
+      {% for b in unassigned %}
+        <li>{{ b.fullname or 'Guest' }} <span class="meta">{{ b.check_in }} to {{ b.check_out }}</span></li>
+      {% else %}<li class="none">None</li>{% endfor %}
+      </ul>
+    </section>
+
+    <section class="wide">
+      <h2>Next 7 days</h2>
+      <ul>
+      {% for b in upcoming %}
+        <li>{{ b.check_in }} - {{ b.fullname or 'Guest' }} <span class="meta">{{ b.unit_name or 'no room yet' }}, to {{ b.check_out }}</span></li>
+      {% else %}<li class="none">No arrivals</li>{% endfor %}
+      </ul>
+    </section>
+  </div>
+</body>
+</html>

@@ -38,6 +38,8 @@ USERS = [
     ("Ben", "Ben Otieno", ["Invoice Clerk"]),
     ("Juma", "Juma Mwangi", ["Chef"]),
     ("Admin", "Demo Sysadmin", ["Sysadmin"]),
+    # Kitchen screen: only the Wallboard role (added by migration 0002).
+    ("Kitchen", "Kitchen wallboard", ["Wallboard"]),
 ]
 
 GUESTS = [

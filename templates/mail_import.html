@@ -1,0 +1,55 @@
+{% extends "base.html" %}
+{% block title %}Mail import — PZ2{% endblock %}
+{% block page_class %}page-wide{% endblock %}
+{% block content %}
+<h1>Mail import</h1>
+<p class="lede">Airbnb emails read from the mailbox, and what could not be filed.</p>
+
+<form method="post" action="{{ url_for('mail_import.fetch') }}">
+  <input type="hidden" name="csrf_token" value="{{ csrf_token() }}">
+  <button type="submit">Fetch now</button>
+</form>
+
+<h2>All runs</h2>
+<p>{{ totals.runs }} runs: {{ totals.seen }} seen, {{ totals.stored }} stored,
+   {{ totals.duplicates }} duplicates, {{ totals.unrecognised }} unrecognised,
+   {{ totals.skipped }} skipped, {{ totals.unresolved }} unresolved.</p>
+
+<h2>Last {{ runs|length }} runs</h2>
+{% if runs %}
+<div class="tablewrap">
+<table class="table">
+  <thead><tr><th>Started</th><th>Finished</th><th>Source</th><th class="num">Seen</th>
+    <th class="num">Stored</th><th class="num">Dup.</th><th class="num">Unrec.</th>
+    <th class="num">Skipped</th><th class="num">Unres.</th><th>Error</th></tr></thead>
+  <tbody>
+  {% for r in runs %}
+    <tr><td>{{ r.started_at }}</td><td>{{ r.finished_at or '' }}</td>
+      <td>{{ r.source or '' }}</td><td class="num">{{ r.seen }}</td>
+      <td class="num">{{ r.stored }}</td><td class="num">{{ r.duplicates }}</td>
+      <td class="num">{{ r.unrecognised }}</td><td class="num">{{ r.skipped }}</td>
+      <td class="num">{{ r.unresolved }}</td><td>{{ r.error or '' }}</td></tr>
+  {% endfor %}
+  </tbody>
+</table>
+</div>
+{% else %}
+<p class="lede">No runs recorded yet.</p>
+{% endif %}
+
+<h2>Emails not filed</h2>
+{% if unfiled %}
+<div class="tablewrap">
+<table class="table">
+  <thead><tr><th>Date</th><th>Subject</th><th>State</th></tr></thead>
+  <tbody>
+  {% for m in unfiled %}
+    <tr><td>{{ m.date }}</td><td>{{ m.subject }}</td><td>{{ m.state }}</td></tr>
+  {% endfor %}
+  </tbody>
+</table>
+</div>
+{% else %}
+<p class="lede">Nothing waiting: every stored email is filed.</p>
+{% endif %}
+{% endblock %}

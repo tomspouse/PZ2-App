@@ -214,10 +214,12 @@ def messages(guest_id):
     if guest is None:
         flash("That guest no longer exists.")
         return redirect(url_for("guests.search"))
-    # No message store exists yet: the window is real, its data source is a
-    # later phase (guest-linked emails).
+    rows = get_db().execute(
+        """SELECT date, direction, channel, orig_txt FROM message
+           WHERE guest_id = ? ORDER BY date DESC, id DESC""",
+        (guest_id,)).fetchall()
     return render_template("guest_related.html", guest=guest, kind="messages",
-                           rows=[])
+                           rows=rows)
 
 
 @bp.route("/<int:guest_id>/notes")
