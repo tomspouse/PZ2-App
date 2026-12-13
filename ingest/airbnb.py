@@ -88,6 +88,13 @@ def parse_range(text: str, default_year: int) -> tuple[str | None, str | None]:
     y1 = int(m["y1"] or m["y2"] or default_year)
     y2 = int(m["y2"] or m["y1"] or default_year)
     m1, m2 = _month(m["m1"]), _month(m["m2"] or m["m1"])
+    if m["m2"] and (m2, int(m["d2"])) < (m1, int(m["d1"])):
+        # Cross-year range with exactly one explicit year: the other side
+        # is the year before (start) or after (end).
+        if m["y2"] and not m["y1"]:
+            y1 -= 1
+        elif m["y1"] and not m["y2"]:
+            y2 += 1
     try:
         a = datetime(y1, m1, int(m["d1"]))
         b = datetime(y2, m2, int(m["d2"]))
@@ -115,6 +122,36 @@ def is_airbnb_address(addr: str) -> bool:
     domain = addr.rsplit("@", 1)[-1].strip().lower()
     return "@" in addr and (domain == AIRBNB_DOMAIN
                             or domain.endswith("." + AIRBNB_DOMAIN))
+
+
+_AUTH_COMMENT = re.compile(r"\([^)]*\)")
+_AUTH_DOMAIN = re.compile(r"""\bheader\.[id]\s*=\s*["']?([^\s";']+)""", re.I)
+
+
+def authenticated(raw: bytes) -> bool:
+    """True when the TOPMOST Authentication-Results header shows dkim=pass
+    for airbnb.com or a subdomain (header.i or header.d). Never raises.
+
+    The receiving server (Gmail's mx.google.com) prepends its own result, so
+    the topmost header is the only one a sender cannot forge; lower ones are
+    ignored.
+    """
+    try:
+        msg = email.message_from_bytes(raw)
+        values = msg.get_all("Authentication-Results") or []
+        if not values:
+            return False
+        value = _AUTH_COMMENT.sub(" ", " ".join(str(values[0]).split()))
+        for seg in value.split(";")[1:]:  # first segment is the authserv-id
+            if not re.match(r"\s*dkim\s*=\s*pass\b", seg, re.I):
+                continue
+            for dom in _AUTH_DOMAIN.findall(seg):
+                d = dom.rsplit("@", 1)[-1].strip(".").lower()
+                if d == AIRBNB_DOMAIN or d.endswith("." + AIRBNB_DOMAIN):
+                    return True
+        return False
+    except Exception:
+        return False
 
 
 def _hdr(msg, name: str) -> str:

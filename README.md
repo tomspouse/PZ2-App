@@ -55,6 +55,13 @@ Use `PZ2_DB` to pick the database; run `python3 manage.py migrate` first.
 `fetch` exits 2 when mail settings are unset and 1 when the run recorded an
 error. The tests use only synthetic mail in `tests/fixtures/airbnb/`.
 
+Mail read from the mailbox is trusted only when the receiving server (Gmail)
+vouches for it: the topmost `Authentication-Results` header must show
+`dkim=pass` for airbnb.com or a subdomain. Anything else is skipped and counted
+as "skipped", never stored. A folder given to `import` is operator-supplied and
+is not checked this way. Run `python3 manage.py migrate` after updating (0003
+dates migrated cancellations so an old confirmation cannot reinstate them).
+
 ## Users and passwords
 
 Nobody can set their own first password from the login screen. The

@@ -1,3 +1,4 @@
+Authentication-Results: mx.google.com; dkim=pass header.i=@airbnb.com header.s=s20240101 header.b=SYNTHETIC1; spf=pass (google.com: domain of automated@airbnb.com designates 192.0.2.10 as permitted sender) smtp.mailfrom=automated@airbnb.com; dmarc=pass (p=REJECT sp=REJECT dis=NONE) header.from=airbnb.com
 From: Ben Sample via Airbnb <automated@airbnb.com>
 To: bookings@pumzika.example
 Subject: RE: Reservation at Pumzika-Tu - Klipspringer suite for Feb 3 - 6, 2027

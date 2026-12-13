@@ -1,0 +1,17 @@
+Authentication-Results: mx.google.com; dkim=pass header.i=@airbnb.com header.s=s20240101 header.b=SYNTHETIC1; spf=pass (google.com: domain of automated@airbnb.com designates 192.0.2.10 as permitted sender) smtp.mailfrom=automated@airbnb.com; dmarc=pass (p=REJECT sp=REJECT dis=NONE) header.from=airbnb.com
+From: Airbnb <automated@airbnb.com>
+To: bookings@pumzika.example
+Subject: Reservation altered - Cara Renamed
+Date: Wed, 16 Dec 2026 11:00:00 +0300
+Message-ID: <fx-19@fixture.invalid>
+MIME-Version: 1.0
+Content-Type: text/plain; charset=utf-8
+
+Confirmation code: HMTEST0003
+Guest: Cara Renamed
+Listing: Pumzika-Tu - Tembo family suite
+Check-in: Mar 1, 2027
+Check-out: Mar 4, 2027
+Number of guests: 3
+Total (guest paid): KES 90,000.00
+Host payout: KES 76,500.00

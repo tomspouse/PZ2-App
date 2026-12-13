@@ -78,6 +78,9 @@ def run_once(conn: sqlite3.Connection, source: EventSource) -> RunResult:
     res.skipped = int(getattr(source, "skipped", 0) or 0)
     res.seen += res.skipped
     try:
+        # Heal earlier failed or interrupted runs: messages still unresolved
+        # get their codes reconciled again.
+        codes |= store.unresolved_codes(conn)
         store.reconcile(conn, codes)
         store.link_orphans(conn)
         res.unresolved = store.count_unresolved(conn, new_ids, codes)

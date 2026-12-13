@@ -73,6 +73,17 @@ def store_event(conn: sqlite3.Connection, ev: ReservationEvent) -> int | None:
     return cur.lastrowid
 
 
+def unresolved_codes(conn: sqlite3.Connection) -> set[str]:
+    """Confirmation codes of stored messages still 'unresolved'."""
+    out: set[str] = set()
+    for (raw,) in conn.execute("SELECT raw_source FROM message "
+                               "WHERE parse_state = 'unresolved'").fetchall():
+        ev = event_from_raw(raw)
+        if ev and ev.kind != "unrecognised" and ev.confirmation_code:
+            out.add(ev.confirmation_code)
+    return out
+
+
 def reconcile(conn: sqlite3.Connection, codes: set[str]) -> None:
     """Recompute booking state and message links for each code."""
     for code in sorted(codes):
@@ -95,9 +106,11 @@ def _reconcile_code(conn: sqlite3.Connection, code: str) -> None:
     details = [e for e, _ in evs if e.kind in _DETAIL_KINDS]
     statuses = [e for e, _ in evs if e.kind in ("confirmed", "cancelled")]
 
-    row = conn.execute("SELECT id, guest_id FROM bookings WHERE confirmation_code = ?",
-                       (code,)).fetchone()
+    row = conn.execute(
+        "SELECT id, guest_id, status, state_at, source, booking_date FROM bookings "
+        "WHERE confirmation_code = ?", (code,)).fetchone()
     booking_id, guest_id = (row[0], row[1]) if row else (None, None)
+    src = row[4] if row else "airbnb_email"
     merged: dict = {}
     for e in details:
         for f in _DETAIL_FIELDS:
@@ -105,6 +118,17 @@ def _reconcile_code(conn: sqlite3.Connection, code: str) -> None:
                 merged[f] = getattr(e, f)
     state_at = max([e.occurred_at for e in (details[-1:] + statuses[-1:])] or [None],
                    key=lambda v: v or "")
+
+    # The booking's stored (status, state_at) is a baseline event when its
+    # state_at is not the time of any stored event (a migrated legacy
+    # cancellation); a NULL baseline is older than every event.
+    base_at = row[3] if row else None
+    baseline = bool(base_at) and base_at not in {e.occurred_at for e, _ in evs}
+    status = None
+    if statuses:
+        status = "cancelled" if statuses[-1].kind == "cancelled" else "confirmed"
+    if baseline and (not statuses or statuses[-1].occurred_at <= base_at):
+        status, state_at = None, base_at  # the baseline stands
 
     if details:
         unit = None
@@ -122,6 +146,9 @@ def _reconcile_code(conn: sqlite3.Connection, code: str) -> None:
                 "host_payout": merged.get("payout"), "currency_id": cur_id,
                 "unit_id": unit[0] if unit else None,
                 "suite": unit[1] if unit else None}
+        # booking_date: the earliest confirmation (else earliest detail event).
+        first = ([e for e in details if e.kind == "confirmed"] or details)[0]
+        bdate = first.occurred_at[:10]
         if booking_id is None:
             cur = conn.execute("INSERT INTO guest (fullname) VALUES (?)",
                                (merged.get("guest_name") or "Unknown guest",))
@@ -129,17 +156,27 @@ def _reconcile_code(conn: sqlite3.Connection, code: str) -> None:
             cur = conn.execute(
                 "INSERT INTO bookings (guest_id, booking_date, confirmation_code, "
                 "source, status) VALUES (?, ?, ?, 'airbnb_email', 'confirmed')",
-                (guest_id, details[0].occurred_at[:10], code))
+                (guest_id, bdate, code))
             booking_id = cur.lastrowid
+        elif src == "airbnb_email" or not row[5]:
+            cols["booking_date"] = bdate
         keep = {k: v for k, v in cols.items()
                 if v is not None or k in ("unit_id", "suite")}
         if not merged.get("listing_name"):
             keep.pop("unit_id"), keep.pop("suite")
-        sets = ", ".join(f"{k} = ?" for k in keep)
-        conn.execute(f"UPDATE bookings SET {sets} WHERE id = ?",
-                     (*keep.values(), booking_id))
-    if booking_id is not None and statuses:
-        status = "cancelled" if statuses[-1].kind == "cancelled" else "confirmed"
+        if keep:
+            sets = ", ".join(f"{k} = ?" for k in keep)
+            conn.execute(f"UPDATE bookings SET {sets} WHERE id = ?",
+                         (*keep.values(), booking_id))
+        # The name follows the latest detail event, but never rewrite a guest
+        # row that is shared or that a person maintains.
+        name = merged.get("guest_name")
+        if (name and src == "airbnb_email" and guest_id is not None
+                and not conn.execute("SELECT 1 FROM bookings WHERE guest_id = ? "
+                                     "AND id != ?", (guest_id, booking_id)).fetchone()):
+            conn.execute("UPDATE guest SET fullname = ? WHERE id = ? AND fullname != ?",
+                         (name, guest_id, name))
+    if booking_id is not None and status:
         conn.execute("UPDATE bookings SET status = ? WHERE id = ?", (status, booking_id))
     if booking_id is not None and state_at:
         conn.execute("UPDATE bookings SET state_at = ? WHERE id = ?",
@@ -158,11 +195,12 @@ def _reconcile_code(conn: sqlite3.Connection, code: str) -> None:
 def link_orphans(conn: sqlite3.Connection) -> None:
     """Link code-less guest messages by name + listing + stay dates.
 
-    Links only when exactly one booking matches; otherwise the message
-    stays unresolved.
+    Re-evaluated every run, linked messages included: exactly one matching
+    booking links; otherwise the message is unresolved with its links
+    cleared. Messages carrying a confirmation code are never touched here.
     """
     rows = conn.execute("SELECT id, raw_source FROM message "
-                        "WHERE parse_state = 'unresolved'").fetchall()
+                        "WHERE parse_state IN ('unresolved', 'linked')").fetchall()
     for mid, raw in rows:
         ev = event_from_raw(raw)
         if (not ev or ev.kind != "message" or ev.confirmation_code
@@ -179,6 +217,9 @@ def link_orphans(conn: sqlite3.Connection) -> None:
             conn.execute("UPDATE message SET booking_id = ?, guest_id = ?, "
                          "parse_state = 'linked' WHERE id = ?",
                          (hits[0][0], hits[0][1], mid))
+        else:
+            conn.execute("UPDATE message SET booking_id = NULL, guest_id = NULL, "
+                         "parse_state = 'unresolved' WHERE id = ?", (mid,))
     conn.commit()
 
 

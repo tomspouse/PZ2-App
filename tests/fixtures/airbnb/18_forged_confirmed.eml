@@ -1,0 +1,18 @@
+Authentication-Results: mx.google.com; dkim=fail (bad signature) header.i=@airbnb.com header.s=s20240101; spf=fail (google.com: domain of automated@airbnb.com does not designate 198.51.100.7 as permitted sender) smtp.mailfrom=automated@airbnb.com; dmarc=fail (p=REJECT sp=REJECT dis=REJECT) header.from=airbnb.com
+Authentication-Results: mx.attacker.invalid; dkim=pass header.i=@airbnb.com
+From: Airbnb <automated@airbnb.com>
+To: bookings@pumzika.example
+Subject: Reservation confirmed - Forge Test arrives Apr 1
+Date: Fri, 18 Dec 2026 13:00:00 +0300
+Message-ID: <fx-18@fixture.invalid>
+MIME-Version: 1.0
+Content-Type: text/plain; charset=utf-8
+
+Confirmation code: HMTEST0098
+Guest: Forge Test
+Listing: Pumzika-Tu - Ndovu suite
+Check-in: Apr 1, 2027
+Check-out: Apr 3, 2027
+Number of guests: 1
+Total (guest paid): KES 1.00
+Host payout: KES 1.00

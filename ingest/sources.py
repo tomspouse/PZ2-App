@@ -45,7 +45,7 @@ class EventSource(Protocol):
     """Anything that yields reservation events.
 
     ``name`` is recorded on the ingest_run row. An email source may also
-    carry an int ``skipped`` (mails not from Airbnb), read after ``events``.
+    carry an int ``skipped`` (mails not from Airbnb or not authenticated), read after ``events``.
     """
 
     name: str
@@ -60,20 +60,26 @@ class _EmailSource:
 
     name = "email"
 
-    def __init__(self) -> None:
+    def __init__(self, require_auth: bool = False) -> None:
         self.skipped = 0
+        self.require_auth = require_auth
 
     def _raws(self) -> Iterator[bytes]:
         raise NotImplementedError
 
     def events(self) -> Iterator[ReservationEvent]:
-        """Parse each raw message; non-Airbnb mail is counted in ``skipped``."""
+        """Parse each raw message.
+
+        Non-Airbnb mail, and (when ``require_auth``) mail whose topmost
+        Authentication-Results lacks an airbnb.com dkim=pass, is counted in
+        ``skipped`` and not yielded.
+        """
         from . import airbnb
 
         self.skipped = 0
         for raw in self._raws():
             ev = airbnb.parse_email(raw)
-            if ev is None:
+            if ev is None or (self.require_auth and not airbnb.authenticated(raw)):
                 self.skipped += 1
             else:
                 yield ev
@@ -86,11 +92,12 @@ class MailboxSource(_EmailSource):
     changed; it never deletes or moves mail. Within one process it
     remembers the UIDs already read, so a long-running watcher does not
     re-download the whole folder each poll (the store de-duplicates anyway).
+    Mail must carry the receiving server's airbnb.com dkim=pass.
     """
 
     def __init__(self, host: str, user: str, password: str,
                  folder: str = "INBOX", timeout: float = 60.0) -> None:
-        super().__init__()
+        super().__init__(require_auth=True)
         self.host, self.user, self.password = host, user, password
         self.folder, self.timeout = folder, timeout
         self.name = f"imap:{host}/{folder}"
@@ -115,8 +122,10 @@ class MailboxSource(_EmailSource):
                 if uid in self._seen:
                     continue
                 typ, parts = conn.uid("FETCH", uid, "(BODY.PEEK[])")
-                if typ == "OK" and parts and isinstance(parts[0], tuple):
-                    yield parts[0][1]
+                if (typ != "OK" or not parts or not isinstance(parts[0], tuple)
+                        or not isinstance(parts[0][1], bytes)):
+                    raise imaplib.IMAP4.error(f"cannot fetch UID {uid!r}")
+                yield parts[0][1]
                 self._seen.add(uid)  # only after the caller has consumed it
         finally:
             try:
@@ -126,10 +135,14 @@ class MailboxSource(_EmailSource):
 
 
 class EmlDirSource(_EmailSource):
-    """A folder of .eml files, read in file-name order."""
+    """A folder of .eml files, read in file-name order.
 
-    def __init__(self, path: str) -> None:
-        super().__init__()
+    The folder is operator-supplied (a historic export, calibration), so
+    sender authentication is not required unless ``require_auth`` is set.
+    """
+
+    def __init__(self, path: str, require_auth: bool = False) -> None:
+        super().__init__(require_auth=require_auth)
         self.path = path
         self.name = f"eml:{os.path.basename(os.path.normpath(path))}"
 
@@ -151,8 +164,8 @@ class FakeMailbox(_EmailSource):
 
     def __init__(self, messages: list[bytes] | None = None,
                  error: Exception | None = None,
-                 fail_after: int | None = None) -> None:
-        super().__init__()
+                 fail_after: int | None = None, require_auth: bool = True) -> None:
+        super().__init__(require_auth=require_auth)
         self.messages = messages if messages is not None else []
         self.error, self.fail_after = error, fail_after
 

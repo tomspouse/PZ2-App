@@ -1,13 +1,14 @@
 """Mail intake: parser shapes, identity, ordering, reprocessing, failures and
 the CLI. Offline: synthetic fixtures, in-memory DBs, no IMAP connection."""
 import contextlib
+import imaplib
 import io
 import os
 import re
 import sqlite3
 
 import migrate
-from ingest import (FakeEventSource, FakeMailbox, MailboxSource, ReservationEvent,
+from ingest import (EmlDirSource, FakeEventSource, FakeMailbox, MailboxSource, ReservationEvent,
                     airbnb, default_source, run_once, store)
 from ingest.__main__ import main
 
@@ -61,7 +62,7 @@ def booking(c, code):
     return c.execute(
         "SELECT b.status, b.check_in, b.check_out, b.guest_paid, b.host_payout, "
         "b.num_coming, b.state_at, b.source, g.fullname, b.unit_id, b.guest_id, "
-        "b.id, cu.code FROM bookings b JOIN guest g ON g.id = b.guest_id "
+        "b.id, cu.code, b.booking_date FROM bookings b JOIN guest g ON g.id = b.guest_id "
         "LEFT JOIN currency cu ON cu.id = b.currency_id "
         "WHERE b.confirmation_code = ?", (code,)).fetchone()
 
@@ -74,7 +75,7 @@ def snapshot(c):
     """Order-independent picture of the whole DB state."""
     b = c.execute(
         "SELECT b.confirmation_code, b.status, b.check_in, b.check_out, b.guest_paid, "
-        "b.host_payout, b.state_at, g.fullname, u.name FROM bookings b "
+        "b.host_payout, b.state_at, g.fullname, u.name, b.booking_date FROM bookings b "
         "JOIN guest g ON g.id = b.guest_id LEFT JOIN unit u ON u.id = b.unit_id "
         "ORDER BY b.confirmation_code").fetchall()
     m = c.execute(
@@ -83,9 +84,13 @@ def snapshot(c):
     return b, m
 
 
+AUTH_PASS = ("Authentication-Results: mx.google.com; dkim=pass header.i=@airbnb.com "
+             "header.s=s1 header.b=SYNTH; spf=pass smtp.mailfrom=automated@airbnb.com")
+
+
 def eml(subject, body, date="Mon, 14 Dec 2026 09:00:00 +0300", mid="x1",
-        sender="Airbnb <automated@airbnb.com>"):
-    h = f"From: {sender}\nSubject: {subject}\nDate: {date}\n"
+        sender="Airbnb <automated@airbnb.com>", auth=AUTH_PASS):
+    h = (auth + "\n" if auth else "") + f"From: {sender}\nSubject: {subject}\nDate: {date}\n"
     if mid:
         h += f"Message-ID: <{mid}@fixture.invalid>\n"
     return (h + "\n" + body).encode()
@@ -252,6 +257,207 @@ check("non-Airbnb sender: skipped, counted, not stored",
       r.skipped == 1 and r.seen == 2 and n(c, "SELECT COUNT(*) FROM message") == 1
       and booking(c, "HMTEST0099") is None)
 
+print("M1 sender authentication:")
+forged = fx("18")
+c = new_db()
+r = ingest(c, [forged, fx("01")])
+check("forged Airbnb sender (dkim=fail on top, a pass below): skipped from the mailbox",
+      r.skipped == 1 and booking(c, "HMTEST0098") is None and n(c, "SELECT COUNT(*) FROM message") == 1)
+for label, auth in [("no Authentication-Results", None),
+                    ("dkim pass for another domain",
+                     "Authentication-Results: mx.google.com; dkim=pass header.i=@evil.example"),
+                    ("dkim pass for a lookalike domain",
+                     "Authentication-Results: mx.google.com; dkim=pass header.d=airbnb.com.evil.example"),
+                    ("spf pass only",
+                     "Authentication-Results: mx.google.com; spf=pass smtp.mailfrom=automated@airbnb.com"),
+                    ("dkim=none then a lower pass",
+                     "Authentication-Results: mx.google.com; dkim=none\nAuthentication-Results: x; dkim=pass header.i=@airbnb.com")]:
+    c = new_db()
+    r = ingest(c, [eml("Reservation confirmed - F Test arrives Jan 1",
+                       res_body("HMTEST0090", "F Test", NDOVU, "Jan 1, 2027", "Jan 2, 2027"), auth=auth)])
+    check(f"mailbox skips: {label}", r.skipped == 1 and booking(c, "HMTEST0090") is None)
+c = new_db()
+ingest(c, [eml("Reservation confirmed - S Test arrives Jan 1",
+               res_body("HMTEST0091", "S Test", NDOVU, "Jan 1, 2027", "Jan 2, 2027"),
+               auth="Authentication-Results: mx.google.com; dkim=pass header.d=mail.airbnb.com")])
+check("dkim pass for an airbnb.com subdomain is accepted", booking(c, "HMTEST0091") is not None)
+c = new_db()
+r = run_once(c, EmlDirSource(FX))
+check("folder source needs no authentication: the forged-looking file is imported",
+      booking(c, "HMTEST0098") is not None and r.skipped == 1)
+mbx = MailboxSource("imap.invalid", "u", "p")
+check("MailboxSource and FakeMailbox both require authentication",
+      mbx.require_auth and FakeMailbox().require_auth and not EmlDirSource(FX).require_auth)
+
+print("M2 legacy cancellation baseline:")
+def legacy_cancelled(c):
+    gid = c.execute("INSERT INTO guest (fullname) VALUES ('Legacy Guest')").lastrowid
+    c.execute("INSERT INTO bookings (guest_id, confirmation_code, status, source) "
+              "VALUES (?, 'HMTEST0001', 'cancelled', 'manual')", (gid,))
+    nid = c.execute("INSERT INTO t_notifications (notification_type) VALUES ('Cancellation')").lastrowid
+    c.execute("INSERT INTO message (date, direction, orig_txt, t_notification_id) "
+              "VALUES ('2026-12-15', 'IN', 'Canceled HMTEST0001', ?)", (nid,))
+    c.commit()
+    mig = open(os.path.join(HERE, "..", "migrations", "0003_booking_state_baseline.sql")).read()
+    c.executescript(mig)
+    c.executescript(mig)
+    c.commit()
+c = new_db()
+legacy_cancelled(c)
+check("migration 0003 sets state_at from the latest cancellation message (idempotent)",
+      n(c, "SELECT state_at FROM bookings") == "2026-12-15")
+ingest(c, fxs("01"))
+b = booking(c, "HMTEST0001")
+check("older confirmation does not reinstate a migrated cancellation", b[0] == "cancelled" and b[6] == "2026-12-15")
+check("...but its details and message are still applied",
+      b[1] == "2027-01-10" and n(c, "SELECT COUNT(*) FROM message WHERE parse_state = 'linked'") == 1)
+ingest(c, fxs("01"))
+check("...and a repeat run is stable", booking(c, "HMTEST0001")[0] == "cancelled")
+ingest(c, [eml("Reservation confirmed - Legacy Guest arrives Jan 10",
+               res_body("HMTEST0001", "Legacy Guest", NDOVU, "Jan 10, 2027", "Jan 14, 2027"),
+               date="Sat, 19 Dec 2026 09:00:00 +0300", mid="newer")])
+b = booking(c, "HMTEST0001")
+check("a newer confirmation does reinstate it", b[0] == "confirmed" and b[6] == "2026-12-19 06:00:00")
+c = new_db()
+legacy_cancelled(c)
+c.execute("UPDATE bookings SET state_at = NULL")
+c.commit()
+ingest(c, fxs("01"))
+check("a NULL baseline is older than every event", booking(c, "HMTEST0001")[0] == "confirmed")
+c = new_db()
+ingest(c, fxs("01", "02"))
+ingest(c, [eml("Canceled: Reservation HMTEST0001 for " + NDOVU, "x", date="Tue, 15 Dec 2026 09:00:00 +0300", mid="late")])
+check("event-derived state_at is not a baseline: a late-arriving older cancellation still counts",
+      booking(c, "HMTEST0001")[0] == "cancelled")
+
+print("M3 failed reconciliation is retried:")
+c = new_db()
+orig = store.reconcile
+calls = []
+def flaky_reconcile(conn, codes):
+    calls.append(set(codes))
+    if len(calls) == 1:
+        raise RuntimeError("boom")
+    return orig(conn, codes)
+store.reconcile = flaky_reconcile
+try:
+    r1 = ingest(c, fxs("01"))
+    failed_state = (booking(c, "HMTEST0001"), n(c, "SELECT parse_state FROM message"))
+    r2 = ingest(c, [])
+finally:
+    store.reconcile = orig
+check("reconcile raised: error recorded, booking missing, message stored unresolved",
+      r1.error and "boom" in r1.error and failed_state == (None, "unresolved"))
+check("next (empty) run heals it", r2.error is None and booking(c, "HMTEST0001") is not None
+      and n(c, "SELECT parse_state FROM message") == "linked")
+
+print("M4 failed IMAP FETCH:")
+class FakeConn:
+    fetch_ok = False
+    def __init__(self, *a, **k): pass
+    def login(self, u, p): return "OK", [b""]
+    def select(self, f, readonly=False): return "OK", [b"2"]
+    def response(self, name): return name, [b"7"]
+    def uid(self, cmd, *a):
+        if cmd == "SEARCH":
+            return "OK", [b"1 2"]
+        if a[0] == b"1":
+            return "OK", [(b"1 (BODY[] {9}", fx("01")), b")"]
+        return ("OK", [(b"2 (BODY[] {9}", fx("03")), b")"]) if FakeConn.fetch_ok else ("NO", [None])
+    def logout(self): return "BYE", [b""]
+real_ssl = imaplib.IMAP4_SSL
+imaplib.IMAP4_SSL = FakeConn
+try:
+    c = new_db()
+    mbx = MailboxSource("imap.invalid", "u", "p")
+    r = run_once(c, mbx)
+    check("a FETCH that is not OK: run records the error, earlier mail kept",
+          r.error and "cannot fetch" in r.error and r.stored == 1)
+    check("...and that UID is not remembered as seen", mbx._seen == {b"1"})
+    FakeConn.fetch_ok = True
+    r = run_once(c, mbx)
+    check("...so the next poll fetches it", r.error is None and r.stored == 1
+          and booking(c, "HMTEST0002") is not None)
+finally:
+    imaplib.IMAP4_SSL = real_ssl
+
+print("M5 code-less message links follow the current bookings:")
+c = new_db()
+twin = lambda code, mid: eml("Reservation confirmed - Dan Twin arrives Mar 1",
+                             res_body(code, "Dan Twin", NDOVU, "Mar 1, 2027", "Mar 3, 2027"), mid=mid)
+msg = eml(f"RE: Reservation at {NDOVU} for Mar 1 - 3, 2027", "Hi",
+          sender="Dan Twin via Airbnb <automated@airbnb.com>", mid="t3")
+ingest(c, [twin("HMTEST0010", "t1")])
+ingest(c, [msg])
+mstate = lambda: c.execute("SELECT parse_state, booking_id, guest_id FROM message WHERE orig_txt LIKE 'RE:%'").fetchone()
+check("one matching booking: message linked", mstate()[0] == "linked")
+ingest(c, [twin("HMTEST0011", "t2")])
+check("a second equally matching booking arrives: link dropped, unresolved, ids cleared",
+      mstate() == ("unresolved", None, None))
+c2 = new_db()
+ingest(c2, [twin("HMTEST0010", "t1"), msg, twin("HMTEST0011", "t2")])
+check("same end state as one run", snapshot(c) == snapshot(c2))
+c = new_db()
+ingest(c, fxs("03", "10"))
+b = booking(c, "HMTEST0002")
+check("coded messages are never unlinked by the sweep",
+      n(c, "SELECT COUNT(*) FROM message WHERE parse_state = 'linked'") == 2)
+ingest(c, [eml("Reservation altered - Ben Sample", res_body("HMTEST0002", "Ben Sample", "Pumzika-Tu - Klipspringer suite", "Feb 4, 2027", "Feb 7, 2027"),
+             date="Sat, 19 Dec 2026 09:00:00 +0300", mid="alt")])
+check("an alteration moving the stay drops the obsolete link of a code-less message",
+      n(c, "SELECT parse_state FROM message WHERE orig_txt LIKE 'RE:%'") == "unresolved")
+c = new_db()
+ingest(c, fxs("01", "09"))
+ingest(c, fxs("08"))
+check("a message carrying a code stays linked", n(c, "SELECT parse_state FROM message WHERE orig_txt LIKE 'RE:%'") == "linked")
+
+print("M6 a confirmation with a code but no fields:")
+c = new_db()
+bare = eml("Reservation confirmed - Bare Test arrives Jan 1", "Confirmation code: HMTEST0020", mid="bare")
+r = ingest(c, [bare, eml("Reservation confirmed - Ok Test arrives Jan 1",
+                         res_body("HMTEST0021", "Ok Test", NDOVU, "Jan 1, 2027", "Jan 2, 2027"), mid="ok")])
+check("no error, the valid booking in the same run is reconciled",
+      r.error is None and booking(c, "HMTEST0021")[1] == "2027-01-01")
+check("...and the bare one still gets a booking", booking(c, "HMTEST0020") is not None)
+
+print("M7 booking date and guest name:")
+fw, rv = new_db(), new_db()
+ingest(fw, fxs("01", "02"))
+ingest(rv, fxs("02"))
+ingest(rv, fxs("01"))
+check("booking_date is the confirmation's date in either run order",
+      booking(fw, "HMTEST0001")[13] == booking(rv, "HMTEST0001")[13] == "2026-12-14")
+ren = lambda: eml("Reservation altered - Amina Test", res_body("HMTEST0001", "Amina Renamed", NDOVU, "Jan 11, 2027", "Jan 15, 2027"),
+                  date="Thu, 17 Dec 2026 09:00:00 +0300", mid="ren")
+ingest(fw, [ren()])
+ingest(rv, [ren()])
+check("name follows the latest alteration in either order",
+      booking(fw, "HMTEST0001")[8] == booking(rv, "HMTEST0001")[8] == "Amina Renamed")
+c = new_db()
+ingest(c, fxs("01"))
+b = booking(c, "HMTEST0001")
+c.execute("INSERT INTO bookings (guest_id, confirmation_code, source) VALUES (?, 'HMLEGACY01', 'manual')", (b[10],))
+c.commit()
+ingest(c, [ren()])
+check("a guest row shared with another booking is never renamed", booking(c, "HMTEST0001")[8] == "Amina Test")
+c = new_db()
+gid = c.execute("INSERT INTO guest (fullname) VALUES ('Hand Edited')").lastrowid
+c.execute("INSERT INTO bookings (guest_id, confirmation_code, source, booking_date) VALUES (?, 'HMTEST0001', 'manual', '2020-01-01')", (gid,))
+c.commit()
+ingest(c, fxs("01"))
+b = booking(c, "HMTEST0001")
+check("a manually maintained booking keeps its guest name and booking date",
+      b[8] == "Hand Edited" and b[13] == "2020-01-01")
+
+print("M8 cross-year ranges:")
+check("'Dec 30 - Jan 2, 2027' is 2026-12-30 to 2027-01-02",
+      airbnb.parse_range("Dec 30 - Jan 2, 2027", 2026) == ("2026-12-30", "2027-01-02"))
+check("'Dec 30, 2026 - Jan 2' is 2026-12-30 to 2027-01-02",
+      airbnb.parse_range("Dec 30, 2026 - Jan 2", 2026) == ("2026-12-30", "2027-01-02"))
+check("'Dec 30 - Jan 2' (no year) still rolls over",
+      airbnb.parse_range("Dec 30 - Jan 2", 2026) == ("2026-12-30", "2027-01-02"))
+check("same-year ranges unchanged", airbnb.parse_range("Jan 10 - 14, 2027", 2026) == ("2027-01-10", "2027-01-14"))
+
 print("Non-email source:")
 c1, c2 = new_db(), new_db()
 ingest(c1, fxs("01"))
@@ -309,6 +515,9 @@ check("whole folder resolves as designed",
       len(bk) == 6 and bk["HMTEST0001"][1:4] == ("confirmed", "2027-01-11", "2027-01-15")
       and bk["HMTEST0002"][1] == "confirmed" and bk["HMTEST0003"][1] == "cancelled"
       and bk["HMTEST0005"][8] is None)
+check("an alteration that renames the guest wins in every order", bk["HMTEST0003"][7] == "Cara Renamed")
+check("booking_date is the earliest confirmation's date in every order",
+      bk["HMTEST0003"][9] == "2026-12-15" and bk["HMTEST0001"][9] == "2026-12-14")
 states = dict(n_ for n_ in a.execute("SELECT parse_state, COUNT(*) FROM message GROUP BY parse_state"))
 check("message states: 2 unrecognised, 1 unresolved", states.get("unrecognised") == 2 and states.get("unresolved") == 1)
 
@@ -355,7 +564,7 @@ check("import --dry-run prints counts and writes nothing",
 with contextlib.redirect_stdout(io.StringIO()):
     code = main(["import", FX], connect=lambda: sqlite3.connect(dbf))
 d = sqlite3.connect(dbf)
-check("import stores the folder", code == 0 and n(d, "SELECT COUNT(*) FROM bookings") == 6)
+check("import stores the folder", code == 0 and n(d, "SELECT COUNT(*) FROM bookings") == 7)
 with contextlib.redirect_stdout(io.StringIO()) as o:
     code = main(["reprocess", "--all"], connect=lambda: sqlite3.connect(dbf))
 check("reprocess CLI runs", code == 0 and "examined" in o.getvalue())
