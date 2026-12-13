@@ -28,9 +28,9 @@
     "name": "Tom Spouse",
     "email": "tom.spouse@prospect33.com"
   },
-  "status": "in-flight",
+  "status": "finalised",
   "started_at": "2026-12-13T00:19:36Z",
-  "finalised_at": null,
+  "finalised_at": "2026-12-13T10:22:21Z",
   "primary_usage": null,
   "phases": [
     {
@@ -120,6 +120,18 @@
     {
       "name": "Promoting",
       "entered_at": "2026-12-13T10:19:07Z",
+      "canonical_install": {
+        "mode": "develop",
+        "version": "16.25",
+        "source_commit": "0481e9b570c151a04263be01f16d2ac489d2047d",
+        "dirty": 1
+      },
+      "managed_block_sha256": "ac1f0b9f38e0e7e7211b7bd409f11e9fd2abbb87c7b00634a3e7f35b0b7c1c69",
+      "managed_block_state": "present"
+    },
+    {
+      "name": "Idle",
+      "entered_at": "2026-12-13T10:22:25Z",
       "canonical_install": {
         "mode": "develop",
         "version": "16.25",
@@ -5374,5 +5386,21 @@
       "stage": "build",
       "recorded_at": "2026-12-13T10:10:33Z"
     }
-  ]
+  ],
+  "stream_reconciliation": {
+    "recorded_at": "2026-12-13T10:22:21Z",
+    "plan_source": "AIGILE_PLAN/closed/2026-12-13-email-ingestion-f02147d/round_1/plan.md",
+    "plan_unavailable_reason": null,
+    "plan_streams": [
+      "schema",
+      "ingest",
+      "board"
+    ],
+    "manifest_streams": [
+      "schema",
+      "ingest",
+      "board"
+    ],
+    "differences": []
+  }
 }

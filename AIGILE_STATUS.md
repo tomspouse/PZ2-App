@@ -4,12 +4,12 @@ The "where are we right now" index. Thin by design. Plan content lives in `AIGIL
 
 ## Current state
 
-**Phase:** Promoting
-**Active burst:** email-ingestion
-**Burst base:** f02147d74b2ef140713f9e79cfde7f20f1702961
-**Plan reference:** AIGILE_PLAN/current/round_1/plan.md
-**Next action:** Run /ag-ship to ship email-ingestion (DEV FLOW)
-**Last updated:** 2026-12-12
+**Phase:** Idle
+**Active burst:** None
+**Burst base:** None
+**Plan reference:** n/a
+**Next action:** Burst complete - next session runs /ag-plan to plan the next burst
+**Last updated:** 2026-12-13
 
 <!-- Next action is the forward pointer for resume-on-/clear. Every phase  -->
 <!-- transition updates it. A new session reads this field via             -->
@@ -40,7 +40,6 @@ The "where are we right now" index. Thin by design. Plan content lives in `AIGIL
 <!-- when an in-session rescue thread may already exist. See AIGILE_RULES  -->
 <!-- ### Codex invocation for the full rule.                               -->
 
-**Planning started:** 2026-12-13T00:19:36Z
 ## Active streams
 
 None.
