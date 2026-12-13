@@ -1080,6 +1080,20 @@
       "family": "openai",
       "stage": "build",
       "recorded_at": "2026-12-13T10:08:30Z"
+    },
+    {
+      "finding": "M1",
+      "round": 5,
+      "severity": "Minor",
+      "disposition": "act",
+      "scorer": "orchestrator",
+      "evidence": "b01adbd1921c00588ac7c9c2b181da1909bd2d73",
+      "trigger": null,
+      "backlog": null,
+      "reason": null,
+      "family": "openai",
+      "stage": "build",
+      "recorded_at": "2026-12-13T10:08:48Z"
     }
   ]
 }
