@@ -33,7 +33,7 @@ source: existing CLAUDE.md, README_PHASE3.md, CHANGELOG.md; verbal - 2026-12-12
 
 - [2026-12-12] John (owner) is non-technical; Tom is the Orchestrator for this fork. Ben and Said work on John's original copy. source: adopted from existing CLAUDE.md
 - [2026-12-12] Runs locally on Tom's Mac for testing until the Railway account is set up; Railway hosts the demo after that. source: verbal - 2026-12-12
-- [2026-12-12] This fork holds synthetic data only - never John's real guest, booking or message data. source: verbal - 2026-12-12
+- [2026-12-13] The repo and its tests hold synthetic data only. Real guest, booking and message data lives only in a runtime database outside the repo (on Tom's Mac, later the Railway volume) - changed from "this fork holds synthetic data only" to allow live Airbnb intake (ruling D5). source: verbal - 2026-12-13
 - [2026-12-12] Every schema change ships as a migration file tested on a copy first. source: adopted from existing CLAUDE.md
 - [2026-12-12] Must keep working when the internet drops: exchange rates fall back to stored rates; typed SQL works without Claude. source: adopted from existing CLAUDE.md
 
@@ -51,34 +51,24 @@ source: existing CLAUDE.md, README_PHASE3.md, CHANGELOG.md; verbal - 2026-12-12
 - [ ] Reports section. source: adopted from existing CLAUDE.md
 - [ ] User admin section. source: adopted from existing CLAUDE.md
 - [ ] Guest messages window wired to the message table. source: adopted from existing CLAUDE.md
+- [ ] Bookings arrive automatically from Airbnb email (interim; channel manager later). source: verbal - 2026-12-13
+- [ ] Kitchen wallboard of the residence. source: verbal - 2026-12-13
 
 ## Discovered Capabilities
 
-<!-- Promoted from HISTORY learnings via probe gate.              -->
-<!-- Format: - [date] insight - burst: <name>                     -->
+> Moved to AIGILE_PLAN/CAPABILITIES.md. CHARTER contains Vision, Hard Specs, Constraints, Objectives, and Success Criteria only.
 
 ## Challenged Decisions
 
-<!-- Design decisions that survived the `Reviewer`-seat           -->
-<!-- adversarial review.                                          -->
-<!-- Records what was challenged, the counter-argument, and the   -->
-<!-- Orchestrator's ruling. Prevents relitigating settled calls.  -->
-<!-- Format: - [date] decision - challenge: <summary>             -->
-<!--           ruling: <accepted/rejected/modified> - <rationale> -->
+> Moved to AIGILE_DECISIONS.md. CHARTER contains Vision, Hard Specs, Constraints, Objectives, and Success Criteria only.
 
 ## Deferred
 
-<!-- Parked with intent. A trigger is mandatory - no trigger      -->
-<!-- means graveyard, not deferred. Remove when trigger is met    -->
-<!-- and item moves to Objectives, or kill explicitly.            -->
-<!-- Format: - [date] item - trigger: <condition>                 -->
+> Moved to AIGILE_PLAN/BACKLOG.md. CHARTER contains Vision, Hard Specs, Constraints, Objectives, and Success Criteria only.
 
 ## Under Consideration
 
-<!-- Candidates, not commitments. A "needs:" is mandatory -       -->
-<!-- what information or spike resolves the question.             -->
-<!-- Outcomes: -> Objectives, -> Deferred, or explicitly killed.  -->
-<!-- Format: - [date] item - needs: <what>                        -->
+> Moved to AIGILE_PLAN/BACKLOG.md. CHARTER contains Vision, Hard Specs, Constraints, Objectives, and Success Criteria only.
 
 ## Success Criteria
 

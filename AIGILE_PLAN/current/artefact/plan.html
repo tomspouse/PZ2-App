@@ -1,0 +1,588 @@
+<meta charset="utf-8">
+<title>Burst 1: booking intake and wallboard · AI-gile</title>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Archivo:wght@500;600;700&family=Source+Serif+4:opsz,wght@8..60,400;8..60,600&family=JetBrains+Mono:wght@400;600&display=swap">
+<style>
+  :root {
+    --ground: #f2f5f4;
+    --surface: #ffffff;
+    --sunk: #eceff0;
+    --ink: #172b33;
+    --muted: #5b676e;
+    --faint: #606a70;
+    --rule: #dbe1e3;
+    --accent: #08746d;
+    --accent-soft: #d6e8e6;
+    --accent-ink: #06635d;
+    --warn: #9c4a15;
+    --warn-soft: #f3e3d6;
+    --shadow: 0 1px 2px rgba(19, 24, 26, .06);
+    --ok: #1f6b45; --ok-soft: #e7f1eb; --churn: #7a3e9d;
+    --series-1: #2f5d8c; --series-3: #4a7a3f; --series-5: #38706e;
+    --blue-soft: #e6eff8; --purple-soft: #eee8f6;
+
+    --display: "Archivo", "Helvetica Neue", Arial, sans-serif;
+    --body: "Source Serif 4", Georgia, "Times New Roman", serif;
+    --mono: "JetBrains Mono", ui-monospace, "SF Mono", Menlo, monospace;
+  }
+
+  @media (prefers-color-scheme: dark) {
+    :root:not([data-theme="light"]) {
+      --ground: #0f1315;
+      --surface: #171d1f;
+      --sunk: #121719;
+      --ink: #e5eaeb;
+      --muted: #95a2a8;
+      --faint: #8a979d;
+      --rule: #293134;
+      --accent: #59b6b0;
+      --accent-soft: #17302f;
+      --accent-ink: #59b6b0;
+      --warn: #d08b5a;
+      --warn-soft: #2d2018;
+      --shadow: 0 1px 2px rgba(0, 0, 0, .4);
+      --ok: #6fcf97; --ok-soft: #16291f; --churn: #c79be8;
+      --series-1: #7fa8d8; --series-3: #8fc47f; --series-5: #74bdb8;
+      --blue-soft: #182a3c; --purple-soft: #2a2137;
+    }
+  }
+
+  :root[data-theme="dark"] {
+    --ground: #0f1315;
+    --surface: #171d1f;
+    --sunk: #121719;
+    --ink: #e5eaeb;
+    --muted: #95a2a8;
+    --faint: #8a979d;
+    --rule: #293134;
+    --accent: #59b6b0;
+    --accent-soft: #17302f;
+    --accent-ink: #59b6b0;
+    --warn: #d08b5a;
+    --warn-soft: #2d2018;
+    --ok: #6fcf97; --ok-soft: #16291f; --churn: #c79be8;
+    --series-1: #7fa8d8; --series-3: #8fc47f; --series-5: #74bdb8;
+    --blue-soft: #182a3c; --purple-soft: #2a2137;
+    --shadow: 0 1px 2px rgba(0, 0, 0, .4);
+  }
+
+  body {
+    background: var(--ground);
+    color: var(--ink);
+    font-family: var(--body);
+    font-size: 17px;
+    line-height: 1.62;
+    padding-inline: 20px;
+    padding-block: 0;
+    -webkit-font-smoothing: antialiased;
+  }
+
+  .wrap { padding-block: 56px 96px; display: flex; flex-direction: column; gap: 46px; }
+
+  /* ---------- masthead ---------- */
+  .mast { display: flex; flex-direction: column; gap: 18px; padding: 34px 38px 38px; border-radius: 9px; color: #f3faf8; background: linear-gradient(125deg, #133a45 0%, #0a5052 72%, #0b5c59 100%); box-shadow: 0 14px 32px rgba(14, 57, 64, .14); }
+  .mast .eyebrow { color: #b8f3e5; }
+  .mast .eyebrow .sep { color: #a4d3ce; }
+  .eyebrow {
+    font-family: var(--mono); font-size: 11.5px; font-weight: 600;
+    letter-spacing: .14em; text-transform: uppercase; color: var(--accent);
+    display: flex; flex-wrap: wrap; gap: 8px 14px; align-items: baseline;
+  }
+  .eyebrow .sep { color: var(--faint); }
+  h1 {
+    font-family: var(--display); font-weight: 700; font-size: clamp(2.1rem, 6vw, 3.1rem);
+    line-height: 1.02; letter-spacing: -.028em; margin: 0; text-wrap: balance;
+  }
+  .stages { display: flex; flex-wrap: wrap; gap: 7px; margin: 0; }
+  .mast .stages span { font-family: var(--mono); font-size: 10px; letter-spacing: .04em; padding: 5px 8px; border: 1px solid rgba(209, 244, 236, .36); border-radius: 3px; background: rgba(255,255,255,.09); color: #e6f8f3; }
+  .mast .stages .active { background: #d9f1dd; border-color: #d9f1dd; color: #155344; font-weight: 600; }
+  .mast .stages .pending-gate { color: #c9e6e1; }
+  .mast .plan-revision { margin: 9px 0 0; font-family: var(--mono); font-size: 10px; letter-spacing: .03em; color: #e6f8f3; overflow-wrap: anywhere; }
+  .mast .standfirst { font-size: 1.16rem; color: #dcedea; margin: 0; }
+  .mast .mast-result { display: flex; flex-wrap: wrap; align-items: baseline; gap: 8px 24px; border-top: 1px solid rgba(216, 246, 237, .25); padding-top: 13px; font: 11px var(--mono); color: #d3ebe5; }
+  .mast .mast-result strong { color: #ffffff; font-size: 16px; }
+  .mast .mast-result a { color: #b8f3e5; margin-left: auto; }
+  .wrap > #tldr + section::before { content: "FROZEN PLAN BASELINE"; font: 600 10px var(--mono); letter-spacing: .12em; color: var(--accent); }
+
+  /* ---------- TL;DR: rewritten wholesale at each phase, never appended to ---------- */
+  .tldr {
+    border: 1px solid var(--rule);
+    border-left: 4px solid var(--accent);
+    background: var(--accent-soft);
+    border-radius: 0 4px 4px 0;
+    padding: 17px 20px 19px;
+    gap: 9px;
+  }
+  .tldr .eyebrow { color: var(--accent-ink); }
+  .tldr h2 { font-size: 1.7rem; letter-spacing: -.02em; margin: 0; color: var(--ink); }
+  .tldr-lines li { font-size: 1.02rem; line-height: 1.55; }
+  .tldr-lines { margin: 0; padding-left: 1.15em; display: flex; flex-direction: column; gap: 5px; }
+  .tldr-lines li { color: var(--ink); font-size: .95rem; }
+  .tldr-lines li::marker { color: var(--accent-ink); }
+
+  /* ---------- generic type ---------- */
+  h2 {
+    font-family: var(--display); font-weight: 600; font-size: 1.44rem;
+    letter-spacing: -.016em; margin: 0 0 4px; text-wrap: balance;
+  }
+  h3 {
+    font-family: var(--display); font-weight: 600; font-size: 1.04rem;
+    letter-spacing: -.008em; margin: 0 0 2px;
+  }
+  p { margin: 0; }
+  section { display: flex; flex-direction: column; gap: 16px; }
+  .lede { color: var(--muted); }
+  strong { font-weight: 600; }
+  code, .m { font-family: var(--mono); font-size: .855em; }
+  code { background: var(--sunk); padding: .1em .34em; border-radius: 3px; }
+  a { color: var(--accent); text-underline-offset: 3px; }
+
+  .rule { height: 1px; background: var(--rule); border: 0; margin: 0; }
+
+  /* ---------- figure strip ---------- */
+  .figs { display: grid; grid-template-columns: repeat(auto-fit, minmax(150px, 1fr)); gap: 1px; background: var(--rule); border: 1px solid var(--rule); border-radius: 4px; overflow: hidden; }
+  .fig { background: var(--surface); padding: 16px 18px; display: flex; flex-direction: column; gap: 3px; }
+  .fig .n { font-family: var(--mono); font-weight: 600; font-size: 1.5rem; letter-spacing: -.02em; font-variant-numeric: tabular-nums; }
+  .fig .n.warn { color: var(--warn); }
+  .fig .k { font-family: var(--mono); font-size: 10.5px; letter-spacing: .1em; text-transform: uppercase; color: var(--faint); }
+  .fig .s { font-size: .82rem; color: var(--muted); line-height: 1.4; }
+  .fig[data-tone="ok"] { box-shadow: inset 0 4px var(--ok); }
+  .fig[data-tone="warn"] { box-shadow: inset 0 4px var(--warn); }
+  .fig[data-tone="blue"] { box-shadow: inset 0 4px var(--series-1); }
+  .fig[data-tone="purple"] { box-shadow: inset 0 4px var(--churn); }
+  .fig[data-tone="ok"] .n { color: var(--ok); }
+  .fig[data-tone="blue"] .n { color: var(--series-1); }
+  .fig[data-tone="purple"] .n { color: var(--churn); }
+
+  /* ---------- chart ---------- */
+  .chart { background: var(--surface); border: 1px solid var(--rule); border-radius: 4px; padding: 20px 18px 14px; box-shadow: var(--shadow); }
+  .chart figcaption { font-size: .82rem; color: var(--muted); margin-top: 10px; }
+  .chart svg { display: block; width: 100%; height: auto; max-width: 100%; }
+  .ct { font-family: var(--mono); font-size: 10px; fill: var(--faint); }
+  .ct.val { fill: var(--muted); font-weight: 600; }
+  .ct.hi { fill: var(--warn); font-weight: 600; }
+
+  /* ---------- streams: one card per stream, a tone each ---------- */
+  .streams { display: grid; grid-template-columns: repeat(auto-fit, minmax(290px, 1fr)); gap: 16px; }
+  .stream, .chip { --tone: var(--accent); }
+  [data-tone="1"] { --tone: var(--series-1); }
+  [data-tone="2"] { --tone: var(--churn); }
+  [data-tone="3"] { --tone: var(--warn); }
+  [data-tone="4"] { --tone: var(--series-3); }
+  [data-tone="5"] { --tone: var(--series-5); }
+  .stream { background: var(--surface); border: 1px solid var(--rule); border-top: 4px solid var(--tone); border-radius: 5px; padding: 15px 17px 14px; display: flex; flex-direction: column; gap: 10px; box-shadow: var(--shadow); min-width: 0; }
+  .stream .top { display: flex; align-items: baseline; gap: 10px; }
+  .stream .top b { font-family: var(--display); font-weight: 600; font-size: 1.06rem; line-height: 1.25; letter-spacing: -.008em; }
+  .stream .id {
+    font-family: var(--mono); font-weight: 600; font-size: 12.5px; color: var(--tone);
+    background: color-mix(in srgb, var(--tone) 15%, transparent); border-radius: 3px; padding: 1px 7px; flex: none;
+  }
+  .stream .sum { font-size: .93rem; line-height: 1.5; }
+  .stream .mods { list-style: none; margin: 0; padding: 0; display: flex; flex-direction: column; gap: 3px; font-family: var(--mono); font-size: 11.5px; color: var(--muted); line-height: 1.55; }
+  .stream .mods li { overflow-wrap: anywhere; }
+  .stream .mods .mod { color: var(--ink); font-weight: 600; margin-right: 4px; }
+  .stream .tally { font-family: var(--mono); font-size: 10.5px; letter-spacing: .04em; color: var(--faint); }
+  .stream .exec { display: flex; flex-wrap: wrap; align-items: baseline; gap: 4px 9px; margin-top: auto; padding-top: 10px; border-top: 1px dotted var(--rule); font-size: .84rem; }
+  .stream .exec b { font-family: var(--display); font-weight: 600; }
+  .stream .exec .role { flex-basis: 100%; font-family: var(--mono); font-size: 10.5px; color: var(--faint); }
+  .stream .exec .unknown { font-style: italic; color: var(--muted); }
+  .stream .route { display: flex; flex-wrap: wrap; gap: 3px 12px; margin-top: auto; padding-top: 10px; border-top: 1px dotted var(--rule); font-family: var(--mono); font-size: 11px; color: var(--muted); }
+  .stream .route b { color: var(--ink); font-weight: 600; }
+  .stream .route .above { color: var(--warn); font-weight: 600; }
+  .stream .route .esc { flex-basis: 100%; line-height: 1.5; }
+  .stream .route + .exec { margin-top: 0; border-top: 0; padding-top: 6px; }
+  .family { font-family: var(--mono); font-size: 10px; font-weight: 600; letter-spacing: .08em; text-transform: uppercase; padding: 2px 7px; border-radius: 999px; color: var(--accent-ink); background: var(--accent-soft); }
+  .family[data-family="anthropic"] { color: var(--warn); background: var(--warn-soft); }
+  .family[data-family="openai"] { color: var(--ok); background: var(--ok-soft); }
+  .family[data-family="google"] { color: var(--series-1); background: var(--blue-soft); }
+
+  /* ---------- how it works: the design, as a lead panel ---------- */
+  .how { background: var(--surface); border: 1px solid var(--rule); border-left: 4px solid var(--accent); border-radius: 0 5px 5px 0; padding: 18px 22px; display: flex; flex-direction: column; gap: 10px; font-size: 1.02rem; line-height: 1.65; box-shadow: var(--shadow); }
+
+  /* ---------- clause table: stream chips ---------- */
+  .chip { display: inline-block; font-family: var(--mono); font-size: 11px; font-weight: 600; min-width: 1.7em; text-align: center; padding: 1px 6px; margin: 0 3px 3px 0; border-radius: 3px; color: var(--tone); background: color-mix(in srgb, var(--tone) 15%, transparent); }
+  table.clauses tbody tr:hover td { background: var(--sunk); }
+  table.clauses td:first-child { width: 58%; }
+  tr.none td { color: var(--muted); }
+  .notin { font-family: var(--mono); font-size: 10px; font-weight: 600; letter-spacing: .08em; text-transform: uppercase; color: var(--faint); border: 1px solid var(--rule); border-radius: 3px; padding: 1px 6px; margin-right: 6px; white-space: nowrap; }
+
+  /* ---------- tables ---------- */
+  .scroll { overflow-x: auto; }
+  table { border-collapse: collapse; width: 100%; font-size: .88rem; min-width: 460px; color: var(--ink); }
+  th, td { text-align: left; padding: 9px 14px 9px 0; border-bottom: 1px solid var(--rule); vertical-align: top; }
+  th { font-family: var(--mono); font-size: 10.5px; letter-spacing: .1em; text-transform: uppercase; color: var(--faint); font-weight: 600; }
+  td.who { font-family: var(--mono); font-size: .8rem; color: var(--accent); white-space: nowrap; }
+  td.who.none { color: var(--faint); white-space: normal; }
+
+  /* ---------- entry list ---------- */
+  .entries { display: flex; flex-direction: column; gap: 0; }
+  .entry { display: grid; grid-template-columns: 78px 1fr; gap: 0 16px; padding: 13px 0; border-bottom: 1px solid var(--rule); }
+  .entry:first-child { border-top: 1px solid var(--rule); }
+  .entry .tag { font-family: var(--mono); font-size: 12px; font-weight: 600; color: var(--accent); padding-top: 2px; }
+  .entry.out .tag { color: var(--faint); }
+  .entry p { font-size: .93rem; }
+  .entry .hd { font-weight: 600; }
+  .entry > * { min-width: 0; overflow-wrap: anywhere; }
+  .entries.lead .entry { grid-template-columns: 190px 1fr; }
+  .entries.lead .tag { font-family: var(--display); font-size: .98rem; color: var(--accent-ink); padding-top: 0; }
+  .entries.lead .entry > div { display: flex; flex-direction: column; gap: 6px; }
+  .entry .sub { margin: 0; padding-left: 1.1em; display: flex; flex-direction: column; gap: 3px; font-size: .9rem; color: var(--muted); }
+  .entry .sub li::marker { color: var(--accent); }
+  .entry.out .tag { color: var(--warn); text-transform: uppercase; font-size: 10.5px; letter-spacing: .1em; }
+  .entry blockquote, section > blockquote { margin: 0; padding: 4px 0 4px 16px; border-left: 3px solid var(--accent); font-style: italic; }
+
+  /* ---------- callout ---------- */
+  .call { background: var(--warn-soft); border-left: 3px solid var(--warn); border-radius: 0 4px 4px 0; padding: 15px 18px; display: flex; flex-direction: column; gap: 7px; }
+  .call h3 { color: var(--warn); }
+  .call p { font-size: .93rem; }
+
+  .note { background: var(--sunk); border-radius: 4px; padding: 15px 18px; display: flex; flex-direction: column; gap: 7px; }
+  .note p { font-size: .93rem; }
+
+  ul { margin: 0; padding-left: 1.15em; display: flex; flex-direction: column; gap: 7px; }
+  li::marker { color: var(--faint); }
+
+  footer { font-family: var(--mono); font-size: 11px; color: var(--faint); letter-spacing: .04em; line-height: 1.9; }
+
+
+  /* ---------- outcome: cost, families, buckets, backlog divergence ---------- */
+  .cost { display: grid; gap: 3px; margin-top: 4px; }
+  .cost-row { display: grid; grid-template-columns: 132px 1fr; gap: 12px; align-items: center; }
+  .cost-lab { font-family: var(--mono); font-size: 11px; color: var(--muted); text-align: right; line-height: 1.3; }
+  .cost-bar { position: relative; height: 40px; background: var(--sunk); border: 1px solid var(--rule); }
+  .cost-fill { position: absolute; inset: 0 auto 0 0; display: flex; align-items: center; }
+  .cost-fill span { font-family: var(--mono); font-size: 17px; font-weight: 600; padding-left: 11px; white-space: nowrap; }
+  .cost-saving { border-left: 3px solid var(--ok); background: var(--ok-soft); padding: 12px 15px; margin-top: 12px; display: flex; flex-direction: column; gap: 7px; }
+  .cost-saving .big { font-family: var(--mono); font-size: 23px; font-weight: 600; color: var(--ok); letter-spacing: -.02em; }
+  .fam { display: grid; grid-template-columns: 210px 1fr 96px; gap: 10px; align-items: center; font-size: 12.3px; padding: 6px 0; }
+  .fam + .fam { border-top: 1px solid var(--rule); }
+  .fam .track { height: 16px; background: var(--sunk); border: 1px solid var(--rule); position: relative; }
+  .fam .track i { position: absolute; inset: 0 auto 0 0; display: block; }
+  .fam .n { font-family: var(--mono); text-align: right; font-variant-numeric: tabular-nums; font-size: 11.5px; }
+  .hero-cf { border: 1px solid var(--ok); border-left: 4px solid var(--ok); background: var(--ok-soft); padding: 16px 18px; margin-top: 16px; display: flex; flex-direction: column; gap: 6px; }
+  .hero-cf .big { font-family: var(--mono); font-size: 29px; font-weight: 600; letter-spacing: -.03em; color: var(--ok); line-height: 1.1; }
+  .value-hero { border: 1px solid var(--rule); border-left: 5px solid var(--accent); background: linear-gradient(110deg, var(--accent-soft), var(--surface) 75%); padding: 21px 24px; border-radius: 4px; }
+  .value-hero .overline { display: block; font: 600 10px var(--mono); letter-spacing: .13em; color: var(--accent-ink); text-transform: uppercase; margin-bottom: 7px; }
+  .value-hero .claim { font-family: var(--display); font-size: 1.35rem; line-height: 1.28; font-weight: 600; }
+  .gate-ledger tr[data-state="pass"] td:first-child { border-left: 3px solid var(--ok); padding-left: 9px; }
+  .gate-ledger tr[data-state="pending"] td:first-child { border-left: 3px solid var(--warn); padding-left: 9px; }
+  .gate-ledger tr[data-state="warn"] td:first-child { border-left: 3px solid var(--churn); padding-left: 9px; }
+  .wf { display: flex; flex-direction: column; background: var(--surface); border: 1px solid var(--rule); border-radius: 4px; padding: 10px 16px; box-shadow: var(--shadow); }
+  .wf-row { display: grid; grid-template-columns: 205px 1fr 105px; gap: 14px; align-items: center; padding: 10px 0; }
+  .wf-row + .wf-row { border-top: 1px dotted var(--rule); }
+  .wf-lab { font-size: .86rem; line-height: 1.3; }
+  .wf-lab small { display: block; color: var(--muted); font-size: .75rem; }
+  .wf-track { position: relative; height: 25px; background: var(--sunk); }
+  .wf-track i { position: absolute; inset: 0 auto 0 0; display: block; border-radius: 2px; }
+  .wf-total { background: var(--series-1); }
+  .wf-actual { background: var(--accent); }
+  .wf-save { background: var(--ok); }
+  .wf-other { background: var(--churn); }
+  .wf-scenario { background: var(--warn); }
+  .wf-payment { background: var(--muted); }
+  .wf-n { font-family: var(--mono); font-size: .85rem; font-weight: 600; text-align: right; font-variant-numeric: tabular-nums; }
+  .wf-n.save { color: var(--ok); }
+  .wf-n.soft { color: var(--muted); }
+  .scenario-panel { margin-top: 18px; padding: 16px 19px; border: 1px solid var(--rule); border-left: 4px solid var(--churn); background: var(--purple-soft); }
+  .scenario-panel h3 { margin: 0 0 6px; }
+  .scenario-panel p:last-child { margin-bottom: 0; }
+  .legend { display: flex; flex-wrap: wrap; gap: 7px 18px; font: 10px var(--mono); color: var(--muted); }
+  .legend span { display: inline-flex; align-items: center; gap: 6px; }
+  .legend i { display: inline-block; width: 10px; height: 10px; }
+  .b-cr { background: var(--series-1); } .b-cw { background: var(--churn); } .b-in { background: var(--warn); } .b-out { background: var(--ok); } .b-total { background: var(--series-5); }
+  .bundle-table td:nth-child(n+2) { font-family: var(--mono); font-size: .8rem; text-align: right; }
+  .bundle-table th:nth-child(n+2) { text-align: right; }
+  .bundle-table tfoot td { font-weight: 600; background: var(--accent-soft); }
+  /* backlog burn-down: closures extend left, openings right, open stock in the centre */
+  .bl { overflow-x: auto; padding: 10px 14px; background: var(--surface); border: 1px solid var(--rule); border-radius: 4px; }
+  .bl-grid { min-width: 520px; }
+  .bl-row { display: grid; grid-template-columns: minmax(150px, 1.3fr) 1fr 84px 1fr 44px; align-items: center; font-size: 12.3px; }
+  .bl-row + .bl-row { border-top: 1px solid var(--rule); }
+  .bl-head { font-family: var(--mono); font-size: 10px; letter-spacing: .09em; text-transform: uppercase; color: var(--muted); }
+  .bl-head .bl-l { text-align: right; padding-right: 8px; }
+  .bl-head .bl-r { padding-left: 8px; }
+  .bl-lab { padding: 7px 10px 7px 0; }
+  .bl-l, .bl-r { position: relative; height: 26px; }
+  .bl-head .bl-l, .bl-head .bl-r { height: auto; }
+  .bl-l i { position: absolute; right: 0; top: 7px; height: 12px; background: var(--ok); display: block; }
+  .bl-r i { position: absolute; left: 0; top: 7px; height: 12px; background: var(--warn); display: block; }
+  .bl-c { font-family: var(--mono); text-align: center; font-weight: 600; border-left: 2px solid var(--ink); border-right: 2px solid var(--ink); padding: 5px 0; }
+  .bl-head .bl-c { border: 0; font-weight: 600; }
+  .bl-n { font-family: var(--mono); text-align: right; color: var(--muted); font-variant-numeric: tabular-nums; }
+  .bl-n.down { color: var(--ok); }
+  .bl-n.up { color: var(--warn); }
+  .bl-row.bl-total { border-top: 2px solid var(--ink); font-weight: 600; }
+
+  /* scorecard: one tile per headline metric, each a link to its definition */
+  .scorecard { display: grid; grid-template-columns: repeat(auto-fit, minmax(128px, 1fr)); grid-auto-rows: auto; gap: 1px; background: var(--rule); border: 1px solid var(--rule); border-radius: 4px; overflow: hidden; }
+  .scorecard .tile { background: var(--surface); padding: 14px 15px 15px; display: grid; grid-row: span 3; grid-template-rows: subgrid; row-gap: 3px; align-content: start; color: var(--ink); text-decoration: none; box-shadow: inset 0 4px var(--accent); }
+  .scorecard .tile:hover, .scorecard .tile:focus-visible { background: var(--accent-soft); }
+  .scorecard .tile:focus-visible { outline: 2px solid var(--accent); outline-offset: -2px; }
+  .scorecard .k { font-family: var(--mono); font-size: 10px; letter-spacing: .1em; text-transform: uppercase; color: var(--ink); font-weight: 600; }
+  .scorecard .n { font-family: var(--mono); font-weight: 600; font-size: 1.42rem; letter-spacing: -.02em; font-variant-numeric: tabular-nums; color: var(--ink); line-height: 1.15; }
+  .scorecard .s { font-size: .8rem; color: var(--ink); line-height: 1.35; }
+  .scorecard .tile[data-tone="ok"] { box-shadow: inset 0 4px var(--ok); }
+  .scorecard .tile[data-tone="ok"] .n { color: var(--ok); }
+  .scorecard .tile[data-tone="warn"] { box-shadow: inset 0 4px var(--warn); }
+  .scorecard .tile[data-tone="warn"] .n { color: var(--warn); }
+
+  /* human added value: the six-dimension scores per redirect */
+  .hav td.d { font-family: var(--mono); text-align: center; font-variant-numeric: tabular-nums; }
+  .hav th.d { text-align: center; }
+  .def { font: 11px var(--mono); color: var(--muted); }
+  @media (max-width: 560px) {
+    .cost-row, .wf-row { grid-template-columns: 1fr; }
+    .cost-lab { text-align: left; }
+    .wf-n { text-align: left; }
+    .fam { grid-template-columns: 1fr; gap: 4px; }
+  }
+
+  @media (max-width: 480px) {
+    body { font-size: 16px; }
+    .entry, .entries.lead .entry { grid-template-columns: 1fr; gap: 4px; }
+    .mast { padding: 25px 22px 28px; }
+  }
+
+  /* ---------- a section not yet written -------------------------------------
+     Every section of this template ships PRESENT and COLLAPSED. An artefact
+     that silently omits a section reads as complete; one that shows the
+     section's name and says "not written yet" tells the Orchestrator what is
+     missing, which is the whole reason the sections are enumerated.
+
+     To populate: delete `class="pending"` from the <section> and replace the
+     <p class="todo"> with the content. Nothing else changes.                 */
+  section.pending { gap: 6px; opacity: .72; }
+  section.pending > *:not(h2):not(.todo) { display: none; }
+  section.pending h2 { font-size: 1.06rem; color: var(--muted); font-weight: 600; }
+  section.pending h2::after {
+    content: " — not written yet"; font-family: var(--mono); font-size: 10.5px;
+    letter-spacing: .09em; text-transform: uppercase; color: var(--faint);
+    font-weight: 600; white-space: nowrap;
+  }
+  .todo {
+    font-size: .88rem; color: var(--muted); border-left: 2px solid var(--rule);
+    padding: 2px 0 2px 12px;
+  }
+  section:not(.pending) > .todo { display: none; }
+</style>
+
+<div class="wrap">
+
+  <header class="mast">
+    <div class="eyebrow">
+      <span>Burst plan &middot; round 1</span><span class="sep">/</span>
+      <!-- RENDER:BEGIN repo -->
+      <span>PZ2</span>
+    <!-- RENDER:END repo -->
+      <span class="sep">/</span>
+      <span>2026-12-13</span><span class="sep">/</span>
+      <!-- RENDER:BEGIN stamp -->
+      <span data-stage="Planning">Produced at Planning &middot; gate 1</span>
+    <!-- RENDER:END stamp -->
+    </div>
+    <!-- RENDER:BEGIN stages -->
+    <nav class="stages" aria-label="Burst evidence gates"><span class="active">1 · Plan active</span><span class="pending-gate">2 · Build pending</span><span class="pending-gate">3 · Probe pending</span><span class="pending-gate">4 · Steer pending</span><span class="pending-gate">5 · Ship pending</span></nav>
+    <!-- RENDER:END stages -->
+    <!-- RENDER:BEGIN plan-revision -->
+      <p class="plan-revision">Plan record <code>round_1/plan.md</code> &middot; revision 0 &middot; sha256 <code>ad2da767c749df3c5fd2f49cb67867c28cbb8b22bdc001159af4d9a4fa5e319a</code></p>
+    <!-- RENDER:END plan-revision -->
+    <h1>Burst 1: booking intake and wallboard</h1>
+    <p class="standfirst">Airbnb bookings reach the system today only through a process on John's laptop. This burst reads them from a dedicated Gmail mailbox on the server instead, models rooms as bookable units so pairs are handled, and puts a read-only wallboard in the kitchen. Whole-system design: <a href="https://claude.ai/artifact/6ahQRwMzZVU1kgun1EydEy">target design and build plan</a>.</p>
+  </header>
+
+  <section id="scorecard" class="pending">
+    <h2>AI-gile scorecard</h2>
+    <p class="todo">Rendered by <code>scripts/ag-artefact-render</code>.</p>
+    <!-- RENDER:BEGIN scorecard -->
+    <div class="scorecard">
+      <a class="tile" data-metric="money-saved" href="https://p33-acc-prod.up.railway.app/wiki/reference/headline-metrics.html#term-headline-metrics-money-saved"><span class="k">Money saved</span><span class="n">[%]</span><span class="s">[$ saved: $ actual vs $ Base Case at model]</span></a>
+      <a class="tile" data-metric="human-added-value" href="https://p33-acc-prod.up.railway.app/wiki/reference/headline-metrics.html#term-headline-metrics-human-added-value"><span class="k">Human added value</span><span class="n">[n]</span><span class="s">[redirects that changed the work; AI errors caught]</span></a>
+      <a class="tile" data-metric="single-family-problems-avoided" href="https://p33-acc-prod.up.railway.app/wiki/reference/headline-metrics.html#term-headline-metrics-single-family-problems-avoided"><span class="k">Single-family problems avoided</span><span class="n">[n]</span><span class="s">[of which Critical]</span></a>
+      <a class="tile" data-metric="delivered" href="https://p33-acc-prod.up.railway.app/wiki/reference/headline-metrics.html#term-headline-metrics-delivered"><span class="k">Delivered</span><span class="n">[n / N]</span><span class="s">[streams, incl. added]</span></a>
+      <a class="tile" data-metric="backlog-burn-down" href="https://p33-acc-prod.up.railway.app/wiki/reference/headline-metrics.html#term-headline-metrics-backlog-burn-down"><span class="k">Backlog burn-down</span><span class="n">[&minus;n]</span><span class="s">[open a &rarr; b]</span></a>
+      <a class="tile" data-metric="verified" href="https://p33-acc-prod.up.railway.app/wiki/reference/headline-metrics.html#term-headline-metrics-verified"><span class="k">Verified</span><span class="n">[n]</span><span class="s">[tests in cited evidence]</span></a>
+    </div>
+    <!-- RENDER:END scorecard -->
+  </section>
+
+  <!-- TLDR:BEGIN -->
+  <section id="tldr" data-phase="Plan" class="tldr">
+    <h2>TL;DR</h2>
+    <p class="eyebrow">As of: Plan &middot; 2026-12-13</p>
+    <ul class="tldr-lines">
+      <li>Bookings, cancellations and guest messages will arrive by themselves from a free Gmail mailbox, instead of from a program on John's laptop.</li>
+      <li>The plan has been through one independent review: 14 findings (2 Critical), all checked against the code and all fixed in this round-1 plan. Nothing is built yet.</li>
+      <li>The two Critical fixes: bookings reach the right state whatever order Airbnb's emails arrive in, and a guest's name alone never links two bookings. Rooms become bookable units, so a pair blocks both rooms.</li>
+      <li>Next: Tom rules on five named decisions (D5, whether real guest data may live in a private runtime database, changes the charter), approves or redirects, and creates the Gmail account.</li>
+    </ul>
+  </section>
+  <!-- TLDR:END -->
+
+  <section>
+    <h2>Plan figures</h2>
+    <div class="figs"><div class="fig"><span class="k">Ingestion code in the repo</span><span class="n">0</span><span class="s">lines; bookings came from John's laptop</span></div><div class="fig"><span class="k">RMS tables already defined</span><span class="n">4</span><span class="s">bookings, message, msg_cat, t_notifications</span></div><div class="fig"><span class="k">Rooms in the demo data</span><span class="n">3</span><span class="s">Ndovu, Klipspringer, Tembo; no room table yet</span></div><div class="fig"><span class="k">Test suites passing at base</span><span class="n">4 / 4</span><span class="s">receipt at 888bc524</span></div></div>
+  </section>
+
+  <section>
+    <h2>The rulings this plan is built on</h2>
+    <!-- RENDER:BEGIN plan-rulings -->
+<p class="lede">Tom (Orchestrator), 12-13 Dec 2026, by voice: replace John&#x27;s laptop-based Airbnb intake, which will not survive production. Airbnb has no API for individual hosts, so use Airbnb&#x27;s emails as the interim route, read from a free hosted Gmail account the server can access directly; a channel manager is the later production route. Get John&#x27;s historic Airbnb emails as a dataset (email sent by Tom). Design the room data structure, including rooms let together in pairs. Later: a calendar of reservations, chargeable services (rooms, meals, drinks, trips), chat ordering with guest confirmation (Telegram for the prototype, WhatsApp later), invoices raised and approved through chat, a kitchen wallboard on the house&#x27;s Linux box showing every guest, arrival, order and special request, and a rethink of the current unusable screens. Get the design right before building. No AGV ids, Issue numbers or bundles were named.</p>
+    <!-- RENDER:END plan-rulings -->
+  </section>
+
+  <section>
+    <h2>How it works</h2>
+    <!-- RENDER:BEGIN plan-how -->
+<div class="how"><p>1. <strong>Migrations (schema).</strong> <code>migrations/NNNN_name.sql</code> run in name order. For each, the runner executes one script <code>BEGIN; &lt;file&gt;; INSERT INTO schema_migrations ...; COMMIT;</code>, so the schema change and its record commit together or not at all, and a recorded migration is never run again. 0001 creates the RMS tables with <code>IF NOT EXISTS</code> (they exist on John&#x27;s master DB, not on a fresh one), then the new tables and columns. 2. <strong>One cancellation rule (schema).</strong> <code>bookings.status</code> is the only rule. 0001 backfills <code>status=&#x27;cancelled&#x27;</code> for every booking the existing message-text rule (<code>todos.BOOKING_CANCELLED</code>) finds cancelled, before that rule is removed; <code>todos.py</code>, <code>dbbrowser.py</code> and <code>nl2sql.py</code> then read <code>bookings.status</code>. The ingest store also gives cancellation emails the &#x27;Cancellation&#x27; notification type, so John&#x27;s own queries keep working. 3. <strong>Rooms and units (schema).</strong> A guest books a unit; a unit is one room or a set of rooms let together. Occupancy is computed per room through <code>unit_room</code>, so two units sharing a room never both show free. A booking finds its unit by <code>unit.airbnb_listing_name</code> = the email&#x27;s listing name (set in the back office from John&#x27;s answers; the demo DB seeds three rooms, a unit each and one pair). A booking whose listing matches no unit is stored with <code>unit_id</code> NULL, counted unresolved, listed on the mail-import page and shown in the board&#x27;s Unassigned panel, never silently left off. 4. <strong>Events (ingest).</strong> Every source yields <code>ReservationEvent</code>s; the store consumes only events. <code>MailboxSource</code> reads Airbnb emails over IMAP SSL with the app password, read-only (no flags changed, no deletes), and turns each into an event through <code>ingest/airbnb.py</code>. <code>EmlDirSource</code> does the same for a folder of <code>.eml</code> files. A channel manager later becomes a source that emits events directly from its API; <code>FakeEventSource</code> proves that path with no email involved. 5. <strong>Identity (ingest).</strong> The confirmation code (<code>HM</code> + 8 characters) is the only booking identity. A guest is the one linked to that booking; a new booking with no linked guest creates a new guest, and a name alone never links two bookings to one guest (merging is a back-office act in Burst 5). A guest message links to a booking by confirmation code, or by guest name plus listing plus stay dates when that yields exactly one booking; anything ambiguous is stored <code>unresolved</code> and listed. 6. <strong>Ordering (ingest).</strong> After each run, every confirmation code the run touched is reconciled from all its stored events in <code>occurred_at</code> order (the email&#x27;s Date header): the latest of confirmed or changed sets dates and amounts, and a cancellation stands unless a later confirmation re-books it. A cancellation that arrives before its confirmation waits, unresolved, and is applied when the confirmation lands. The result is the same in any delivery order and on any re-import. 7. <strong>Reprocessing (ingest).</strong> Each email&#x27;s raw source is kept in <code>message.raw_source</code>. <code>python -m ingest reprocess --unrecognised</code> re-parses stored emails with the current parser and reconciles what they touch, so a parser fix repairs emails already stored. <code>calibrate &lt;dir&gt;</code> runs the parser over a private folder and prints only counts and the subjects&#x27; shapes (codes and names masked), never guest data. 8. <strong>Unattended running (ingest).</strong> <code>python -m ingest watch</code> polls every <code>PZ2_MAIL_EVERY</code> seconds and survives a failed poll (records it, sleeps, retries). In this burst it runs on Tom&#x27;s Mac as a second entry in <code>.claude/launch.json</code> beside the app, owned by whoever starts the app; README gives the command. Burst 6 makes it a hosted Railway service with restart on failure. The board&#x27;s stale warning (no successful run for 30 minutes) is what tells the kitchen it has stopped. 9. <strong>Wallboard (board).</strong> <code>/board</code> is role-gated like every screen: 0002 adds a Wallboard role, and a kiosk user holding only that role signs in once on the kitchen box; that role&#x27;s session lasts 90 days. It shows today&#x27;s arrivals, departures, every room with its current guest, an Unassigned panel, the next 7 days, the page&#x27;s own time and the stale warning. Large type, dark background, refresh every 60 seconds, no controls, no amounts. 10. <strong>Screens (board).</strong> The guest Messages window lists that guest&#x27;s messages, newest first. <code>/mail-import</code> shows the last 20 runs, totals, and the unrecognised and unresolved emails, with a Fetch now button; with no mail settings it says so instead of failing.</p><p>### Input-shape matrix (ingest and board)</p><p>| Input | Outcome | Test | |---|---|---| | Confirmation with a new code | booking and a new guest created, message linked | yes | | Confirmation for a known code with later changed dates | booking updated, message linked | yes | | Older confirmation arriving after a newer change | ignored for state (older <code>occurred_at</code>), message linked | yes | | Cancellation, known code | booking status cancelled | yes | | Cancellation before its confirmation | stored unresolved, applied when the confirmation lands; final status cancelled | yes | | Re-booking confirmation after a cancellation | status confirmed again | yes | | Two guests with the same name, different codes | two guests, two bookings, nothing shared | yes | | Repeat guest, new code | new guest row; no automatic merge | yes | | Guest message with a code | linked to that booking and its guest | yes | | Guest message, name plus listing plus dates match exactly one booking | linked | yes | | Guest message matching none or several | stored unresolved, listed | yes | | Listing name matching no unit | booking stored with no unit, counted unresolved, on the Unassigned panel | yes | | Airbnb email of an unknown type | stored raw, unrecognised; becomes linked after a parser fix and <code>reprocess</code> | yes | | Same Message-ID seen again | skipped, counted duplicate | yes | | No Message-ID header | id = SHA-256 of date, sender, subject and body | yes | | Malformed or undecodable MIME | stored with what decodes, unrecognised; the run continues | yes | | Sender not an Airbnb address | skipped, counted, not stored | yes | | Non-email event from <code>FakeEventSource</code> | booking stored exactly as from email | yes | | IMAP login fails or server unreachable | run records the error; <code>fetch</code> exits 1; <code>watch</code> sleeps and retries; board shows the stale warning | yes | | Mail settings unset | <code>default_source()</code> is None; Fetch now and CLI say so, exit 2 | yes | | Migration with a failing statement | no schema change and no record; a fixed retry succeeds | yes | | <code>/board</code> not signed in | redirect to login | yes | | <code>/board</code> signed in without Wallboard, Director or Sysadmin | 403 | yes | | <code>/board</code> as Wallboard user | 200 | yes |</p></div>
+    <!-- RENDER:END plan-how -->
+  </section>
+
+  <section>
+    <h2>Streams</h2>
+    <!-- RENDER:BEGIN plan-streams -->
+<div class="streams"><div class="stream" data-tone="0"><div class="top"><span class="id">schema</span><b>migrations, rooms, units and the one cancellation rule</b></div><p class="sum"><code>migrate.apply(conn) -&gt; list[str]</code> (applied names, in order).</p><ul class="mods"><li><span class="mod">root</span> migrate, manage, schema_for_tests, seed_demo +5</li><li><span class="mod">migrations</span> 0001_rooms_units_ingest</li><li><span class="mod">.aigile</span> test-suites</li><li><span class="mod">tests</span> 3 test files</li></ul><div class="tally">14 files &middot; 3 new</div><div class="route"><span>Work class <b>implement</b> (builder rung)</span><span>Rung <b>builder</b></span></div><div class="exec"><span class="family" data-family="anthropic">Anthropic</span><b title="claude-sonnet-5-5">Claude Sonnet 5.5</b> <span class="unknown">planned</span><span class="role">builder</span></div></div>
+<div class="stream" data-tone="1"><div class="top"><span class="id">ingest</span><b>the reservation-event reader</b></div><p class="sum"><code>ReservationEvent(kind, confirmation_code, guest_name, listing_name, check_in, check_out, party, guest_paid, payout, currency, occurred_at, source_msg_id, text, raw)</code> ...</p><ul class="mods"><li><span class="mod">ingest</span> __init__, __main__, sources, airbnb +1</li><li><span class="mod">root</span> README, AIGILE_DESIGN</li><li><span class="mod">.claude</span> launch</li><li><span class="mod">tests</span> 2 test files</li></ul><div class="tally">10 files &middot; 7 new</div><div class="route"><span>Work class <b>implement</b> (builder rung)</span><span>Rung <b>builder</b></span></div><div class="exec"><span class="family" data-family="anthropic">Anthropic</span><b title="claude-sonnet-5-5">Claude Sonnet 5.5</b> <span class="unknown">planned</span><span class="role">builder</span></div></div>
+<div class="stream" data-tone="2"><div class="top"><span class="id">board</span><b>wallboard and screens</b></div><p class="sum"><code>GET /board</code> (Wallboard, Director and Sysadmin roles).</p><ul class="mods"><li><span class="mod">root</span> board, mail_import, guests, app +1</li><li><span class="mod">templates</span> board, mail_import, guest_related</li><li><span class="mod">migrations</span> 0002_wallboard_role</li><li><span class="mod">tests</span> 2 test files</li></ul><div class="tally">11 files &middot; 6 new</div><div class="route"><span>Work class <b>implement **Shared files:** `AIGILE_DESIGN.md` - each stream appends only its own named section; the coordinator merges at integration. `CHANGELOG.md` - written once by the coordinator at integration. `migrations/` - schema owns 0001, board owns 0002; the runner applies both in name order. **Integration gate:** all suites pass offline (`python3 -m pytest`); `python3 seed_demo.py --force` builds a demo DB whose `/board`, signed in as the Wallboard user, shows arrivals, departures, every room and an Unassigned panel; the fixture folder imported in forward order, reversed order and twice gives the same booking states; a fixture cancellation marks its booking cancelled on the board, the home screen and the database browser alike; a watcher with `--max-cycles 2` picks up a message injected between cycles with no manual step; `migrate.apply` on a copy of the demo DB applied twice applies nothing the second time. **Capability claim:** the burst may claim real-mail intake only with a private calibration report against John&#x27;s export (counts by event kind, unrecognised count, unresolved count, no guest data). Without the export by probe, it claims synthetic intake and calibration becomes Burst 2&#x27;s first item. **Deferred to next Burst:** calendar, running tabs, orders and services (Burst 2); Telegram bots (Bursts 3, 4); back office redesign and guest merge (Burst 5); Railway, the watcher as a hosted service, kiosk setup and John&#x27;s data migration (Burst 6).</b></span><span>Rung <b>builder</b></span></div><div class="exec"><span class="family" data-family="anthropic">Anthropic</span><b title="claude-sonnet-5-5">Claude Sonnet 5.5</b> <span class="unknown">planned</span><span class="role">builder</span></div></div></div>
+    <!-- RENDER:END plan-streams -->
+  </section>
+
+  <section>
+    <h2>Which stream discharges each clause</h2>
+    <!-- RENDER:BEGIN plan-clauses -->
+<div class="scroll"><table class="clauses"><thead><tr><th>Clause</th><th>Stream</th></tr></thead><tbody><tr><td>C1 Read Airbnb emails from a hosted Gmail mailbox into bookings, guests and messages</td><td class="who">ingest</td></tr><tr><td>C2 Email is interim; the source must be swappable for a channel manager</td><td class="who">ingest</td></tr><tr><td>C3 John&#x27;s historic Airbnb emails: private parser calibration in this burst</td><td class="who">ingest</td></tr><tr class="none"><td>C3b Import John&#x27;s history into a live database</td><td><span class="notin">not in this burst</span> needs ruling D5 first; if D5 allows it before probe, ingest&#x27;s <code>import</code> command does it, else Burst 6</td></tr><tr><td>C4 Room data structure, including rooms let together</td><td class="who">schema</td></tr><tr><td>C5 Kitchen wallboard showing guests, arrivals and rooms</td><td class="who">board</td></tr><tr class="none"><td>C6 Wallboard shows orders and special requests</td><td><span class="notin">not in this burst</span> orders do not exist until Burst 2 (target design roadmap)</td></tr><tr class="none"><td>C7 Calendar view of reservations</td><td><span class="notin">not in this burst</span> Burst 2 (target design roadmap)</td></tr><tr class="none"><td>C8 Chargeable services: rooms, meals, drinks, trips</td><td><span class="notin">not in this burst</span> Burst 2 (target design roadmap)</td></tr><tr class="none"><td>C9 Chat ordering and invoices with approval (Telegram, later WhatsApp)</td><td><span class="notin">not in this burst</span> Bursts 3 and 4 (target design roadmap)</td></tr><tr class="none"><td>C10 Rethink the unusable screens</td><td><span class="notin">not in this burst</span> Burst 5, design mockups first (target design roadmap)</td></tr><tr class="none"><td>C11 Create the Gmail account</td><td><span class="notin">not in this burst</span> Tom does it: Google requires phone verification and a CAPTCHA</td></tr><tr class="none"><td>C12 Emails to John</td><td><span class="notin">not in this burst</span> drafted in Tom&#x27;s Gmail outside the code</td></tr></tbody></table></div>
+    <!-- RENDER:END plan-clauses -->
+  </section>
+
+  <section>
+    <h2>Integration gate</h2>
+    <!-- RENDER:BEGIN plan-integration -->
+<div class="how"><p>all suites pass offline (<code>python3 -m pytest</code>); <code>python3 seed_demo.py --force</code> builds a demo DB whose <code>/board</code>, signed in as the Wallboard user, shows arrivals, departures, every room and an Unassigned panel; the fixture folder imported in forward order, reversed order and twice gives the same booking states; a fixture cancellation marks its booking cancelled on the board, the home screen and the database browser alike; a watcher with <code>--max-cycles 2</code> picks up a message injected between cycles with no manual step; <code>migrate.apply</code> on a copy of the demo DB applied twice applies nothing the second time.</p></div>
+    <!-- RENDER:END plan-integration -->
+  </section>
+
+  <section>
+    <h2>Deferred, with the reason</h2>
+    <!-- RENDER:BEGIN plan-deferred -->
+<div class="how"><p>calendar, running tabs, orders and services (Burst 2); Telegram bots (Bursts 3, 4); back office redesign and guest merge (Burst 5); Railway, the watcher as a hosted service, kiosk setup and John&#x27;s data migration (Burst 6).</p></div>
+    <!-- RENDER:END plan-deferred -->
+  </section>
+
+  <section>
+    <h2>Why, against the constraints</h2>
+    <!-- RENDER:BEGIN plan-constraints -->
+<div class="how"><p><strong>CHARTER alignment:</strong> Objective &quot;Guest messages window wired to the message table&quot; (delivered by Stream board). Prepares &quot;Deploy to Railway&quot;. Needs two Orchestrator rulings on the CHARTER before live mail is connected (D5 real data) and, only if the secret-link option is chosen, before the board ships (D3). Two new Objectives are proposed (D4): &quot;Bookings arrive automatically from Airbnb email (interim; channel manager later)&quot; and &quot;Kitchen wallboard of the residence&quot;.</p><p>Real guest data never enters the repo or its tests: the GitHub repo is public by Orchestrator decision. Whether real data may sit in a separate runtime database at all is a CHARTER constraint today (&quot;this fork holds synthetic data only&quot;), so live mail is connected only after ruling D5; until then the mailbox reader is built and tested on synthetic mail only, and <code>calibrate</code> reads John&#x27;s export without storing it. The IMAP reader never changes or deletes mail, because the mailbox also forwards to John and is his record. A name never establishes identity, because the existing <code>guest.fullname</code> is not unique and wrong links survive every re-import.</p></div>
+    <!-- RENDER:END plan-constraints -->
+  </section>
+
+  <section>
+    <h2>Alternatives discarded</h2>
+    <!-- RENDER:BEGIN plan-alternatives -->
+<div class="entries"><div class="entry out"><span class="tag">lost</span><p><span class="hd">Direct Airbnb API.</span> not open to individual hosts.</p></div><div class="entry out"><span class="tag">lost</span><p><span class="hd">iCal feed.</span> free and official, but dates only; no guest names, amounts or messages.</p></div><div class="entry out"><span class="tag">lost</span><p><span class="hd">Inbound-email webhook (Postmark, Mailgun).</span> pushes instead of polling, but needs a public address and a paid or domain-verified plan; IMAP works from Tom&#x27;s Mac today.</p></div><div class="entry out"><span class="tag">lost</span><p><span class="hd">Sources yielding raw email bytes.</span> the first draft&#x27;s boundary; a channel manager delivers events, not emails, so the boundary moved to <code>ReservationEvent</code>.</p></div><div class="entry out"><span class="tag">lost</span><p><span class="hd">Matching guests by name.</span> simpler, but links namesakes; the confirmation code is the only identity Airbnb gives.</p></div><div class="entry out"><span class="tag">lost</span><p><span class="hd">Room as the bookable thing, pairs as a tag.</span> cannot stop a pair and one of its rooms both showing free; units with a room list can.</p></div><div class="entry out"><span class="tag">lost</span><p><span class="hd">Secret-link wallboard.</span> no kiosk login, but breaks the role-gating Hard Spec; kept as the D3 alternative.</p></div><div class="entry out"><span class="tag">lost</span><p><span class="hd">One stream.</span> ingest and board write disjoint files once the schema is fixed, so they run in parallel after it.</p></div><div class="entry out"><span class="tag">lost</span><p><span class="hd">Migrations in manage.py only.</span> the runner is imported by seed_demo and the tests as well, so it lives in its own module.</p></div></div>
+    <!-- RENDER:END plan-alternatives -->
+  </section>
+
+  <hr class="rule">
+
+  <section>
+    <p class="eyebrow">Part two <span class="sep">&middot;</span> written as the burst runs</p>
+    <h2>What it turned into</h2>
+    <p class="todo">The plan above stays as written; the outcome follows.</p>
+  </section>
+
+  <section class="pending">
+    <h2>Outcome</h2>
+    <p class="todo">One <code>.value-hero</code> sentence: the measured result in the Orchestrator\'s terms, then the probe, steer and ship verdicts in one line. The run chart below is rendered.</p>
+    <!-- RENDER:BEGIN test-history -->
+    <figure class="run-history"><svg viewBox="0 0 640 150" role="img" aria-label="Test runs this burst"></svg></figure>
+    <!-- RENDER:END test-history -->
+  </section>
+
+  <section class="pending">
+    <h2>F.I.R.S.T.</h2>
+    <p class="todo">Rendered by <code>scripts/ag-artefact-render</code>.</p>
+    <!-- RENDER:BEGIN first -->
+    <div class="figs"><div class="fig"><span class="k">[property]</span><span class="n">[figure]</span><span class="s">[one line]</span></div></div>
+    <!-- RENDER:END first -->
+  </section>
+
+  <section class="pending">
+    <h2>Gate ledger</h2>
+    <p class="todo">Rendered by <code>scripts/ag-artefact-render</code>.</p>
+    <!-- RENDER:BEGIN gate-ledger -->
+    <div class="scroll"><table class="gate-ledger"><tr><th>Gate</th><th>Result</th><th>Evidence</th><th>Next action</th></tr><tr data-state="pending"><td>[gate]</td><td></td><td></td><td></td></tr></table></div>
+    <!-- RENDER:END gate-ledger -->
+  </section>
+
+  <section class="pending">
+    <h2>The finding the plan did not contain</h2>
+    <p class="todo">What the burst learned that its own plan did not predict, one bullet each. If the plan predicted everything, say so - but check first.</p>
+  </section>
+
+  <section class="pending">
+    <h2>Where the bill went</h2>
+    <p class="todo">Rendered by <code>scripts/ag-artefact-render</code>.</p>
+    <!-- RENDER:BEGIN cost -->
+    <div class="wf"><div class="wf-row"><span class="wf-lab"><strong><a href="https://p33-acc-prod.up.railway.app/wiki/reference/cost-waterfall-terms.html#term-cost-waterfall-terms-base-case">Base Case</a></strong></span><div class="wf-track"><i class="wf-total" style="left:0;width:100%"></i></div><span class="wf-n">[$]<small>100%</small></span></div></div>
+    <!-- RENDER:END cost -->
+  </section>
+
+  <section class="pending">
+    <h2>Where the work actually ran</h2>
+    <p class="todo">Rendered by <code>scripts/ag-artefact-render</code>; at most one sentence of reading may follow.</p>
+    <!-- RENDER:BEGIN routes -->
+    <figure class="mm spend-chart"><svg viewBox="0 0 640 230" role="img" aria-label="Cumulative spend by model"></svg></figure>
+    <!-- RENDER:END routes -->
+  </section>
+
+  <section class="pending">
+    <h2>Where the delegated bill went</h2>
+    <p class="todo">The <code>.hero-cf</code> ratio (delegates' actual against the same tokens at the frontier), then the delegate billing buckets. If the context-isolation join is not captured, one line saying it is unmeasured.</p>
+    <div class="hero-cf"><span class="big">[$ actual : $ at frontier]</span></div>
+  </section>
+
+  <section class="pending">
+    <h2>What a single-family build would have shipped</h2>
+    <p class="todo">Rendered by <code>scripts/ag-artefact-render</code>.</p>
+    <!-- RENDER:BEGIN findings -->
+    <div class="figs"><div class="fig"><span class="k">Would have reached dev</span><span class="n">[n]</span><span class="s">counted findings</span></div></div>
+    <!-- RENDER:END findings -->
+  </section>
+
+  <section class="pending">
+    <h2>Human added value</h2>
+    <p class="todo">Rendered by <code>scripts/ag-artefact-render</code> from feedback.md and the per-phase feedback-review records, one row per phase.</p>
+    <!-- RENDER:BEGIN hav -->
+    <p class="def hav">Not scored yet: /ag-hav scores the captured redirects at each phase boundary (plan approval, build end, probe).</p>
+    <!-- RENDER:END hav -->
+  </section>
+
+  <section class="pending">
+    <h2>Backlog delta, by bundle</h2>
+    <p class="todo">Rendered by <code>scripts/ag-artefact-render</code>; the closed and opened ids may follow.</p>
+    <!-- RENDER:BEGIN backlog -->
+    <div class="bl"><div class="bl-grid">
+      <div class="bl-row bl-head"><div></div><div class="bl-l">&larr; closed</div><div class="bl-c">open</div><div class="bl-r">opened &rarr;</div><div class="bl-n">net</div></div>
+      <div class="bl-row"><div class="bl-lab">[bundle]</div><div class="bl-l"><i style="width:0%"></i></div><div class="bl-c">[a &rarr; b]</div><div class="bl-r"><i style="width:0%"></i></div><div class="bl-n">[net]</div></div>
+      <div class="bl-row bl-total"><div class="bl-lab">All bundles</div><div></div><div class="bl-c">[a &rarr; b]</div><div></div><div class="bl-n">[net]</div></div>
+    </div></div>
+    <!-- RENDER:END backlog -->
+  </section>
+
+  <section class="pending">
+    <h2>Incidents</h2>
+    <p class="todo">Everything that went wrong and was recovered, one bullet each.</p>
+  </section>
+
+  <section class="pending">
+    <h2>The ship window</h2>
+    <p class="todo">What landed after the last review, as a list of commits and what each fixed. Delete this section if nothing did.</p>
+  </section>
+
+  <footer>
+    <!-- RENDER:BEGIN planner -->
+    Planner: anthropic/claude-cli/opus (Builder seat, profile claude-codex-opencode) &middot; state READY<br>
+    <!-- RENDER:END planner -->
+    Plan record: AIGILE_PLAN/current/round_0/plan.md<br>
+    Template: templates/burst-artefact.template.html
+  </footer>
+
+</div>

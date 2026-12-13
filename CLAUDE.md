@@ -128,7 +128,9 @@ Before executing any `ag-` skill (`ag-plan`, `ag-probe`, `ag-ship`, `ag-resume`,
   `ag-init --refresh-marker` refresh of a stale or absent marker is not a stop: preflight
   prints `WARNING: ag-preflight init marker` and `PREFLIGHT_OK`. Exit 32 is a Suspended
   repo - resume with `ag-phase transition <root> Idle`. Exit 31 is an install whose clone is
-  gone - restore it, or `ag-setup --develop` another.
+  gone - restore it, or `ag-setup --develop` another. Exit 33 is `LOCAL_FALLBACK_TO_PAID`: a
+  seat declared local would run on a paid cloud model - make the local endpoint reachable,
+  or choose a profile whose seat is local (`ag-driver profile set <id>`).
 
 ### The model and the cycle
 
@@ -262,8 +264,9 @@ goes in the message body only when no artefact exists for it.** Tool output is e
 that the command ran, never delivery of the artefact.
 
 Mandatory gates are never optional - state the gate, its evidence or failure, and
-the compliant route forward. If none exists, request an explicit Orchestrator
-exception and record it in `AIGILE_DECISIONS.md`.
+the compliant route forward. If none exists, the Orchestrator may grant an exception,
+recorded in `AIGILE_DECISIONS.md`. No gate reads that file: a recorded exception never
+opens a gate, and a refused probe edge is resolved in `Producing`.
 
 **A `/goal` or `/loop` directive never overrides a gate.** Contract:
 `docs/standing/goal-loop-contract.md`.
