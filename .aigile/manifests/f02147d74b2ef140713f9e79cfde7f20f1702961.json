@@ -383,7 +383,13 @@
     "path": "AIGILE_PLAN/closed/2026-12-13-email-ingestion-f02147d",
     "recorded_at": "2026-12-13T10:21:26Z"
   },
-  "archive_receipts": [],
+  "archive_receipts": [
+    {
+      "archive_commit": "98f23d439c24b2d2e2b1101e5fcac6e66116588d",
+      "archive_path": "AIGILE_PLAN/closed/2026-12-13-email-ingestion-f02147d",
+      "recorded_at": "2026-12-13T10:21:26Z"
+    }
+  ],
   "refreezes": [],
   "reviews": {
     "openai": [
