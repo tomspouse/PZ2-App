@@ -135,9 +135,18 @@ check("Sysadmin -> 200", sysadm.get("/board").status_code == 200)
 print("Wallboard-only user is fenced in:")
 for url in ("/guests/", "/pricelist/", "/db/", "/mail-import", "/invoices/new",
             "/invoices/approvals"):
-    check(f"kiosk cannot open {url}", kiosk.get(url).status_code in (403, 404))
+    r = kiosk.get(url)
+    check(f"kiosk cannot open {url}",
+          r.status_code in (403, 404) or r.headers.get("Location", "").endswith("/board"))
 r = kiosk.post("/mail-import/fetch")
-check("kiosk cannot Fetch now", r.status_code == 403)
+check("kiosk cannot Fetch now",
+      r.status_code in (400, 403) or r.headers.get("Location", "").endswith("/board"))
+r = kiosk.get("/")
+check("kiosk sent from Home Screen to the board",
+      r.status_code == 302 and r.headers["Location"].endswith("/board"))
+r = kiosk.post("/todo/1/done")
+check("kiosk cannot complete a to-do",
+      r.status_code in (400, 403) or r.headers.get("Location", "").endswith("/board"))
 
 print("/board content:")
 check("refreshes every 60 seconds",
@@ -207,7 +216,8 @@ check("Wallboard plus another role is not long-lived",
 
 print("/mail-import:")
 check("clerk blocked", clerk.get("/mail-import").status_code == 403)
-check("Wallboard blocked", kiosk.get("/mail-import").status_code == 403)
+r = kiosk.get("/mail-import")
+check("Wallboard blocked", r.status_code == 403 or r.headers.get("Location", "").endswith("/board"))
 run("INSERT INTO ingest_run (started_at, finished_at, source, seen, stored, error) "
     "VALUES ('2026-12-01 10:00:00', '2026-12-01 10:00:05', 'imap', 5, 4, NULL)")
 run("INSERT INTO message (guest_id, direction, orig_txt, parse_state, raw_source) "

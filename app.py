@@ -226,6 +226,21 @@ def inject_menu():
     return {"menu": menu_for(user)}
 
 
+# Screens a user holding only the Wallboard role may reach: the kitchen
+# kiosk sees the board and nothing else.
+KIOSK_ENDPOINTS = {"board.show", "login", "logout", "static"}
+
+
+@app.before_request
+def fence_kiosk():
+    """Send a Wallboard-only user to the board from every other screen."""
+    if request.endpoint in KIOSK_ENDPOINTS or "user_id" not in session:
+        return None
+    if set(auth.roles_for(session["user_id"])) == {"Wallboard"}:
+        return redirect(url_for("board.show"))
+    return None
+
+
 @app.route("/")
 @auth.login_required
 def home():
