@@ -51,8 +51,8 @@ source: existing CLAUDE.md, README_PHASE3.md, CHANGELOG.md; verbal - 2026-12-12
 - [ ] Reports section. source: adopted from existing CLAUDE.md
 - [ ] User admin section. source: adopted from existing CLAUDE.md
 - [ ] Guest messages window wired to the message table. source: adopted from existing CLAUDE.md
-- [ ] Bookings arrive automatically from Airbnb email (interim; channel manager later). source: verbal - 2026-12-13
-- [ ] Kitchen wallboard of the residence. source: verbal - 2026-12-13
+- [x] [2026-12-13] Bookings arrive automatically from Airbnb email (interim; channel manager later). source: verbal - 2026-12-13
+- [x] [2026-12-13] Kitchen wallboard of the residence. source: verbal - 2026-12-13
 
 ## Discovered Capabilities
 

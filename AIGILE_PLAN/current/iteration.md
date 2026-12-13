@@ -21,3 +21,7 @@ superseded_by: none
 **Approved:** 2026-12-13 by Tom ("Approve as recommended"): D1 IMAP app password, D2 synthetic now + private calibration, D3 Wallboard role and kiosk login, D4 two Objectives added, D5 real data only in a runtime DB outside the repo (CHARTER updated).
 **Burst base:** f02147d74b2ef140713f9e79cfde7f20f1702961
 **Builder declaration_id:** builder-000001
+
+## Steer (2026-12-13)
+
+Orchestrator: "Go ahead" - ship to dev. Build review: 7 rounds, 15 findings, all fixed; round 7 PASS_CLEAN. Streams schema, ingest, board done.
