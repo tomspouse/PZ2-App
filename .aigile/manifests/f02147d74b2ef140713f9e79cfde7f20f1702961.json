@@ -160,6 +160,30 @@
       "critique_sha256": "3600056452fb8f6b98c23187f3e6736d30e21e8876b72a1e0f5ff6e4ceb0d5f2",
       "critique_bytes": 8982,
       "family_source": "detected"
+    },
+    {
+      "sequence": 4,
+      "recorded_at": "2026-12-13T03:02:26Z",
+      "attempt": 2,
+      "outcome": "success",
+      "required_at_dispatch": true,
+      "burst_sha": "f02147d74b2ef140713f9e79cfde7f20f1702961",
+      "profile_id": "claude-codex-opencode",
+      "profile_digest": "d6e581953d4230e7b0619eb2eba43ad9bd3c71ecaa96690e8504449de4fd0c12",
+      "route_token": "03c4ff2e167bf74ccf7ac9c39301fcbf6db94b5c0d5a8e25eb279af67145030a",
+      "route_token_digest": "b0f8482fa187bc3fd0ceeca7d996888f7313778da237b5029fe0b9731f4350e9",
+      "seat": "reviewer",
+      "model_record_id": "codex_native",
+      "family": "openai",
+      "access_method": "codex-cli",
+      "model": "gpt-6.1-sol",
+      "provider_id": "codex",
+      "authority_class": "builder",
+      "stage": "build",
+      "critique_path": "AIGILE_PLAN/current/build_round_2/reviewer.md",
+      "critique_sha256": "cf4b5190a21395c2ebf06eb68609123159e1825e3073c82649d6840bab0e0346",
+      "critique_bytes": 4041,
+      "family_source": "detected"
     }
   ],
   "ship_fallback_authorizations": [],
@@ -184,6 +208,23 @@
         "critique_sha256": "3600056452fb8f6b98c23187f3e6736d30e21e8876b72a1e0f5ff6e4ceb0d5f2",
         "critique_bytes": 8982,
         "round": 1
+      },
+      {
+        "recorded_at": "2026-12-13T03:02:26Z",
+        "stage": "build",
+        "summary": "build review round 2",
+        "reviewed_head": "1ce913c13200fd7a5dff6976b41ebef5de353bfa",
+        "findings_count": 3,
+        "reviewer_family": "openai",
+        "reviewer_model": "gpt-6.1-sol",
+        "reviewer_family_source": "resolver",
+        "governance_sequence": 4,
+        "governance_route_token_digest": "b0f8482fa187bc3fd0ceeca7d996888f7313778da237b5029fe0b9731f4350e9",
+        "burst_sha": "f02147d74b2ef140713f9e79cfde7f20f1702961",
+        "critique_path": "AIGILE_PLAN/current/build_round_2/reviewer.md",
+        "critique_sha256": "cf4b5190a21395c2ebf06eb68609123159e1825e3073c82649d6840bab0e0346",
+        "critique_bytes": 4041,
+        "round": 2
       }
     ]
   },
@@ -254,6 +295,118 @@
             "input": 3265,
             "output": 5280,
             "cache_read": 76288,
+            "cache_write": 0
+          }
+        }
+      ]
+    },
+    {
+      "seat": "Reviewer",
+      "provider": "openai",
+      "model": "gpt-6.1-sol@high",
+      "session_id": "01a26d57-4136-7851-abad-6eb7a833a606",
+      "turn_id": "1",
+      "tokens": {
+        "input": 70297,
+        "output": 5713,
+        "cache_read": 564224,
+        "cache_write": 0
+      },
+      "cost": null,
+      "coverage": "observed",
+      "unavailable_cause": null,
+      "recorded_at": "2026-12-13T03:02:10Z",
+      "dispatch_id": "b19aaa82-566b-425d-b96a-e89e9b707f90",
+      "recorder": "a4e23b57df244846b4bfa48c01ad3ed1",
+      "stream": "unattributed",
+      "caps": {
+        "tool_calls": 20,
+        "turns": 2
+      },
+      "observed": {
+        "tool_calls": 8,
+        "turns": 1
+      },
+      "capped": false,
+      "requests": [
+        {
+          "context": 57939,
+          "tokens": {
+            "input": 50771,
+            "output": 618,
+            "cache_read": 7168,
+            "cache_write": 0
+          }
+        },
+        {
+          "context": 62081,
+          "tokens": {
+            "input": 3713,
+            "output": 176,
+            "cache_read": 58368,
+            "cache_write": 0
+          }
+        },
+        {
+          "context": 63429,
+          "tokens": {
+            "input": 1349,
+            "output": 54,
+            "cache_read": 62080,
+            "cache_write": 0
+          }
+        },
+        {
+          "context": 67025,
+          "tokens": {
+            "input": 3665,
+            "output": 152,
+            "cache_read": 63360,
+            "cache_write": 0
+          }
+        },
+        {
+          "context": 73424,
+          "tokens": {
+            "input": 6480,
+            "output": 563,
+            "cache_read": 66944,
+            "cache_write": 0
+          }
+        },
+        {
+          "context": 76012,
+          "tokens": {
+            "input": 2156,
+            "output": 1034,
+            "cache_read": 73856,
+            "cache_write": 0
+          }
+        },
+        {
+          "context": 77410,
+          "tokens": {
+            "input": 482,
+            "output": 37,
+            "cache_read": 76928,
+            "cache_write": 0
+          }
+        },
+        {
+          "context": 77725,
+          "tokens": {
+            "input": 413,
+            "output": 620,
+            "cache_read": 77312,
+            "cache_write": 0
+          }
+        },
+        {
+          "context": 79476,
+          "tokens": {
+            "input": 1268,
+            "output": 2459,
+            "cache_read": 78208,
             "cache_write": 0
           }
         }
@@ -373,6 +526,48 @@
       "family": "openai",
       "stage": "build",
       "recorded_at": "2026-12-13T02:59:10Z"
+    },
+    {
+      "finding": "M1",
+      "round": 2,
+      "severity": "Material",
+      "disposition": "act",
+      "scorer": "reviewer",
+      "evidence": "7770969",
+      "trigger": null,
+      "backlog": null,
+      "reason": null,
+      "family": "openai",
+      "stage": "build",
+      "recorded_at": "2026-12-13T03:04:01Z"
+    },
+    {
+      "finding": "M2",
+      "round": 2,
+      "severity": "Material",
+      "disposition": "act",
+      "scorer": "reviewer",
+      "evidence": "7770969",
+      "trigger": null,
+      "backlog": null,
+      "reason": null,
+      "family": "openai",
+      "stage": "build",
+      "recorded_at": "2026-12-13T03:04:01Z"
+    },
+    {
+      "finding": "M3",
+      "round": 2,
+      "severity": "Material",
+      "disposition": "act",
+      "scorer": "reviewer",
+      "evidence": "7770969",
+      "trigger": null,
+      "backlog": null,
+      "reason": null,
+      "family": "openai",
+      "stage": "build",
+      "recorded_at": "2026-12-13T03:04:02Z"
     }
   ]
 }
