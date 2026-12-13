@@ -42,7 +42,8 @@ for name in ("Ann Arrival", "Dan Departing", "Pat Pair", "Cy Cancelled",
              "Una Unassigned", "Nina Next", "Ivy Inhouse"):
     conn.execute("INSERT INTO guest (fullname) VALUES (?)", (name,))
 
-today = date.today()
+import clock  # noqa: E402
+today = date.fromisoformat(clock.house_today())  # the board runs on house time
 
 
 def utcnow():
@@ -290,6 +291,6 @@ print(f"{passed} checks passed")
 # Run times are stored in UTC and shown in local time, as on the board.
 import mail_import  # noqa: E402
 _utc = "2026-12-13 02:45:55"
-_local = datetime(2026, 12, 13, 2, 45, 55, tzinfo=timezone.utc).astimezone().strftime("%Y-%m-%d %H:%M")
-check("Mail-import run time shown in local time", mail_import.local_time(_utc) == _local)
+_local = datetime(2026, 12, 13, 2, 45, 55, tzinfo=timezone.utc).astimezone(clock.HOUSE_TZ).strftime("%Y-%m-%d %H:%M")
+check("Mail-import run time shown in house time", mail_import.local_time(_utc) == _local)
 check("Mail-import blank time stays blank", mail_import.local_time(None) == "")

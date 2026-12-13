@@ -2,6 +2,7 @@
 with hand-typed to-dos (the todo table, migration_phase4_todo.sql), most
 urgent first."""
 
+import clock
 from datetime import date, timedelta
 
 from flask import Blueprint, abort, flash, redirect, request, url_for
@@ -38,7 +39,7 @@ def _plural(n, word):
 def auto_tasks(user, roles):
     """Tasks the app works out from the data, for this user's roles."""
     conn = get_db()
-    today = date.today()
+    today = date.fromisoformat(clock.house_today())
     tasks = []
 
     if roles & set(invoices.APPROVER_ROLES):
@@ -127,7 +128,7 @@ def task_list(user, roles):
     """Everything to do, most urgent first: by priority, then due date
     (no date last), automatic tasks before typed ones on a tie."""
     tasks = auto_tasks(user, roles) + open_todos()
-    today = date.today().isoformat()
+    today = clock.house_today()
     for t in tasks:
         t["overdue"] = bool(t["due"] and t["due"] < today)
     tasks.sort(key=lambda t: (RANK[t["priority"]], t["due"] or "9999",

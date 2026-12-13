@@ -8,6 +8,7 @@ controls, no money. Cancelled bookings never appear.
 
 from datetime import date, datetime, timedelta, timezone
 
+import clock
 from flask import Blueprint, render_template
 
 from auth import roles_required
@@ -85,18 +86,6 @@ def upcoming(day: str, days: int = LOOKAHEAD_DAYS) -> list:
         "ORDER BY b.check_in, g.fullname", (day, horizon)).fetchall()
 
 
-def parse_time(text: str) -> datetime | None:
-    """An ingest_run timestamp as an aware UTC datetime; naive values are
-    taken as UTC (SQLite's datetime('now')). None if unparseable."""
-    try:
-        when = datetime.fromisoformat(str(text).strip().replace("Z", "+00:00"))
-    except ValueError:
-        return None
-    if when.tzinfo is None:
-        when = when.replace(tzinfo=timezone.utc)
-    return when.astimezone(timezone.utc)
-
-
 def stale_since(now: datetime | None = None) -> str | None:
     """None when a mail-import run finished without error in the last 30
     minutes; otherwise the time of the last clean run (or "never")."""
@@ -105,24 +94,24 @@ def stale_since(now: datetime | None = None) -> str | None:
         "SELECT finished_at FROM ingest_run "
         "WHERE finished_at IS NOT NULL AND error IS NULL "
         "ORDER BY finished_at DESC LIMIT 20").fetchall()
-    times = [t for t in (parse_time(r["finished_at"]) for r in rows) if t]
+    times = [t for t in (clock.parse_utc(r["finished_at"]) for r in rows) if t]
     if not times:
         return "never"
     last = max(times)
     if now - last <= STALE_AFTER:
         return None
-    return last.astimezone().strftime("%Y-%m-%d %H:%M")
+    return last.astimezone(clock.HOUSE_TZ).strftime("%Y-%m-%d %H:%M")
 
 
 @bp.route("/board")
 @roles_required(*BOARD_ROLES)
 def show():
     """The wallboard page."""
-    now = datetime.now()
+    now = clock.house_now()
     day = now.date().isoformat()
     return render_template(
         "board.html", today=day, weekday=now.strftime("%A"),
-        rendered_at=now.strftime("%H:%M"), arrivals=arrivals(day),
+        rendered_at=now.strftime("%H:%M"), zone=clock.LABEL, arrivals=arrivals(day),
         departures=departures(day), rooms=room_status(day),
         unassigned=unassigned(day), upcoming=upcoming(day),
         stale=stale_since())

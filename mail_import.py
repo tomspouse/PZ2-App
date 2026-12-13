@@ -3,7 +3,7 @@ filed, and a Fetch now button. Directors and the Sysadmin only."""
 
 from flask import Blueprint, flash, redirect, render_template, url_for
 
-from board import parse_time
+import clock
 
 from auth import roles_required
 from db import get_db
@@ -18,8 +18,7 @@ NOT_CONFIGURED = ("Mail settings are not configured "
 
 def local_time(text: str | None) -> str:
     """A stored UTC run timestamp shown in local time, as on the board."""
-    when = parse_time(text or "")
-    return when.astimezone().strftime("%Y-%m-%d %H:%M") if when else ""
+    return clock.to_house(text)
 
 
 def _subject(orig_txt: str | None) -> str:
@@ -64,7 +63,7 @@ def status():
     conn = get_db()
     return render_template("mail_import.html", runs=recent_runs(conn),
                            totals=totals(conn), unfiled=unfiled(conn),
-                           local_time=local_time)
+                           local_time=local_time, zone=clock.LABEL)
 
 
 @bp.route("/fetch", methods=["POST"])

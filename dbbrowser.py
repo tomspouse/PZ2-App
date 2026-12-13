@@ -5,12 +5,12 @@ Every query here runs on its OWN read-only connection (mode=ro), never the
 read-write one from db.py, so even a bug in this file cannot change data.
 """
 
+import clock
 import csv
 import io
 import re
 import sqlite3
 import time
-from datetime import date
 
 from flask import (
     Blueprint, Response, abort, g, render_template, request, url_for
@@ -45,6 +45,7 @@ def get_ro_db():
     """One read-only connection per request, separate from db.get_db()."""
     if "ro_db" not in g:
         g.ro_db = sqlite3.connect(f"file:{db.DB_PATH}?mode=ro", uri=True)
+        clock.register(g.ro_db)
         g.ro_db.row_factory = sqlite3.Row
     return g.ro_db
 
@@ -249,7 +250,7 @@ QUERIES = {
             FROM bookings b
             LEFT JOIN guest g ON g.id = b.guest_id
             LEFT JOIN currency c ON c.id = b.currency_id
-            WHERE b.check_in >= date('now') AND b.status <> 'cancelled'
+            WHERE b.check_in >= house_today() AND b.status <> 'cancelled'
             ORDER BY b.check_in, b.suite""",
         "numeric": {"Nights", "Party", "Guest paid", "Host payout"},
     },
@@ -408,7 +409,7 @@ def query_csv():
                     f"[file, {len(v)} bytes]" if isinstance(v, bytes) else v
                     for v in r])
     name = f"pz2_{key}{'_guest' + str(guest_id) if guest_id else ''}" \
-           f"_{date.today().isoformat()}.csv"
+           f"_{clock.house_today()}.csv"
     return Response(out.getvalue(), mimetype="text/csv",
                     headers={"Content-Disposition":
                              f'attachment; filename="{name}"'})
@@ -475,6 +476,7 @@ def sql_problem(text):
 def run_free_sql(text):
     """(cols, rows, capped) or raises sqlite3.Error."""
     conn = sqlite3.connect(f"file:{db.DB_PATH}?mode=ro", uri=True)
+    clock.register(conn)
     try:
         conn.set_authorizer(_authorizer)
         deadline = time.monotonic() + SQL_SECONDS
@@ -554,7 +556,7 @@ def free_sql():
                         out.getvalue(), mimetype="text/csv",
                         headers={"Content-Disposition":
                                  'attachment; filename="pz2_sql_'
-                                 f'{date.today().isoformat()}.csv"'})
+                                 f'{clock.house_today()}.csv"'})
                 result = {"cols": cols, "capped": capped,
                           "rows": [[cell(v) for v in r] for r in rows]}
     return render_template("db_sql.html", sql=text, error=error,

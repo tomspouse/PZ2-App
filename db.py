@@ -1,5 +1,6 @@
 """Database connection helpers, shared by all parts of the app."""
 
+import clock
 import os
 import sqlite3
 
@@ -15,6 +16,7 @@ def get_db():
         if not os.path.exists(DB_PATH):
             abort(500, description=f"Database not found at {DB_PATH}")
         g.db = sqlite3.connect(DB_PATH)
+        clock.register(g.db)
         g.db.row_factory = sqlite3.Row
         g.db.execute("PRAGMA foreign_keys = ON")
     return g.db

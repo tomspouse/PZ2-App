@@ -15,6 +15,7 @@ Setup (once): install Claude Code and log in by running `claude` in
 Terminal. If it lives somewhere unusual, set PZ2_CLAUDE_CLI to its path.
 """
 
+import clock
 import json
 import os
 import re
@@ -22,7 +23,6 @@ import shutil
 import sqlite3
 import subprocess
 import tempfile
-from datetime import date
 
 CLI_TIMEOUT = 120   # seconds
 
@@ -95,7 +95,8 @@ INSERT, UPDATE, DELETE, DROP, ALTER, PRAGMA or ATTACH — they will be refused.
 can't be answered from them, say so instead of guessing.
 - users.password_hash does not exist for you — never select it, and never use \
 SELECT * on the users table.
-- SQLite dialect. Dates are text 'YYYY-MM-DD'; use date('now') for today.
+- SQLite dialect. Dates are text 'YYYY-MM-DD'; use house_today() for today's date \
+(the guest house's own date, Kenya time); never date('now'), which is UTC.
 - This SQLite rejects outer-column references inside a subquery's ORDER BY; \
 use window functions (ROW_NUMBER() OVER ...) instead.
 - A booking is cancelled when bookings.status = 'cancelled' (the other value \
@@ -164,7 +165,7 @@ def translate(question, conn, cli=None):
            "--setting-sources", "",        # ignore personal settings/hooks
            "--no-session-persistence",     # don't save the chat to disk
            "--system-prompt", SYSTEM + schema_text(conn)]
-    prompt = f"Today is {date.today().isoformat()}.\n\nQuestion: {question}"
+    prompt = f"Today is {clock.house_today()} (Kenya time).\n\nQuestion: {question}"
     workdir = tempfile.mkdtemp(prefix="pz2_nl2sql_")
     try:
         proc = subprocess.run(cmd, input=prompt, capture_output=True,
