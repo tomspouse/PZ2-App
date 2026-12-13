@@ -42,7 +42,22 @@ class ScriptFile(pytest.File):
         yield ScriptItem.from_parent(self, name=self.path.stem)
 
 
+def _is_script(file_path) -> bool:
+    return file_path.name.startswith("test_") and file_path.suffix == ".py"
+
+
 def pytest_collect_file(parent, file_path):
-    if file_path.name.startswith("test_") and file_path.suffix == ".py":
+    """Directory runs: pytest.ini keeps pytest's own module collector away,
+    so collect each script here. A file named on the command line is left to
+    pytest_pycollect_makemodule, so it is never collected twice."""
+    if _is_script(file_path) and not parent.session.isinitpath(file_path):
         return ScriptFile.from_parent(parent, path=file_path)
+    return None
+
+
+def pytest_pycollect_makemodule(module_path, parent):
+    """A script named on the command line bypasses python_files, so pytest
+    would import it in-process; run it as a script in its own process."""
+    if _is_script(module_path):
+        return ScriptFile.from_parent(parent, path=module_path)
     return None
