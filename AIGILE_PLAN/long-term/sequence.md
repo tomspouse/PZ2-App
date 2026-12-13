@@ -6,38 +6,20 @@ Edited only at `/ag-ship` retrospective. Every edit requires a matching entry in
 
 ---
 
-## Active engagement: [engagement name]
+## Active engagement: PZ2 rebuild (Tom's fork of John's IMS)
 
-**Decided:** [YYYY-MM-DD]
+**Decided:** 2026-12-13
 
-**Scope:** [CHARTER objectives in scope, e.g. O1-O5]
+**Scope:** the six-burst roadmap in the target design doc (https://claude.ai/artifact/6ahQRwMzZVU1kgun1EydEy); bursts are added here as each is planned.
 
-**Stack:** [stack summary]
+**Stack:** Flask + SQLite + server-rendered HTML
 
-**Deployment:** [deployment target]
+**Deployment:** Railway (dev, then main on Tom's go)
 
-### Phase 0 — [phase name] (~N bursts)
+### Phase 1 - intake off John's laptop
 
-- [ ] **B1** advances [Ox] — [description]
-- [ ] **B2** advances [Ox] — [description]
+- [x] [2026-12-13] **B1** email-ingestion - Airbnb mail intake (interim; channel manager later), rooms/units, kitchen wallboard, house clock.
 
-### Phase 1 — [next phase] (~N bursts)
+## Next
 
-- [ ] **BN** advances [Ox] — [description]
-
-<!-- Add phases and bursts as the engagement scope is decomposed. Mark
-     bursts complete with [x] and the ship date at /ag-ship. -->
-
----
-
-## Out-of-sequence bursts
-
-Methodology fixes and other work not in the phased plan above. Each cites its trigger.
-
-<!-- Each entry: [in progress | YYYY-MM-DD] burst-label — one-sentence
-     description. Trigger: (closed burst | CORRECTIONS rule | CHARTER
-     update). -->
-
-## Pending decisions (not blocking active sequence)
-
-<!-- Items that should reach a decision before they become blockers. -->
+<!-- Empty until the next /ag-plan: Tom chooses between running tabs and chat ordering, calendar/services, or the EMS. -->

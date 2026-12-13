@@ -25,3 +25,15 @@ superseded_by: none
 ## Steer (2026-12-13)
 
 Orchestrator: "Go ahead" - ship to dev. Build review: 7 rounds, 15 findings, all fixed; round 7 PASS_CLEAN. Streams schema, ingest, board done.
+
+## Post-hoc (close, 2026-12-13)
+
+| Stream | Planned | Happened |
+| --- | --- | --- |
+| schema | migrations 0001-0002, rooms/units, status column | done as planned; then 0003/0004 and runner IF NOT EXISTS added in review fixes (overrun: two migrations not in the plan) |
+| ingest | sources, parser, reconcile, CLI, fixtures | done; review rounds 1-2 hardened trust (authserv-id) and the cancellation baseline (overrun: 2 fix rounds) |
+| board | /board, Wallboard role, mail-import page | done; kiosk fence and house clock added after verification (overrun: clock.py was not planned, came from an Orchestrator redirect) |
+
+Build review: 7 rounds, 15 findings, all fixed. Shipped to dev as 0.2.
+
+Republished (close): https://claude.ai/artifact/JG5VzGyu5c1G5iMHpJg11o version 1797157333-c49a
