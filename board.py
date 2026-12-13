@@ -85,7 +85,7 @@ def upcoming(day: str, days: int = LOOKAHEAD_DAYS) -> list:
         "ORDER BY b.check_in, g.fullname", (day, horizon)).fetchall()
 
 
-def _parse_time(text: str) -> datetime | None:
+def parse_time(text: str) -> datetime | None:
     """An ingest_run timestamp as an aware UTC datetime; naive values are
     taken as UTC (SQLite's datetime('now')). None if unparseable."""
     try:
@@ -105,7 +105,7 @@ def stale_since(now: datetime | None = None) -> str | None:
         "SELECT finished_at FROM ingest_run "
         "WHERE finished_at IS NOT NULL AND error IS NULL "
         "ORDER BY finished_at DESC LIMIT 20").fetchall()
-    times = [t for t in (_parse_time(r["finished_at"]) for r in rows) if t]
+    times = [t for t in (parse_time(r["finished_at"]) for r in rows) if t]
     if not times:
         return "never"
     last = max(times)

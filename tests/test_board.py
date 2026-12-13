@@ -276,3 +276,10 @@ check("direction and channel shown", "OUT" in html and "chat" in html)
 check("empty-state text gone", "No messages recorded" not in html)
 
 print(f"{passed} checks passed")
+
+# Run times are stored in UTC and shown in local time, as on the board.
+import mail_import  # noqa: E402
+_utc = "2026-12-13 02:45:55"
+_local = datetime(2026, 12, 13, 2, 45, 55, tzinfo=timezone.utc).astimezone().strftime("%Y-%m-%d %H:%M")
+check("Mail-import run time shown in local time", mail_import.local_time(_utc) == _local)
+check("Mail-import blank time stays blank", mail_import.local_time(None) == "")
