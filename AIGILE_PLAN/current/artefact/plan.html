@@ -389,30 +389,31 @@
     <p class="standfirst">Airbnb bookings reach the system today only through a process on John's laptop. This burst reads them from a dedicated Gmail mailbox on the server instead, models rooms as bookable units so pairs are handled, and puts a read-only wallboard in the kitchen. Whole-system design: <a href="https://claude.ai/artifact/6ahQRwMzZVU1kgun1EydEy">target design and build plan</a>.</p>
   </header>
 
-  <section id="scorecard" class="pending">
+  <section id="scorecard">
     <h2>AI-gile scorecard</h2>
     <p class="todo">Rendered by <code>scripts/ag-artefact-render</code>.</p>
     <!-- RENDER:BEGIN scorecard -->
     <div class="scorecard">
-      <a class="tile" data-metric="money-saved" href="https://p33-acc-prod.up.railway.app/wiki/reference/headline-metrics.html#term-headline-metrics-money-saved"><span class="k">Money saved</span><span class="n">[%]</span><span class="s">[$ saved: $ actual vs $ Base Case at model]</span></a>
-      <a class="tile" data-metric="human-added-value" href="https://p33-acc-prod.up.railway.app/wiki/reference/headline-metrics.html#term-headline-metrics-human-added-value"><span class="k">Human added value</span><span class="n">[n]</span><span class="s">[redirects that changed the work; AI errors caught]</span></a>
-      <a class="tile" data-metric="single-family-problems-avoided" href="https://p33-acc-prod.up.railway.app/wiki/reference/headline-metrics.html#term-headline-metrics-single-family-problems-avoided"><span class="k">Single-family problems avoided</span><span class="n">[n]</span><span class="s">[of which Critical]</span></a>
-      <a class="tile" data-metric="delivered" href="https://p33-acc-prod.up.railway.app/wiki/reference/headline-metrics.html#term-headline-metrics-delivered"><span class="k">Delivered</span><span class="n">[n / N]</span><span class="s">[streams, incl. added]</span></a>
-      <a class="tile" data-metric="backlog-burn-down" href="https://p33-acc-prod.up.railway.app/wiki/reference/headline-metrics.html#term-headline-metrics-backlog-burn-down"><span class="k">Backlog burn-down</span><span class="n">[&minus;n]</span><span class="s">[open a &rarr; b]</span></a>
-      <a class="tile" data-metric="verified" href="https://p33-acc-prod.up.railway.app/wiki/reference/headline-metrics.html#term-headline-metrics-verified"><span class="k">Verified</span><span class="n">[n]</span><span class="s">[tests in cited evidence]</span></a>
+      <a class="tile" data-metric="money-saved" data-tone="warn" href="https://acc.ai-gile.ai/wiki/reference/headline-metrics.html#term-headline-metrics-money-saved"><span class="k">Money saved</span><span class="n">-</span><span class="s">not recorded: the manifest carries no cost economics</span></a>
+      <a class="tile" data-metric="human-added-value" data-tone="warn" href="https://acc.ai-gile.ai/wiki/reference/headline-metrics.html#term-headline-metrics-human-added-value"><span class="k">Human added value</span><span class="n">-</span><span class="s">not classified yet: /ag-hav scores the captured turns at the retrospective</span></a>
+      <a class="tile" data-metric="single-family-problems-avoided" data-tone="ok" href="https://acc.ai-gile.ai/wiki/reference/headline-metrics.html#term-headline-metrics-single-family-problems-avoided"><span class="k">Single-family problems avoided</span><span class="n">16</span><span class="s">0 Critical; 0 rejected on verification; build reviews only; tier: multi-family</span></a>
+      <a class="tile" data-metric="delivered" data-tone="ok" href="https://acc.ai-gile.ai/wiki/reference/headline-metrics.html#term-headline-metrics-delivered"><span class="k">Delivered</span><span class="n">3 / 3</span><span class="s">streams</span></a>
+      <a class="tile" data-metric="backlog-burn-down" data-tone="ok" href="https://acc.ai-gile.ai/wiki/reference/headline-metrics.html#term-headline-metrics-backlog-burn-down"><span class="k">Backlog burn-down</span><span class="n">0</span><span class="s">open stock 0 &rarr; 0</span></a>
+      <a class="tile" data-metric="verified" data-tone="ok" href="https://acc.ai-gile.ai/wiki/reference/headline-metrics.html#term-headline-metrics-verified"><span class="k">Verified</span><span class="n">8</span><span class="s">full run at 3c426e0b; no delta since</span></a>
     </div>
+    <p class="def">Rendered by ag-artefact-render from the manifest, the plan store and .aigile/test-runs.jsonl. Each tile links its definition.</p>
     <!-- RENDER:END scorecard -->
   </section>
 
   <!-- TLDR:BEGIN -->
-  <section id="tldr" data-phase="Plan" class="tldr">
+  <section id="tldr" data-phase="Ship" class="tldr">
     <h2>TL;DR</h2>
-    <p class="eyebrow">As of: Plan &middot; 2026-12-13</p>
+    <p class="eyebrow">As of: Ship &middot; 2026-12-13</p>
     <ul class="tldr-lines">
-      <li>Bookings, cancellations and guest messages will arrive by themselves from a free Gmail mailbox, instead of from a program on John's laptop.</li>
-      <li>The plan has been through one independent review: 14 findings (2 Critical), all checked against the code and all fixed in this round-1 plan. Nothing is built yet.</li>
-      <li>The two Critical fixes: bookings reach the right state whatever order Airbnb's emails arrive in, and a guest's name alone never links two bookings. Rooms become bookable units, so a pair blocks both rooms.</li>
-      <li>Next: Tom rules on five named decisions (D5, whether real guest data may live in a private runtime database, changes the charter), approves or redirects, and creates the Gmail account.</li>
+      <li>Shipped to dev as 0.2: Airbnb emails are read from a hosted Gmail mailbox and become bookings, cancellations, payouts and guest messages; only mail Gmail verified as Airbnb's is trusted.</li>
+      <li>The kitchen wallboard is live behind a kiosk login that can see nothing else; times show in Kenya time.</li>
+      <li>Build review took 7 rounds, 15 findings, all fixed with tests; the last round was clean. Several extra rounds came from a gate parser defect in AI-gile (em dash after the finding id), to be reported.</li>
+      <li>Next: John (or Tom) sets up the mailbox and app password; nothing reaches main until Tom says so.</li>
     </ul>
   </section>
   <!-- TLDR:END -->
@@ -439,9 +440,9 @@
   <section>
     <h2>Streams</h2>
     <!-- RENDER:BEGIN plan-streams -->
-<div class="streams"><div class="stream" data-tone="0"><div class="top"><span class="id">schema</span><b>migrations, rooms, units and the one cancellation rule</b></div><p class="sum"><code>migrate.apply(conn) -&gt; list[str]</code> (applied names, in order).</p><ul class="mods"><li><span class="mod">root</span> migrate, manage, schema_for_tests, seed_demo +5</li><li><span class="mod">migrations</span> 0001_rooms_units_ingest</li><li><span class="mod">.aigile</span> test-suites</li><li><span class="mod">tests</span> 3 test files</li></ul><div class="tally">14 files &middot; 3 new</div><div class="route"><span>Work class <b>implement</b> (builder rung)</span><span>Rung <b>builder</b></span></div><div class="exec"><span class="family" data-family="anthropic">Anthropic</span><b title="claude-sonnet-5-5">Claude Sonnet 5.5</b> <span class="unknown">planned</span><span class="role">builder</span></div></div>
-<div class="stream" data-tone="1"><div class="top"><span class="id">ingest</span><b>the reservation-event reader</b></div><p class="sum"><code>ReservationEvent(kind, confirmation_code, guest_name, listing_name, check_in, check_out, party, guest_paid, payout, currency, occurred_at, source_msg_id, text, raw)</code> ...</p><ul class="mods"><li><span class="mod">ingest</span> __init__, __main__, sources, airbnb +1</li><li><span class="mod">root</span> README, AIGILE_DESIGN</li><li><span class="mod">.claude</span> launch</li><li><span class="mod">tests</span> 2 test files</li></ul><div class="tally">10 files &middot; 7 new</div><div class="route"><span>Work class <b>implement</b> (builder rung)</span><span>Rung <b>builder</b></span></div><div class="exec"><span class="family" data-family="anthropic">Anthropic</span><b title="claude-sonnet-5-5">Claude Sonnet 5.5</b> <span class="unknown">planned</span><span class="role">builder</span></div></div>
-<div class="stream" data-tone="2"><div class="top"><span class="id">board</span><b>wallboard and screens</b></div><p class="sum"><code>GET /board</code> (Wallboard, Director and Sysadmin roles).</p><ul class="mods"><li><span class="mod">root</span> board, mail_import, guests, app +1</li><li><span class="mod">templates</span> board, mail_import, guest_related</li><li><span class="mod">migrations</span> 0002_wallboard_role</li><li><span class="mod">tests</span> 2 test files</li></ul><div class="tally">11 files &middot; 6 new</div><div class="route"><span>Work class <b>implement **Shared files:** `AIGILE_DESIGN.md` - each stream appends only its own named section; the coordinator merges at integration. `CHANGELOG.md` - written once by the coordinator at integration. `migrations/` - schema owns 0001, board owns 0002; the runner applies both in name order. **Integration gate:** all suites pass offline (`python3 -m pytest`); `python3 seed_demo.py --force` builds a demo DB whose `/board`, signed in as the Wallboard user, shows arrivals, departures, every room and an Unassigned panel; the fixture folder imported in forward order, reversed order and twice gives the same booking states; a fixture cancellation marks its booking cancelled on the board, the home screen and the database browser alike; a watcher with `--max-cycles 2` picks up a message injected between cycles with no manual step; `migrate.apply` on a copy of the demo DB applied twice applies nothing the second time. **Capability claim:** the burst may claim real-mail intake only with a private calibration report against John&#x27;s export (counts by event kind, unrecognised count, unresolved count, no guest data). Without the export by probe, it claims synthetic intake and calibration becomes Burst 2&#x27;s first item. **Deferred to next Burst:** calendar, running tabs, orders and services (Burst 2); Telegram bots (Bursts 3, 4); back office redesign and guest merge (Burst 5); Railway, the watcher as a hosted service, kiosk setup and John&#x27;s data migration (Burst 6).</b></span><span>Rung <b>builder</b></span></div><div class="exec"><span class="family" data-family="anthropic">Anthropic</span><b title="claude-sonnet-5-5">Claude Sonnet 5.5</b> <span class="unknown">planned</span><span class="role">builder</span></div></div></div>
+<div class="streams"><div class="stream" data-tone="0"><div class="top"><span class="id">schema</span><b>migrations, rooms, units and the one cancellation rule</b></div><p class="sum"><code>migrate.apply(conn) -&gt; list[str]</code> (applied names, in order).</p><ul class="mods"><li><span class="mod">root</span> migrate, manage, schema_for_tests, seed_demo +5</li><li><span class="mod">migrations</span> 0001_rooms_units_ingest</li><li><span class="mod">.aigile</span> test-suites</li><li><span class="mod">tests</span> 3 test files</li></ul><div class="tally">14 files &middot; 3 new</div><div class="route"><span>Work class <b>implement</b> (builder rung)</span><span>Rung <b>builder</b></span></div><div class="exec"><span class="family" data-family="anthropic">Anthropic</span><b title="claude-sonnet-5-5">Claude Sonnet 5.5</b><span class="role">builder</span></div></div>
+<div class="stream" data-tone="1"><div class="top"><span class="id">ingest</span><b>the reservation-event reader</b></div><p class="sum"><code>ReservationEvent(kind, confirmation_code, guest_name, listing_name, check_in, check_out, party, guest_paid, payout, currency, occurred_at, source_msg_id, text, raw)</code> ...</p><ul class="mods"><li><span class="mod">ingest</span> __init__, __main__, sources, airbnb +1</li><li><span class="mod">root</span> README, AIGILE_DESIGN</li><li><span class="mod">.claude</span> launch</li><li><span class="mod">tests</span> 2 test files</li></ul><div class="tally">10 files &middot; 7 new</div><div class="route"><span>Work class <b>implement</b> (builder rung)</span><span>Rung <b>builder</b></span></div><div class="exec"><span class="family" data-family="anthropic">Anthropic</span><b title="claude-sonnet-5-5">Claude Sonnet 5.5</b><span class="role">builder</span></div></div>
+<div class="stream" data-tone="2"><div class="top"><span class="id">board</span><b>wallboard and screens</b></div><p class="sum"><code>GET /board</code> (Wallboard, Director and Sysadmin roles).</p><ul class="mods"><li><span class="mod">root</span> board, mail_import, guests, app +1</li><li><span class="mod">templates</span> board, mail_import, guest_related</li><li><span class="mod">migrations</span> 0002_wallboard_role</li><li><span class="mod">tests</span> 2 test files</li></ul><div class="tally">11 files &middot; 6 new</div><div class="route"><span>Work class <b>implement **Shared files:** `AIGILE_DESIGN.md` - each stream appends only its own named section; the coordinator merges at integration. `CHANGELOG.md` - written once by the coordinator at integration. `migrations/` - schema owns 0001, board owns 0002; the runner applies both in name order. **Integration gate:** all suites pass offline (`python3 -m pytest`); `python3 seed_demo.py --force` builds a demo DB whose `/board`, signed in as the Wallboard user, shows arrivals, departures, every room and an Unassigned panel; the fixture folder imported in forward order, reversed order and twice gives the same booking states; a fixture cancellation marks its booking cancelled on the board, the home screen and the database browser alike; a watcher with `--max-cycles 2` picks up a message injected between cycles with no manual step; `migrate.apply` on a copy of the demo DB applied twice applies nothing the second time. **Capability claim:** the burst may claim real-mail intake only with a private calibration report against John&#x27;s export (counts by event kind, unrecognised count, unresolved count, no guest data). Without the export by probe, it claims synthetic intake and calibration becomes Burst 2&#x27;s first item. **Deferred to next Burst:** calendar, running tabs, orders and services (Burst 2); Telegram bots (Bursts 3, 4); back office redesign and guest merge (Burst 5); Railway, the watcher as a hosted service, kiosk setup and John&#x27;s data migration (Burst 6).</b></span><span>Rung <b>builder</b></span></div><div class="exec"><span class="family" data-family="anthropic">Anthropic</span><b title="claude-sonnet-5-5">Claude Sonnet 5.5</b><span class="role">builder</span></div></div></div>
     <!-- RENDER:END plan-streams -->
   </section>
 
@@ -488,27 +489,68 @@
     <p class="todo">The plan above stays as written; the outcome follows.</p>
   </section>
 
-  <section class="pending">
+  <section>
     <h2>Outcome</h2>
     <p class="todo">One <code>.value-hero</code> sentence: the measured result in the Orchestrator\'s terms, then the probe, steer and ship verdicts in one line. The run chart below is rendered.</p>
     <!-- RENDER:BEGIN test-history -->
-    <figure class="run-history"><svg viewBox="0 0 640 150" role="img" aria-label="Test runs this burst"></svg></figure>
+    <figure class="run-history">
+      <style>
+figure.mm.spend-chart { display: block; margin: 0; padding: 18px 18px 12px; background: var(--surface);
+  border: 1px solid var(--rule); border-radius: 4px; box-shadow: var(--shadow); }
+.spend-chart svg, .run-history svg { display: block; width: 100%; height: auto; min-width: 520px; }
+figure.spend-chart, figure.run-history { overflow-x: auto; }
+.spend-chart .legend, .run-history .legend { display: flex; flex-wrap: wrap; gap: 6px 16px;
+  font: 11px var(--mono); color: var(--muted); margin-top: 8px; }
+.spend-chart .legend span, .run-history .legend span { display: inline-flex; align-items: center; gap: 6px; }
+.spend-chart .legend i, .run-history .legend i { display: inline-block; width: 11px; height: 11px; }
+.spend-chart .legend i.line { width: 18px; height: 0; border-top: 2px dashed var(--ink); }
+.spend-chart .legend i.line.dot { border-top: 2px dotted var(--muted); }
+.spend-chart figcaption, .run-history figcaption { font-size: .82rem; color: var(--muted); margin-top: 8px; }
+
+figure.run-history { display: block; margin: 0; padding: 18px 18px 12px; background: var(--surface);
+  border: 1px solid var(--rule); border-radius: 4px; box-shadow: var(--shadow); }
+.run-history svg { max-width: 1040px; }
+</style>
+      <svg viewBox="0 0 1040 170" role="img" aria-label="Tests passed and failed in each test run this burst, in run order">
+        <line x1="70" x2="1026" y1="140" y2="140" stroke="var(--rule)" stroke-width="1"/><text x="62" y="144" text-anchor="end" fill="var(--muted)" font-size="11" font-family="var(--mono)">0</text><line x1="70" x2="1026" y1="12" y2="12" stroke="var(--rule)" stroke-width="1"/><text x="62" y="16" text-anchor="end" fill="var(--muted)" font-size="11" font-family="var(--mono)">10</text>
+        <rect class="run" data-run="1" data-wall="6.2" data-state="pass" data-passed="7" data-failed="0" x="73.3" y="50.4" width="17.2" height="89.6" fill="var(--ok)"><title>Run 1, observed: 7 passed, 0 failed, 6.2s</title></rect><rect class="run" data-run="2" data-wall="6.8" data-state="pass" data-passed="7" data-failed="0" x="97.2" y="50.4" width="17.2" height="89.6" fill="var(--ok)"><title>Run 2, observed: 7 passed, 0 failed, 6.8s</title></rect><rect class="run" data-run="3" data-wall="0.7" data-state="fail" data-passed="0" data-failed="1" x="121.1" y="140" width="17.2" height="0" fill="var(--ok)"><title>Run 3, observed: 0 passed, 1 failed, 0.7s</title></rect><rect class="run-failed" data-run="3" x="121.1" y="127.2" width="17.2" height="12.8" fill="var(--warn)"><title>Run 3, observed: 0 passed, 1 failed, 0.7s</title></rect><text x="129.8" y="124.2" text-anchor="middle" fill="var(--muted)" font-size="11" font-family="var(--mono)">1</text><rect class="run" data-run="4" data-wall="6.8" data-state="pass" data-passed="7" data-failed="0" x="145" y="50.4" width="17.2" height="89.6" fill="var(--ok)"><title>Run 4, observed: 7 passed, 0 failed, 6.8s</title></rect><rect class="run" data-run="5" data-wall="6.2" data-state="pass" data-passed="7" data-failed="0" x="168.9" y="50.4" width="17.2" height="89.6" fill="var(--ok)"><title>Run 5, observed: 7 passed, 0 failed, 6.2s</title></rect><rect class="run" data-run="6" data-wall="6.0" data-state="pass" data-passed="7" data-failed="0" x="192.8" y="50.4" width="17.2" height="89.6" fill="var(--ok)"><title>Run 6, observed: 7 passed, 0 failed, 6s</title></rect><rect class="run" data-run="7" data-wall="5.9" data-state="fail" data-passed="6" data-failed="1" x="216.7" y="63.2" width="17.2" height="76.8" fill="var(--ok)"><title>Run 7, observed: 6 passed, 1 failed, 5.9s</title></rect><rect class="run-failed" data-run="7" x="216.7" y="50.4" width="17.2" height="12.8" fill="var(--warn)"><title>Run 7, observed: 6 passed, 1 failed, 5.9s</title></rect><text x="225.3" y="47.4" text-anchor="middle" fill="var(--muted)" font-size="11" font-family="var(--mono)">1</text><rect class="run" data-run="8" data-wall="6.1" data-state="fail" data-passed="6" data-failed="1" x="240.6" y="63.2" width="17.2" height="76.8" fill="var(--ok)"><title>Run 8, observed: 6 passed, 1 failed, 6.1s</title></rect><rect class="run-failed" data-run="8" x="240.6" y="50.4" width="17.2" height="12.8" fill="var(--warn)"><title>Run 8, observed: 6 passed, 1 failed, 6.1s</title></rect><text x="249.2" y="47.4" text-anchor="middle" fill="var(--muted)" font-size="11" font-family="var(--mono)">1</text><rect class="run" data-run="9" data-wall="5.9" data-state="pass" data-passed="7" data-failed="0" x="264.5" y="50.4" width="17.2" height="89.6" fill="var(--ok)"><title>Run 9, observed: 7 passed, 0 failed, 5.9s</title></rect><rect class="run" data-run="10" data-wall="0.1" data-state="fail" data-passed="0" data-failed="1" x="288.4" y="140" width="17.2" height="0" fill="var(--ok)"><title>Run 10, observed: 0 passed, 1 failed, 0.1s</title></rect><rect class="run-failed" data-run="10" x="288.4" y="127.2" width="17.2" height="12.8" fill="var(--warn)"><title>Run 10, observed: 0 passed, 1 failed, 0.1s</title></rect><text x="297.1" y="124.2" text-anchor="middle" fill="var(--muted)" font-size="11" font-family="var(--mono)">1</text><rect class="run" data-run="11" data-wall="0.0" data-state="pass" data-passed="1" data-failed="0" x="312.3" y="127.2" width="17.2" height="12.8" fill="var(--ok)"><title>Run 11, observed: 1 passed, 0 failed, 0s</title></rect><rect class="run" data-run="12" data-wall="7.0" data-state="fail" data-passed="7" data-failed="1" x="336.2" y="50.4" width="17.2" height="89.6" fill="var(--ok)"><title>Run 12, observed: 7 passed, 1 failed, 7s</title></rect><rect class="run-failed" data-run="12" x="336.2" y="37.6" width="17.2" height="12.8" fill="var(--warn)"><title>Run 12, observed: 7 passed, 1 failed, 7s</title></rect><text x="344.8" y="34.6" text-anchor="middle" fill="var(--muted)" font-size="11" font-family="var(--mono)">1</text><rect class="run" data-run="13" data-wall="0.7" data-state="fail" data-passed="8" data-failed="1" x="360.1" y="37.6" width="17.2" height="102.4" fill="var(--ok)"><title>Run 13, observed: 8 passed, 1 failed, 0.7s</title></rect><rect class="run-failed" data-run="13" x="360.1" y="24.8" width="17.2" height="12.8" fill="var(--warn)"><title>Run 13, observed: 8 passed, 1 failed, 0.7s</title></rect><text x="368.7" y="21.8" text-anchor="middle" fill="var(--muted)" font-size="11" font-family="var(--mono)">1</text><rect class="run" data-run="14" data-wall="0.7" data-state="fail" data-passed="8" data-failed="1" x="384" y="37.6" width="17.2" height="102.4" fill="var(--ok)"><title>Run 14, observed: 8 passed, 1 failed, 0.7s</title></rect><rect class="run-failed" data-run="14" x="384" y="24.8" width="17.2" height="12.8" fill="var(--warn)"><title>Run 14, observed: 8 passed, 1 failed, 0.7s</title></rect><text x="392.6" y="21.8" text-anchor="middle" fill="var(--muted)" font-size="11" font-family="var(--mono)">1</text><rect class="run" data-run="15" data-wall="0.8" data-state="fail" data-passed="0" data-failed="1" x="407.9" y="140" width="17.2" height="0" fill="var(--ok)"><title>Run 15, observed: 0 passed, 1 failed, 0.8s</title></rect><rect class="run-failed" data-run="15" x="407.9" y="127.2" width="17.2" height="12.8" fill="var(--warn)"><title>Run 15, observed: 0 passed, 1 failed, 0.8s</title></rect><text x="416.5" y="124.2" text-anchor="middle" fill="var(--muted)" font-size="11" font-family="var(--mono)">1</text><rect class="run" data-run="16" data-wall="1.4" data-state="pass" data-passed="2" data-failed="0" x="431.8" y="114.4" width="17.2" height="25.6" fill="var(--ok)"><title>Run 16, observed: 2 passed, 0 failed, 1.4s</title></rect><rect class="run" data-run="17" data-wall="1.0" data-state="pass" data-passed="1" data-failed="0" x="455.7" y="127.2" width="17.2" height="12.8" fill="var(--ok)"><title>Run 17, observed: 1 passed, 0 failed, 1s</title></rect><rect class="run" data-run="18" data-wall="6.2" data-state="pass" data-passed="8" data-failed="0" x="479.6" y="37.6" width="17.2" height="102.4" fill="var(--ok)"><title>Run 18, observed: 8 passed, 0 failed, 6.2s</title></rect><rect class="run" data-run="19" data-wall="6.0" data-state="fail" data-passed="7" data-failed="1" x="503.5" y="50.4" width="17.2" height="89.6" fill="var(--ok)"><title>Run 19, observed: 7 passed, 1 failed, 6s</title></rect><rect class="run-failed" data-run="19" x="503.5" y="37.6" width="17.2" height="12.8" fill="var(--warn)"><title>Run 19, observed: 7 passed, 1 failed, 6s</title></rect><text x="512.1" y="34.6" text-anchor="middle" fill="var(--muted)" font-size="11" font-family="var(--mono)">1</text><rect class="run" data-run="20" data-wall="6.0" data-state="fail" data-passed="7" data-failed="1" x="527.4" y="50.4" width="17.2" height="89.6" fill="var(--ok)"><title>Run 20, observed: 7 passed, 1 failed, 6s</title></rect><rect class="run-failed" data-run="20" x="527.4" y="37.6" width="17.2" height="12.8" fill="var(--warn)"><title>Run 20, observed: 7 passed, 1 failed, 6s</title></rect><text x="536" y="34.6" text-anchor="middle" fill="var(--muted)" font-size="11" font-family="var(--mono)">1</text><rect class="run" data-run="21" data-wall="6.2" data-state="fail" data-passed="7" data-failed="1" x="551.3" y="50.4" width="17.2" height="89.6" fill="var(--ok)"><title>Run 21, observed: 7 passed, 1 failed, 6.2s</title></rect><rect class="run-failed" data-run="21" x="551.3" y="37.6" width="17.2" height="12.8" fill="var(--warn)"><title>Run 21, observed: 7 passed, 1 failed, 6.2s</title></rect><text x="560" y="34.6" text-anchor="middle" fill="var(--muted)" font-size="11" font-family="var(--mono)">1</text><rect class="run" data-run="22" data-wall="6.3" data-state="pass" data-passed="8" data-failed="0" x="575.2" y="37.6" width="17.2" height="102.4" fill="var(--ok)"><title>Run 22, observed: 8 passed, 0 failed, 6.3s</title></rect><rect class="run" data-run="23" data-wall="6.4" data-state="pass" data-passed="8" data-failed="0" x="599.1" y="37.6" width="17.2" height="102.4" fill="var(--ok)"><title>Run 23, observed: 8 passed, 0 failed, 6.4s</title></rect><rect class="run" data-run="24" data-wall="6.5" data-state="pass" data-passed="8" data-failed="0" x="623" y="37.6" width="17.2" height="102.4" fill="var(--ok)"><title>Run 24, observed: 8 passed, 0 failed, 6.5s</title></rect><rect class="run" data-run="25" data-wall="2.0" data-state="fail" data-passed="0" data-failed="5" x="646.9" y="140" width="17.2" height="0" fill="var(--ok)"><title>Run 25, delta: 0 passed, 5 failed, 2s</title></rect><rect class="run-failed" data-run="25" x="646.9" y="76" width="17.2" height="64" fill="var(--warn)"><title>Run 25, delta: 0 passed, 5 failed, 2s</title></rect><text x="655.5" y="73" text-anchor="middle" fill="var(--muted)" font-size="11" font-family="var(--mono)">5</text><rect class="run" data-run="26" data-wall="1.9" data-state="fail" data-passed="0" data-failed="5" x="670.8" y="140" width="17.2" height="0" fill="var(--ok)"><title>Run 26, delta: 0 passed, 5 failed, 1.9s</title></rect><rect class="run-failed" data-run="26" x="670.8" y="76" width="17.2" height="64" fill="var(--warn)"><title>Run 26, delta: 0 passed, 5 failed, 1.9s</title></rect><text x="679.5" y="73" text-anchor="middle" fill="var(--muted)" font-size="11" font-family="var(--mono)">5</text><rect class="run" data-run="27" data-wall="6.3" data-state="pass" data-passed="10" data-failed="0" x="694.7" y="12" width="17.2" height="128" fill="var(--ok)"><title>Run 27, observed: 10 passed, 0 failed, 6.3s</title></rect><rect class="run" data-run="28" data-wall="7.3" data-state="pass" data-passed="8" data-failed="0" x="718.6" y="37.6" width="17.2" height="102.4" fill="var(--ok)"><title>Run 28, full: 8 passed, 0 failed, 7.3s</title></rect><rect class="run" data-run="29" data-wall="6.2" data-state="pass" data-passed="8" data-failed="0" x="742.5" y="37.6" width="17.2" height="102.4" fill="var(--ok)"><title>Run 29, observed: 8 passed, 0 failed, 6.2s</title></rect><rect class="run" data-run="30" data-wall="6.1" data-state="pass" data-passed="8" data-failed="0" x="766.4" y="37.6" width="17.2" height="102.4" fill="var(--ok)"><title>Run 30, observed: 8 passed, 0 failed, 6.1s</title></rect><rect class="run" data-run="31" data-wall="7.2" data-state="pass" data-passed="8" data-failed="0" x="790.3" y="37.6" width="17.2" height="102.4" fill="var(--ok)"><title>Run 31, full: 8 passed, 0 failed, 7.2s</title></rect><rect class="run" data-run="32" data-wall="0.1" data-state="fail" data-passed="0" data-failed="1" x="814.2" y="140" width="17.2" height="0" fill="var(--ok)"><title>Run 32, observed: 0 passed, 1 failed, 0.1s</title></rect><rect class="run-failed" data-run="32" x="814.2" y="127.2" width="17.2" height="12.8" fill="var(--warn)"><title>Run 32, observed: 0 passed, 1 failed, 0.1s</title></rect><text x="822.9" y="124.2" text-anchor="middle" fill="var(--muted)" font-size="11" font-family="var(--mono)">1</text><rect class="run" data-run="33" data-wall="6.2" data-state="pass" data-passed="8" data-failed="0" x="838.1" y="37.6" width="17.2" height="102.4" fill="var(--ok)"><title>Run 33, observed: 8 passed, 0 failed, 6.2s</title></rect><rect class="run" data-run="34" data-wall="6.9" data-state="pass" data-passed="8" data-failed="0" x="862" y="37.6" width="17.2" height="102.4" fill="var(--ok)"><title>Run 34, full: 8 passed, 0 failed, 6.9s</title></rect><rect class="run" data-run="35" data-wall="0.3" data-state="fail" data-passed="0" data-failed="2" x="885.9" y="140" width="17.2" height="0" fill="var(--ok)"><title>Run 35, observed: 0 passed, 2 failed, 0.3s</title></rect><rect class="run-failed" data-run="35" x="885.9" y="114.4" width="17.2" height="25.6" fill="var(--warn)"><title>Run 35, observed: 0 passed, 2 failed, 0.3s</title></rect><text x="894.5" y="111.4" text-anchor="middle" fill="var(--muted)" font-size="11" font-family="var(--mono)">2</text><rect class="run" data-run="36" data-wall="6.7" data-state="pass" data-passed="8" data-failed="0" x="909.8" y="37.6" width="17.2" height="102.4" fill="var(--ok)"><title>Run 36, observed: 8 passed, 0 failed, 6.7s</title></rect><rect class="run" data-run="37" data-wall="6.7" data-state="fail" data-passed="8" data-failed="1" x="933.7" y="37.6" width="17.2" height="102.4" fill="var(--ok)"><title>Run 37, observed: 8 passed, 1 failed, 6.7s</title></rect><rect class="run-failed" data-run="37" x="933.7" y="24.8" width="17.2" height="12.8" fill="var(--warn)"><title>Run 37, observed: 8 passed, 1 failed, 6.7s</title></rect><text x="942.4" y="21.8" text-anchor="middle" fill="var(--muted)" font-size="11" font-family="var(--mono)">1</text><rect class="run" data-run="38" data-wall="7.3" data-state="pass" data-passed="8" data-failed="0" x="957.6" y="37.6" width="17.2" height="102.4" fill="var(--ok)"><title>Run 38, full: 8 passed, 0 failed, 7.3s</title></rect><rect class="run" data-run="39" data-wall="6.3" data-state="fail" data-passed="8" data-failed="1" x="981.5" y="37.6" width="17.2" height="102.4" fill="var(--ok)"><title>Run 39, observed: 8 passed, 1 failed, 6.3s</title></rect><rect class="run-failed" data-run="39" x="981.5" y="24.8" width="17.2" height="12.8" fill="var(--warn)"><title>Run 39, observed: 8 passed, 1 failed, 6.3s</title></rect><text x="990.1" y="21.8" text-anchor="middle" fill="var(--muted)" font-size="11" font-family="var(--mono)">1</text><rect class="run" data-run="40" data-wall="7.1" data-state="pass" data-passed="8" data-failed="0" x="1005.4" y="37.6" width="17.2" height="102.4" fill="var(--ok)"><title>Run 40, full: 8 passed, 0 failed, 7.1s</title></rect>
+        <text x="70" y="162" text-anchor="start" fill="var(--muted)" font-size="11" font-family="var(--mono)">run 1</text><text x="1026" y="162" text-anchor="end" fill="var(--muted)" font-size="11" font-family="var(--mono)">run 40 &middot; run order, oldest first</text>
+      </svg>
+      <div class="legend"><span><i style="background:var(--ok)"></i>tests passed</span><span><i style="background:var(--warn)"></i>tests failed (count above the bar)</span><span><i style="background:var(--muted)"></i>run did not complete</span></div>
+      <figcaption>40 runs &middot; 17 red &middot; median 6.2s wall clock. Bar height is the tests counted; bars are in run order: a run record carries no timestamp.</figcaption>
+    </figure>
+    <p class="def">Rendered by ag-artefact-render from .aigile/test-runs.jsonl (or the manifest's frozen test_economics.runs): the newest 40 of this burst's runs.</p>
     <!-- RENDER:END test-history -->
   </section>
 
-  <section class="pending">
+  <section>
     <h2>F.I.R.S.T.</h2>
     <p class="todo">Rendered by <code>scripts/ag-artefact-render</code>.</p>
     <!-- RENDER:BEGIN first -->
-    <div class="figs"><div class="fig"><span class="k">[property]</span><span class="n">[figure]</span><span class="s">[one line]</span></div></div>
+    <div class="figs">
+      <div class="fig" data-tone="warn"><span class="k">Fast</span><span class="n warn">7.07s</span><span class="s">burst f5f7234fd6124f44, 2026-12-13; per-test p95 not measured</span></div>
+      <div class="fig" data-tone="warn"><span class="k">Independent</span><span class="n warn">unmeasured</span><span class="s">pytest_randomly not importable under runner: .venv/bin/python -m pytest</span></div>
+      <div class="fig" data-tone="warn"><span class="k">Repeatable</span><span class="n warn">unmeasured</span><span class="s">fewer than two full runs with per-test outcomes; measured at ship once its full run and the CI run on push carry per-test outcomes, carried forward until re-measured</span></div>
+      <div class="fig" data-tone="warn"><span class="k">Self-validating</span><span class="n warn">unmeasured</span><span class="s">mutation: not_measured</span></div>
+      <div class="fig" data-tone="warn"><span class="k">Timely</span><span class="n warn">0/0</span><span class="s">carried from burst timely-29f5dcfa7, 2026-12-12; red-first (feat with a mapped test); 0 feat with no test; co-located 0/0, 16 excluded not-new-behaviour, 0 unmapped</span></div>
+    </div>
+    <p class="def"><a href="https://acc.ai-gile.ai/wiki/reference/headline-metrics.html#term-headline-metrics-verified">Definition</a> &middot; <code>ag-test-quality --json --base f02147d7</code></p>
     <!-- RENDER:END first -->
   </section>
 
-  <section class="pending">
+  <section>
     <h2>Gate ledger</h2>
     <p class="todo">Rendered by <code>scripts/ag-artefact-render</code>.</p>
     <!-- RENDER:BEGIN gate-ledger -->
-    <div class="scroll"><table class="gate-ledger"><tr><th>Gate</th><th>Result</th><th>Evidence</th><th>Next action</th></tr><tr data-state="pending"><td>[gate]</td><td></td><td></td><td></td></tr></table></div>
+    <div class="scroll"><table class="gate-ledger">
+        <tr><th>Gate</th><th>Result</th><th>Evidence</th><th>Next action</th></tr>
+        <tr data-state="pass"><td>Plan</td><td>Approved</td><td>burst base f02147d7</td><td>none</td></tr>
+        <tr data-state="pass"><td>Build</td><td>3/3 streams done</td><td>manifest streams</td><td>none</td></tr>
+        <tr data-state="pass"><td>Tests</td><td>8 passed / 0 failed at 3c426e0b</td><td>.aigile/test-runs.jsonl</td><td>none</td></tr>
+        <tr data-state="pass"><td>Reviewer</td><td>Round 1: 8 findings, REQUEST_CHANGES — Booking-state corruption, missed retries, and unauthenticated state changes are blocking.; round 2: 3 findings, REQUEST_CHANGES — Authentication provenance and cancellation-baseline handling remain unsafe.; round 3: 2 findings, REQUEST_CHANGES — The upgrade path breaks reconciliation, and offset timestamps can incorrectly reinstate cancelled bookings.; round 4: 1 finding, REQUEST_CHANGES — Migration 0004 breaks upgrades from databases migrated at the supplied base revision.; round 5: 1 finding, PASS_WITH_FINDINGS — One nonblocking migration-rewrite correctness bug.; round 6: 1 finding, PASS_WITH_FINDINGS — One nonblocking migration-rewrite regression.; round 7: 0 findings, PASS_CLEAN — no correctness, security, or regression findings.</td><td>build_round_1/reviewer.md, build_round_2/reviewer.md, build_round_3/reviewer.md, build_round_4/reviewer.md, build_round_5/reviewer.md, build_round_6/reviewer.md, build_round_7/reviewer.md</td><td>none</td></tr>
+        <tr data-state="pass"><td>Steer</td><td>Piloting entered 2026-12-13T10:11:38Z</td><td>manifest phases</td><td>none</td></tr>
+        <tr data-state="warn"><td>Ship-review</td><td>SKIP</td><td>manifest reviews</td><td>none</td></tr>
+      </table></div>
     <!-- RENDER:END gate-ledger -->
   </section>
 
@@ -517,19 +559,21 @@
     <p class="todo">What the burst learned that its own plan did not predict, one bullet each. If the plan predicted everything, say so - but check first.</p>
   </section>
 
-  <section class="pending">
+  <section>
     <h2>Where the bill went</h2>
     <p class="todo">Rendered by <code>scripts/ag-artefact-render</code>.</p>
     <!-- RENDER:BEGIN cost -->
-    <div class="wf"><div class="wf-row"><span class="wf-lab"><strong><a href="https://p33-acc-prod.up.railway.app/wiki/reference/cost-waterfall-terms.html#term-cost-waterfall-terms-base-case">Base Case</a></strong></span><div class="wf-track"><i class="wf-total" style="left:0;width:100%"></i></div><span class="wf-n">[$]<small>100%</small></span></div></div>
+    <div class="wf"></div>
+    <p class="def">Not recorded: the manifest carries no cost economics yet (a snapshot is recorded with ag-manifest record-token-economics --snapshot at /ag-plan, /ag-probe Step 5 and the release stop).</p>
     <!-- RENDER:END cost -->
   </section>
 
-  <section class="pending">
+  <section>
     <h2>Where the work actually ran</h2>
     <p class="todo">Rendered by <code>scripts/ag-artefact-render</code>; at most one sentence of reading may follow.</p>
     <!-- RENDER:BEGIN routes -->
-    <figure class="mm spend-chart"><svg viewBox="0 0 640 230" role="img" aria-label="Cumulative spend by model"></svg></figure>
+    <p class="def">No spend series recorded for this burst: its manifest's token_economics predates spend_series (ag-cost-report --json, recorded by ag-manifest record-token-economics).</p>
+    <p class="def">Not recorded: the manifest carries no cost economics yet (a snapshot is recorded with ag-manifest record-token-economics --snapshot at /ag-plan, /ag-probe Step 5 and the release stop).</p>
     <!-- RENDER:END routes -->
   </section>
 
@@ -539,31 +583,56 @@
     <div class="hero-cf"><span class="big">[$ actual : $ at frontier]</span></div>
   </section>
 
-  <section class="pending">
+  <section>
     <h2>What a single-family build would have shipped</h2>
     <p class="todo">Rendered by <code>scripts/ag-artefact-render</code>.</p>
     <!-- RENDER:BEGIN findings -->
-    <div class="figs"><div class="fig"><span class="k">Would have reached dev</span><span class="n">[n]</span><span class="s">counted findings</span></div></div>
+    <div class="figs">
+      <div class="fig" data-tone="warn"><span class="k">Would have reached dev</span><span class="n warn">16</span><span class="s">counted findings</span></div>
+      <div class="fig"><span class="k">Raised</span><span class="n">16</span><span class="s">across 7 review rounds</span></div>
+    </div>
+    <div class="scroll"><table>
+        <tr><th>ID</th><th>Severity</th><th>Finding</th><th>Disposition</th></tr>
+        <tr><td>1.M1</td><td>Material</td><td>M1 — Forged sender headers can alter bookings.</td><td>act - cf2d989</td></tr>
+        <tr><td>1.M2</td><td>Material</td><td>M2 — Import can reinstate migrated cancellations.</td><td>act - cf2d989</td></tr>
+        <tr><td>1.M3</td><td>Material</td><td>M3 — Failed reconciliation is not retried.</td><td>act - cf2d989</td></tr>
+        <tr><td>1.M4</td><td>Material</td><td>M4 — Failed FETCH responses silently lose mail.</td><td>act - cf2d989</td></tr>
+        <tr><td>1.M5</td><td>Material</td><td>M5 — Code-less message links depend on delivery order.</td><td>act - cf2d989</td></tr>
+        <tr><td>1.M6</td><td>Material</td><td>M6 — An incomplete confirmation aborts reconciliation for every touched booking.</td><td>act - cf2d989</td></tr>
+        <tr><td>1.M7</td><td>Minor</td><td>M7 — Guest name and booking date also depend on delivery order.</td><td>act - cf2d989</td></tr>
+        <tr><td>1.M8</td><td>Minor</td><td>M8 — Explicit cross-year ranges produce reversed stays.</td><td>act - cf2d989</td></tr>
+        <tr><td>2.M1</td><td>Material</td><td>M1 — Authentication trusts header position without establishing the issuer.</td><td>act - 7770969</td></tr>
+        <tr><td>2.M2</td><td>Material</td><td>M2 — Date-only cancellation baselines permit same-day reinstatement.</td><td>act - 7770969</td></tr>
+        <tr><td>2.M3</td><td>Material</td><td>M3 — An equal timestamp disables baseline protection.</td><td>act - 7770969</td></tr>
+        <tr><td>3.M1</td><td>Material</td><td>M1 — Existing databases never receive the required column.</td><td>act - ad6f433</td></tr>
+        <tr><td>3.M2</td><td>Material</td><td>M2 — Timestamp normalization discards timezone offsets.</td><td>act - ad6f433</td></tr>
+        <tr><td>4.M1</td><td>Material</td><td>M1 — Upgrading from the reviewed base fails.</td><td>act - 927d5b4</td></tr>
+        <tr><td>5.M1</td><td>Minor</td><td>M1 — Skipping a column can silently skip subsequent SQL.</td><td>act - b01adbd1921c00588ac7c9c2b181da1909bd2d73</td></tr>
+        <tr><td>6.M1</td><td>Minor</td><td>M1 — The replacement breaks SQL inside block comments</td><td>act - 0715a724b47eb95c95202c61d970785bb7272be6</td></tr>
+    </table></div>
+    <p class="def"><a href="https://acc.ai-gile.ai/wiki/reference/headline-metrics.html#term-headline-metrics-single-family-problems-avoided">Definition</a>. IDs are round.finding, from each build round's reviewer record. Build-stage reviews only: dev ship-review and plan-stage review findings are not counted. Recorded verdicts: round 1 REQUEST_CHANGES — Booking-state corruption, missed retries, and unauthenticated state changes are blocking.; round 2 REQUEST_CHANGES — Authentication provenance and cancellation-baseline handling remain unsafe.; round 3 REQUEST_CHANGES — The upgrade path breaks reconciliation, and offset timestamps can incorrectly reinstate cancelled bookings.; round 4 REQUEST_CHANGES — Migration 0004 breaks upgrades from databases migrated at the supplied base revision.; round 5 PASS_WITH_FINDINGS — One nonblocking migration-rewrite correctness bug.; round 6 PASS_WITH_FINDINGS — One nonblocking migration-rewrite regression.; round 7 PASS_CLEAN — no correctness, security, or regression findings..</p>
     <!-- RENDER:END findings -->
   </section>
 
-  <section class="pending">
+  <section>
     <h2>Human added value</h2>
     <p class="todo">Rendered by <code>scripts/ag-artefact-render</code> from feedback.md and the per-phase feedback-review records, one row per phase.</p>
     <!-- RENDER:BEGIN hav -->
-    <p class="def hav">Not scored yet: /ag-hav scores the captured redirects at each phase boundary (plan approval, build end, probe).</p>
+    <p class="def hav">0 redirect(s) captured, not scored yet: /ag-hav scores them at each phase boundary (plan approval, build end, probe).</p>
     <!-- RENDER:END hav -->
   </section>
 
-  <section class="pending">
+  <section>
     <h2>Backlog delta, by bundle</h2>
     <p class="todo">Rendered by <code>scripts/ag-artefact-render</code>; the closed and opened ids may follow.</p>
     <!-- RENDER:BEGIN backlog -->
     <div class="bl"><div class="bl-grid">
       <div class="bl-row bl-head"><div></div><div class="bl-l">&larr; closed</div><div class="bl-c">open</div><div class="bl-r">opened &rarr;</div><div class="bl-n">net</div></div>
-      <div class="bl-row"><div class="bl-lab">[bundle]</div><div class="bl-l"><i style="width:0%"></i></div><div class="bl-c">[a &rarr; b]</div><div class="bl-r"><i style="width:0%"></i></div><div class="bl-n">[net]</div></div>
-      <div class="bl-row bl-total"><div class="bl-lab">All bundles</div><div></div><div class="bl-c">[a &rarr; b]</div><div></div><div class="bl-n">[net]</div></div>
+      <div class="bl-row bl-total"><div class="bl-lab">All bundles</div><div></div><div class="bl-c">0</div><div></div><div class="bl-n">0</div></div>
     </div></div>
+    <p><strong>0 + 0 opened &minus; 0 closed = 0.</strong></p>
+    <p><strong>Issues fixed: 0</strong></p>
+    <p class="def"><a href="https://acc.ai-gile.ai/wiki/reference/headline-metrics.html#term-headline-metrics-backlog-burn-down">Definition</a> &middot; <code>ag-backlog report --bundle-delta --since f02147d7</code></p>
     <!-- RENDER:END backlog -->
   </section>
 
