@@ -74,6 +74,15 @@ c.execute("CREATE TABLE t (x INTEGER, y INTEGER)")
 open(os.path.join(d3, "0001_t.sql"), "w").write("CREATE TABLE IF NOT EXISTS t (x INTEGER);")
 check("existing column is skipped and the rest of the file still runs",
       migrate.apply(c, d3) == ["0001_t.sql", "0002_col.sql"])
+d5 = tempfile.mkdtemp()
+open(os.path.join(d5, "0001_same_line.sql"), "w").write(
+    "ALTER TABLE t ADD COLUMN IF NOT EXISTS y INTEGER; UPDATE t SET x = 5;")
+c = fresh()
+c.execute("CREATE TABLE t (x INTEGER, y INTEGER)")
+c.execute("INSERT INTO t (x) VALUES (0)")
+migrate.apply(c, d5)
+check("a skipped column does not swallow a statement on the same line",
+      c.execute("SELECT x FROM t").fetchone()[0] == 5)
 d4 = tempfile.mkdtemp()
 open(os.path.join(d4, "0001_plain.sql"), "w").write(
     "CREATE TABLE p (x INTEGER, y INTEGER);\nALTER TABLE p ADD COLUMN y INTEGER;")

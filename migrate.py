@@ -44,7 +44,7 @@ def resolve_add_column(conn: sqlite3.Connection, body: str) -> str:
         existing = {r[1].lower() for r in conn.execute(
             "SELECT * FROM pragma_table_info(?)", (table,))}
         if column.lower() in existing:
-            return f"-- skipped: {table}.{column} already exists"
+            return f"/* skipped: {table}.{column} already exists */"
         return f"ALTER TABLE {table} ADD COLUMN {column}{rest};"
     return ADD_COLUMN_IF_NOT_EXISTS.sub(replace, body)
 
