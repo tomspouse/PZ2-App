@@ -4,11 +4,11 @@ The "where are we right now" index. Thin by design. Plan content lives in `AIGIL
 
 ## Current state
 
-**Phase:** Producing
+**Phase:** Probing
 **Active burst:** email-ingestion
 **Burst base:** f02147d74b2ef140713f9e79cfde7f20f1702961
 **Plan reference:** AIGILE_PLAN/current/round_1/plan.md
-**Next action:** Fix round-4 finding M1: 0004 must tolerate an existing state_baseline column
+**Next action:** Probing email-ingestion: review of round-4 fix, then steer
 **Last updated:** 2026-12-12
 
 <!-- Next action is the forward pointer for resume-on-/clear. Every phase  -->
